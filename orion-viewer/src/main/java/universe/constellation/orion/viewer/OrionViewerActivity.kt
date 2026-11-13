@@ -961,6 +961,11 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
             } catch (e: ActivityNotFoundException) {
                 log("No handler for $uri", e)
                 showWarning(R.string.link_no_handler)
+            } catch (e: RuntimeException) {
+                /* The system refuses some links outright: a file:// one (FileUriExposedException),
+                   e.g. a document exported with links to files on the author's computer. */
+                log("Can't open $uri", e)
+                showWarning(R.string.link_no_handler)
             }
         }
         builder.setNeutralButton(R.string.link_copy) { dialog, _ ->
