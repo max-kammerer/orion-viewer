@@ -5,7 +5,6 @@
 * Fixed building from source: the settings export and import icons were missing
 * Updated translations
 
-
 ===== 0.97.5 (Oct 29, 2026) =====
 * Added page gap setting for continuous scrolling (0 for seamless webtoons)
 * Added default crop margins for books
