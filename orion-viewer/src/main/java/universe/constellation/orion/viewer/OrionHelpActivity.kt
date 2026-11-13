@@ -22,7 +22,6 @@ package universe.constellation.orion.viewer
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.graphics.drawable.GradientDrawable
 import android.text.SpannableStringBuilder
@@ -34,6 +33,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.view.forEach
+import universe.constellation.orion.viewer.android.openLinkOrCopy
+import universe.constellation.orion.viewer.android.useSafeLinks
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentStatePagerAdapter
 import androidx.viewpager.widget.ViewPager
@@ -53,6 +54,7 @@ class OrionHelpActivity : OrionBaseActivity() {
             for (id in intArrayOf(R.id.project_ino_2, R.id.discussions, R.id.discussions_ru)) {
                 view.findViewById<TextView>(id).movementMethod = LinkMovementMethod.getInstance()
             }
+            view.useSafeLinks()
         }
     }
 
@@ -69,6 +71,7 @@ class OrionHelpActivity : OrionBaseActivity() {
             if (isSurveyActive()) {
                 showSurveyCard(view)
             }
+            view.useSafeLinks()
         }
     }
 
@@ -141,7 +144,7 @@ private fun OrionHelpActivity.ContributionFragment.showSurveyCard(view: View) {
 
     val open = View.OnClickListener {
         activity.globalOptions.saveStringProperty(activity.globalOptions.OPENED_SURVEY.key, key)
-        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://docs.google.com/forms/d/e/$key/viewform?usp=sf_link")))
+        activity.openLinkOrCopy("https://docs.google.com/forms/d/e/$key/viewform?usp=sf_link")
     }
     val title = view.findViewById<TextView>(R.id.survey_title)
     val description = view.findViewById<View>(R.id.survey_text)
