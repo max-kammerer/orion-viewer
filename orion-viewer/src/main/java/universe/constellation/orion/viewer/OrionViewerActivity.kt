@@ -965,6 +965,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
                 /* The system refuses some links outright: a file:// one (FileUriExposedException),
                    e.g. a document exported with links to files on the author's computer. */
                 log("Can't open $uri", e)
+                analytics.error(e, "external link, scheme=${Uri.parse(uri).scheme}")
                 showWarning(R.string.link_no_handler)
             }
         }

@@ -16,6 +16,7 @@ import android.widget.TextView
 import android.widget.Toast
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.log
+import universe.constellation.orion.viewer.prefs.OrionApplication
 
 /**
  * Links that survive a device without a browser, as some e-ink readers are: [URLSpan] starts the
@@ -52,6 +53,7 @@ fun Context.openLinkOrCopy(url: String) {
 
 private fun Context.onNoLinkHandler(url: String?, e: Exception) {
     log("No handler for $url", e)
+    (applicationContext as? OrionApplication)?.analytics?.error(e, "help screen link: $url")
     val message = if (url != null) {
         (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("link", url))
         getString(R.string.link_no_handler) + "\n" + getString(R.string.link_copied)
