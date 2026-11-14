@@ -24,12 +24,12 @@
     <string name="fileopen_cant_open">Không mở được tài liệu: %s.</string>
     <string name="fileopen_file_is_emppty">tệp trống</string>
     <string name="fileopen_no_pages">tài liệu không có trang nào</string>
-    <string name="fileopen_incomplete_file">tệp đã bị hư hại, hoặc được tải về không hoàn chỉnh</string>
+    <string name="fileopen_incomplete_file">tệp đã bị hư hại, có thể do tải về không hoàn chỉnh</string>
     <string name="fileopen_content_unreadable">tệp không phải là %1$s: dữ liệu của nó không đọc được, tệp có thể đã bị hư hại hoặc mã hóa bởi ứng dụng khác</string>
     <string name="fileopen_content_other">tệp không phải là %1$s, nội dung của nó là %2$s</string>
     <string name="fileopen_content_text">văn bản dạng rõ</string>
     <string name="fileopen_content_web_page">một trang web</string>
     <string name="fileopen_content_unsupported">tệp không đúng định dạng ứng dụng mở ra, nội dung của nó là %1$s</string>
     <string name="fileopen_content_archive">tệp là một tệp lưu trữ %1$s: nếu có một cuốn sách bên trong, giải nén nó ra trước</string>
-    <string name="fileopen_content_mht">tệp là một trang wev được lưu (MHT)</string>
+    <string name="fileopen_content_mht">tệp là một trang web được lưu (MHT)</string>
 </resources>

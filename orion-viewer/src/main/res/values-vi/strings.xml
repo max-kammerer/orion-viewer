@@ -34,7 +34,7 @@
     <string name="color_mode_normal">Màu sắc bình thường (đen trên nền trắng)</string>
     <string name="color_mode_inverted">Đảo ngược màu</string>
     <string name="color_mode_black_on_yellowish">Đen trên nền vàng</string>
-    <string name="color_mode_grayscale_light">Trắng đen trên nền xám</string>
+    <string name="color_mode_grayscale_light">Trắng đen trên nền xám nhạt</string>
     <string name="color_mode_grayscale">Trắng đen trên nền xám</string>
     <string name="color_mode_grayscale_dark">Trắng đen trên nền xám tối</string>
     <string name="color_mode_white_on_blue">Trắng trên nền xanh dương</string>
