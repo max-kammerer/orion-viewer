@@ -54,6 +54,8 @@ import universe.constellation.orion.viewer.view.FullScene
 import universe.constellation.orion.viewer.view.OrionDrawScene
 import universe.constellation.orion.viewer.view.StatusBar
 import java.io.File
+import java.io.FileInputStream
+import java.io.IOException
 import java.util.concurrent.Executors
 import kotlin.coroutines.resume
 
@@ -274,7 +276,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
         }
         destroyController()
 
-        val fileToOpen = if (!fileInfo.file.canRead()) {
+        val fileToOpen = if (!fileInfo.file.isReadable()) {
             val cacheFileIfExists =
                 getValidTmpCopy(fileInfo)
 
@@ -297,6 +299,25 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
 
         openFile(fileToOpen)
         myState = MyState.FINISHED
+    }
+
+    /**
+     * Whether the book can be read by its path. canRead() alone isn't enough: since Android 11 a
+     * PDF or DjVu another app put in Download can't be opened without the all-files access, and
+     * a revoked permission gives the same, while canRead() may still say yes. The engine then got
+     * "Permission denied" instead of the user getting the permission dialog.
+     */
+    private fun File.isReadable(): Boolean {
+        if (!canRead()) return false
+        return try {
+            FileInputStream(this).use { it.read() }
+            true
+        } catch (e: IOException) {
+            analytics.error(
+                RuntimeException("Warning: no read access, sdk=${Build.VERSION.SDK_INT}, storage=${Permissions.storageAccess(this@OrionViewerActivity)}", e)
+            )
+            false
+        }
     }
 
     @Throws(Exception::class)
