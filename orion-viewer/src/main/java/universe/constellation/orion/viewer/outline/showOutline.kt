@@ -1,6 +1,7 @@
 package universe.constellation.orion.viewer.outline
 
 import android.view.View
+import android.view.ViewGroup
 import android.view.Window
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatDialog
@@ -21,11 +22,6 @@ import universe.constellation.orion.viewer.log
 private const val OUTLINE_TAB = 0
 private const val HISTORY_TAB = 1
 
-private const val DIALOG_WIDTH_FRACTION = 0.90f
-private const val DIALOG_HEIGHT_FRACTION = 0.85f
-/* Only the width is capped: a wider outline list reads worse on tablets, while the
- * height should follow the screen, otherwise the dialog shrinks to a small box there. */
-private const val MAX_DIALOG_WIDTH_DP = 600
 private const val DISABLED_ICON_ALPHA = 0.35f
 
 fun showOutline(controller: Controller, activity: OrionViewerActivity) {
@@ -139,14 +135,10 @@ fun showOutline(controller: Controller, activity: OrionViewerActivity) {
             dialog.setCanceledOnTouchOutside(true)
             dialog.show()
 
-            /* Fixed window size: content-driven sizing makes the dialog jump between the
-             * long outline list and a short history one on tab switches. */
-            val metrics = activity.resources.displayMetrics
-            val maxWidth = (MAX_DIALOG_WIDTH_DP * metrics.density).toInt()
-            dialog.window?.setLayout(
-                minOf((metrics.widthPixels * DIALOG_WIDTH_FRACTION).toInt(), maxWidth),
-                (metrics.heightPixels * DIALOG_HEIGHT_FRACTION).toInt()
-            )
+            /* The whole screen: a fixed size keeps the dialog from jumping between the long
+             * outline and a short history on tab switches, and a narrower one wraps long or deeply
+             * nested titles word by word in landscape and with large fonts (issue #246). */
+            dialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
 
             expandAll.setOnClickListener {
                 val adapter = outlineAdapter ?: return@setOnClickListener
