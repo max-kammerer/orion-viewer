@@ -25,6 +25,17 @@
         android:typeface="monospace"
         android:fontFamily="monospace" />
 
+    <universe.constellation.orion.viewer.view.PageMapView
+        android:id="@+id/pageMap"
+        android:layout_width="wrap_content"
+        android:layout_height="14dp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="5dp"
+        android:layout_marginRight="3dp"
+        android:paddingTop="1dp"
+        android:paddingBottom="1dp"
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/page"
         style="@style/StatusBar"

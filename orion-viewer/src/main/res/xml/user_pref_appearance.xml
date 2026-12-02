@@ -99,6 +99,14 @@
 
         <CheckBoxPreference
             android:defaultValue="true"
+            android:dependency="SHOW_OFFSET_ON_STATUS_BAR"
+            android:key="SHOW_OFFSET_AS_MAP"
+            android:summary="@string/pref_showOffsetAsMap_desc"
+            android:title="@string/pref_showOffsetAsMap"
+            app:iconSpaceReserved="false" />
+
+        <CheckBoxPreference
+            android:defaultValue="true"
             android:key="SHOW_TIME_ON_STATUS_BAR"
             android:summary="@string/pref_showTimeOnStatusBar"
             android:title="@string/pref_showTimeOnStatusBar"

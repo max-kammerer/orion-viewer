@@ -251,6 +251,9 @@ class GlobalOptions(
 
     val SHOW_OFFSET_ON_STATUS_BAR = pref(Companion.SHOW_OFFSET_ON_STATUS_BAR, true)
 
+    /** The offset as a map of the page instead of pixel numbers. */
+    val SHOW_OFFSET_AS_MAP = pref("SHOW_OFFSET_AS_MAP", true)
+
     val SHOW_TIME_ON_STATUS_BAR = pref(Companion.SHOW_TIME_ON_STATUS_BAR, true)
 
     val DRAW_PAGE_BORDER = pref("DRAW_PAGE_BORDER", true)

@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.graphics.Rect
 import android.os.BatteryManager
 import android.view.View
 import android.view.ViewGroup
@@ -29,6 +30,7 @@ class StatusBar(
     private val panel = statusBar.findViewById<ViewGroup>(R.id.orion_status_bar)
     private val title = statusBar.findViewById<TextView>(R.id.title)
     private val offset = statusBar.findViewById<TextView>(R.id.offset)
+    private val pageMap = statusBar.findViewById<PageMapView>(R.id.pageMap)
     private val clock = statusBar.findViewById<TextView>(R.id.clock)
     private val page = statusBar.findViewById<TextView>(R.id.page)
     private val totalPages = statusBar.findViewById<TextView>(R.id.totalPages)
@@ -45,7 +47,11 @@ class StatusBar(
         }
 
         globalOptions.SHOW_OFFSET_ON_STATUS_BAR.observe(activity) {
-            offset.setVisibleOrGone(it)
+            updateOffsetViews()
+        }
+
+        globalOptions.SHOW_OFFSET_AS_MAP.observe(activity) {
+            updateOffsetViews()
         }
 
         globalOptions.SHOW_TIME_ON_STATUS_BAR.observe(activity) {
@@ -72,9 +78,24 @@ class StatusBar(
         this.offset.text = "[?, ?]"
     }
 
+    /** The offset as text or as a map of the page; the map hides while the whole page is shown. */
+    private fun updateOffsetViews() {
+        val options = activity.globalOptions
+        val show = options.SHOW_OFFSET_ON_STATUS_BAR.value
+        val asMap = options.SHOW_OFFSET_AS_MAP.value
+        offset.setVisibleOrGone(show && !asMap)
+        pageMap.setVisibleOrGone(show && asMap && !pageMap.showsWholePage)
+    }
+
+    /** [visible] is the part of the page on the screen, in page pixels; the page is [pageWidth] x [pageHeight]. */
     @SuppressLint("SetTextI18n")
-    fun onPageUpdate(pageLabel: String, lastPageLabel: String, x: Int, y: Int) {
+    fun onPageUpdate(pageLabel: String, lastPageLabel: String, visible: Rect?, pageWidth: Int, pageHeight: Int) {
+        val x = visible?.left ?: 0
+        val y = visible?.top ?: 0
         offset.text = "[${pad(x)}:${pad(y)}]"
+        val wasWhole = pageMap.showsWholePage
+        pageMap.update(visible, pageWidth, pageHeight)
+        if (wasWhole != pageMap.showsWholePage) updateOffsetViews()
         page.text = pageLabel
         //changes with the book page numbering options only
         if (shownLastPageLabel != lastPageLabel) {
@@ -104,6 +125,10 @@ class StatusBar(
             when (val child = panel.getChildAt(it)) {
                 is TextView -> {
                     child.setTextColor(transformedColor)
+                }
+
+                is PageMapView -> {
+                    child.setColor(transformedColor)
                 }
 
                 is ImageView -> {
@@ -185,6 +210,10 @@ class StatusBar(
             when (it) {
                 is TextView -> {
                     it.textSize = size.toFloat()
+                }
+
+                is PageMapView -> {
+                    it.layoutParams = it.layoutParams?.apply { height = activity.dpToPixels(size.toFloat()) }
                 }
 
                 is ImageView -> {

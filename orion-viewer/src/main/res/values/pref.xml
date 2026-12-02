@@ -29,6 +29,8 @@
     <string name="pref_statusBarPosition">Status Bar Position</string>
     <string name="pref_statusBarSize">Status Bar Size</string>
     <string name="pref_showOffsetOnStatusBar">Show offset on page</string>
+    <string name="pref_showOffsetAsMap">Offset as a page map</string>
+    <string name="pref_showOffsetAsMap_desc">A frame of the page with the part on the screen, instead of numbers. Hidden while the whole page is shown</string>
     <string name="pref_showTimeOnStatusBar">Show time</string>
     <string name="pref_showBatteryInfo">Show battery info</string>
     <string name="pref_bookDefaultOrientation">Book default orientation</string>

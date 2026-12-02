@@ -476,8 +476,9 @@ class PageLayoutManager(val controller: Controller, val scene: OrionDrawScene) {
             scene.statusBar.onPageUpdate(
                 numbering.sheetLabel(it.pageNum),
                 numbering.label(numbering.lastOn(controller.pageCount - 1)),
-                visibleRect?.left ?: 0,
-                visibleRect?.top ?: 0
+                visibleRect,
+                it.width,
+                it.height
             )
         }
     }

@@ -24,6 +24,8 @@
     <string name="pref_showActionBar">Показывать панель действий</string>
     <string name="pref_showActionBar_desc">Показывать панель действий (необходим перезапуск)</string>
     <string name="pref_showOffsetOnStatusBar">Показывать смещение на странице</string>
+    <string name="pref_showOffsetAsMap">Смещение схемой страницы</string>
+    <string name="pref_showOffsetAsMap_desc">Рамка страницы с видимой на экране частью вместо чисел. Скрывается, когда видна вся страница</string>
     <string name="pref_showTimeOnStatusBar">Показывать время</string>
     <string name="pref_showBatteryInfo">Отображать информацию о батарее</string>
     <string name="pref_bookDefaultOrientation">Ориентация книги по умолчанию</string>
