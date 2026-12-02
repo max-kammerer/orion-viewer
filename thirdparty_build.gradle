@@ -68,7 +68,7 @@ buildDjvu.mustRunAfter patchDjvu
 
 /*MUPDF CHAIN*/
 task downloadLibArchive {
-    def version = "v3.8.9"
+    def version = "v3.8.11"
 
     doLast {
         downloadGitRepo(new File(libarchive), 'https://github.com/libarchive/libarchive.git', version)
@@ -96,7 +96,7 @@ def downloadGitRepo(File folder, String url, String ref) {
 
 /* liblzma: LZMA/LZMA2 codecs for 7z support in libarchive */
 task downloadXz {
-    def version = "v5.8.1"
+    def version = "v5.8.4"
 
     doLast {
         downloadGitRepo(new File(xz), 'https://github.com/tukaani-project/xz.git', version)
@@ -113,7 +113,7 @@ task downloadLibwebp {
 }
 
 task downloadMupdf {
-    def version = "1.28.5"
+    def version = "1.28.7"
 
     doLast {
         def mupdfFolder = new File(mupdf)
