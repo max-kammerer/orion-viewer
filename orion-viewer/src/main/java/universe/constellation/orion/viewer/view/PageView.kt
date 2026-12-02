@@ -31,6 +31,9 @@ import universe.constellation.orion.viewer.traceTiming
 
 private const val STORE_SHRINK_PERCENT = 75
 
+/* The loading indicator on a page not rendered yet, at most this big. */
+private const val MAX_LOADING_ICON_DP = 64
+
 enum class PageState(val interactWithUUI: Boolean) {
     STUB(false),
     CALC_GEOMETRY(false),
@@ -262,7 +265,9 @@ class PageView(
             pageRect,
             scene.stuff.blankPagePaint
         )
-        val size = min(pageRect.width(), pageRect.height()) / 10
+        /* Capped: before Android 5 VectorDrawableCompat draws through a cached bitmap of its own
+           size, and a tenth of a page zoomed in a lot made it megabytes (OOM on Android 4). */
+        val size = min(min(pageRect.width(), pageRect.height()) / 10, (MAX_LOADING_ICON_DP * scene.resources.displayMetrics.density).toInt())
         scene.loadingDrawable.setBounds(
             pageRect.centerX() - size / 2,
             pageRect.centerY() - size / 2,
