@@ -1,3 +1,12 @@
+===== 0.97.7 (Dec 03, 2026) =====
+* The status bar shows the visible part of a zoomed page as a small page map instead of pixel offsets (can be switched back in the settings)
+* The outline opens in full screen
+* Files the app has no access to now lead to the permission dialog instead of an opening error
+* Fixed crashes on links: in documents (e.g. links to files on another computer) and on devices without a browser
+* Fixed an out-of-memory crash on Android 4 while pages were loading at high zoom
+* MuPDF updated to 1.28.7, libarchive and xz updated: rendering and stability fixes
+* Vietnamese translation added, other translations updated
+
 ===== 0.97.6 (Nov 02, 2026) =====
 * New option "Open ZIP and RAR as comic books": archives appear in the file manager and the app is offered for them in other apps (off by default)
 * One-finger zoom (double tap, hold and drag) now works only when no action is set for the double tap, so selecting a word no longer zooms the page
