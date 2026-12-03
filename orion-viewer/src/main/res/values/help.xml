@@ -25,6 +25,8 @@
     <string name="general_usage_step4">
         4. Enjoy reading!</string>
 
+    <string name="menu_help">Menu: tap the center of the screen (a long tap opens the settings). The top row has exit, dictionary, book settings and settings; ⋮ there shows more: share file, open, help and about. The bottom part has the page slider, zoom, crop, bookmarks, outline, search and text selection. The center tap can be changed in tap zones.</string>
+
     <!--<string name="help_taps">-->
         <!--Click on screen - go to next page, long click - go to prev page.</string>-->
 
