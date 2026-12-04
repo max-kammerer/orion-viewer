@@ -111,5 +111,7 @@
     <string name="settings_import_failed">文件不是 Orion Viewer 设置文件</string>
     <string name="settings_transfer_failed">无法访问该文件：%1$s</string>
     <string name="pref_open_archives_as_comics">将 ZIP 和 RAR 作为漫画书打开</string>
-    <string name="pref_open_archives_as_comics_desc">在文件管理器中显示这些压缩包，并在其他应用中提供用本应用打开它们的选项</string>
+    <string name="pref_open_archives_as_comics_desc">在文件管理器中显示这些压缩包并允许用本应用在其他应用中打开它们</string>
+    <string name="pref_showOffsetAsMap">页面地图偏移</string>
+    <string name="pref_showOffsetAsMap_desc">在屏幕上显示页面的一个区域，而不是显示页码。显示完整页面时隐藏</string>
 </resources>
