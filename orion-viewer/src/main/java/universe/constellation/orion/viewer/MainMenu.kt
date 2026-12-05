@@ -114,12 +114,14 @@ fun initPageNavControls(
     pageLabel: PageNumbering.(docPage: Int) -> String = { label(firstOn(it)) },
     setTextAction: TextView.(pageLabel: String) -> Unit = {
         text = it
-    }
+    },
+    /* A series of steps by default: only the place it started from goes into the history. */
+    openPage: (pageNum: Int) -> Unit = { activity.controller?.goToPage(it, NavKind.STEP) }
 ) {
     pageSeeker.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
         override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
             if (fromUser) {
-                openPage(activity.controller, progress)
+                openPage(progress)
             }
             val numbering = activity.controller?.pageNumbering ?: PageNumbering()
             curPage.setTextAction(numbering.pageLabel(progress))
@@ -134,18 +136,14 @@ fun initPageNavControls(
     minus.setOnClickListener {
         if (pageSeeker.progress - 1 >= 0) {
             pageSeeker.progress -= 1
-            openPage(activity.controller, pageSeeker.progress)
+            openPage(pageSeeker.progress)
         }
     }
 
     plus.setOnClickListener {
         if (pageSeeker.progress + 1 <= pageSeeker.max) {
             pageSeeker.progress += 1
-            openPage(activity.controller, pageSeeker.progress)
+            openPage(pageSeeker.progress)
         }
     }
-}
-
-private fun openPage(controller: Controller?, pageNum: Int) {
-    controller?.goToPage(pageNum)
 }

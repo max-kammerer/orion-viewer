@@ -491,7 +491,16 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
         val pageNumberText = findMyViewById(R.id.page_picker_message) as TextView
         val plus = findMyViewById(R.id.page_picker_plus) as ImageButton
         val minus = findMyViewById(R.id.page_picker_minus) as ImageButton
-        initPageNavControls(this@OrionViewerActivity, pageSeeker, minus, plus, pageNumberText)
+        /* Browsing pages here leaves no history (issue #249): ✓ records one jump from where the
+           dialog was opened, ✕, Back or a tap outside return there. */
+        val origin = controller?.currentPlace()
+        var applied = false
+        setOnDismissListener {
+            if (!applied && origin != null) controller?.goTo(origin, NavKind.PAGING)
+        }
+        initPageNavControls(this@OrionViewerActivity, pageSeeker, minus, plus, pageNumberText) {
+            controller?.goToPage(it, NavKind.PAGING)
+        }
         initPageNavigationValues(controller, pageSeeker, pageNumberText)
         controller?.let { pageNumberText.text = it.pageNumbering.label(it.currentPageNumbers().first) }
 
@@ -504,9 +513,11 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
                     val bookPage = numbering.parse(pageNumberText.text.toString())
                         ?: throw NumberFormatException("Not a page number")
                     if (bookPage !in controller.currentPageNumbers()) {
-                        controller.goToBookPage(bookPage)
+                        controller.goToBookPage(bookPage, NavKind.PAGING)
                         pageSeeker.progress = numbering.docPageOf(bookPage, controller.pageCount)
                     }
+                    origin?.let(controller::commitBrowsingFrom)
+                    applied = true
                     dismiss()
                 } catch (ex: NumberFormatException) {
                     showAndLogError(this@OrionViewerActivity, "Couldn't parse " + pageNumberText.text, ex)

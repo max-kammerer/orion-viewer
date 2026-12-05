@@ -170,7 +170,18 @@ class Controller(
     fun currentPageNumbers(): IntRange = pageNumbering.numbersOn(currentPage)
 
     /** Jump to the document page holding the book page [number] as printed. */
-    fun goToBookPage(number: Int): PageView? = goToPage(pageNumbering.docPageOf(number, pageCount))
+    fun goToBookPage(number: Int, kind: NavKind = NavKind.JUMP): PageView? =
+        goToPage(pageNumbering.docPageOf(number, pageCount), kind)
+
+    /**
+     * Ends browsing that moved with [NavKind.PAGING] (the goto dialog): one history entry for the
+     * place it started from, as a single jump would leave, unless it came back there.
+     */
+    fun commitBrowsingFrom(origin: DocPlace) {
+        val current = currentPlace() ?: return
+        if (!current.isSamePlace(origin)) history.leave(origin)
+        lastStepTarget = null
+    }
 
     /** Document pages behind a jump of [bookPages] book pages. */
     fun docPagesFor(bookPages: Int): Int = if (pageNumbering.isSpread) (bookPages + 1) / 2 else bookPages
