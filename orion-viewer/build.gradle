@@ -195,6 +195,10 @@ android {
 
 kotlin {
     jvmToolchain(17)
+    compilerOptions {
+        // Annotations on constructor properties (@StringRes val ...) go to the parameter and the field: the coming default, KT-73255
+        freeCompilerArgs.add('-Xannotation-default-target=param-property')
+    }
 }
 
 tasks.register('downloadTestFiles') {

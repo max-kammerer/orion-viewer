@@ -12,7 +12,7 @@ import universe.constellation.orion.viewer.view.OrionDrawScene;
 
 public class DialogOverView {
 
-    protected final OrionViewerActivity activity;
+    public final OrionViewerActivity activity;
 
     public final Dialog dialog;
 

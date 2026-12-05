@@ -60,7 +60,7 @@ fun log(m: String, e: Exception) {
     logger.log(m, e)
 }
 
-inline fun errorInDebug(message: String, ex: Throwable? = null) {
+fun errorInDebug(message: String, ex: Throwable? = null) {
     logError(message)
     ex?.printStackTrace()
     if (isDebugBuild) {

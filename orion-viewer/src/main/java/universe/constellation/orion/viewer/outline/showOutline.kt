@@ -51,7 +51,7 @@ fun showOutline(controller: Controller, activity: OrionViewerActivity) {
             list.addItemDecoration(DividerItemDecoration(activity, DividerItemDecoration.VERTICAL))
 
             val outlineAdapter = if (hasOutline) {
-                OutlineAdapter(outline!!, controller.currentPage, controller.pageNumbering::sheetLabel) { item ->
+                OutlineAdapter(outline, controller.currentPage, controller.pageNumbering::sheetLabel) { item ->
                     try {
                         controller.goToPage(item.page)
                         dialog.dismiss()

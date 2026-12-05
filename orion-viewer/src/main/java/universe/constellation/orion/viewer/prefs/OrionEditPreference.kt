@@ -30,7 +30,7 @@ import androidx.preference.Preference.OnPreferenceChangeListener
 import universe.constellation.orion.viewer.R
 import java.util.regex.Pattern
 
-open class OrionEditTextPreference @JvmOverloads constructor(
+open class OrionEditTextPreference(
     context: Context,
     attrs: AttributeSet?
 ) : EditTextPreference(context, attrs) {

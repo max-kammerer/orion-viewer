@@ -18,6 +18,10 @@ android {
 
 kotlin {
     jvmToolchain(17)
+    compilerOptions {
+        // expect/actual classes are in Beta: KT-61573
+        freeCompilerArgs.add('-Xexpect-actual-classes')
+    }
 
     androidTarget()
     // Plain JVM target: lets the document model and layout logic run under `./gradlew :common:jvmTest`

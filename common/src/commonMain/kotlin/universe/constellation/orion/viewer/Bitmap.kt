@@ -22,7 +22,7 @@ package universe.constellation.orion.viewer
 expect class Bitmap {
     fun getWidth(): Int
     fun getHeight(): Int
-    open fun getPixels(
+    fun getPixels(
         pixels: IntArray,
         offset: Int,
         stride: Int,

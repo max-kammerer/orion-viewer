@@ -69,6 +69,7 @@ fun StorageManager.listMountedStorages(): List<StorageVolume> {
     } else {
         try {
             val method = StorageManager::class.java.getDeclaredMethod("getVolumeList")
+            @Suppress("UNCHECKED_CAST")
             val volumes = method(this) as? Array<StorageVolume> ?: emptyArray()
             volumes.toList()
         } catch (e: Throwable) {

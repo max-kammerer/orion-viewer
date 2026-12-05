@@ -8,6 +8,7 @@ class Preference<T>(val key: String, val defaultValue: T, val extractor: Prefere
         setValue(extractor())
     }
 
+    @Suppress("UNCHECKED_CAST")
     override fun getValue(): T {
         return super.getValue() as T
     }

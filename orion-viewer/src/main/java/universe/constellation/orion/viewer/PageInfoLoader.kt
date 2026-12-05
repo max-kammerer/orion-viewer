@@ -83,7 +83,7 @@ fun LastPageInfo.save(activity: OrionBaseActivity) {
             try {
                 val modifiers = field.modifiers
                 if (modifiers and (Modifier.TRANSIENT or Modifier.STATIC) == 0) {
-                    writeValue(serializer, field.name, field[this].toString())
+                    writeValue(serializer, field.name, "${field[this]}")
                 }
             } catch (e: IllegalAccessException) {
                 log(e)

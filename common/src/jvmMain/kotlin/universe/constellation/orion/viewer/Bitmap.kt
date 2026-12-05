@@ -4,7 +4,7 @@ package universe.constellation.orion.viewer
 actual class Bitmap(private val width: Int, private val height: Int) {
     actual fun getWidth(): Int = width
     actual fun getHeight(): Int = height
-    actual open fun getPixels(pixels: IntArray, offset: Int, stride: Int, x: Int, y: Int, width: Int, height: Int) {}
+    actual fun getPixels(pixels: IntArray, offset: Int, stride: Int, x: Int, y: Int, width: Int, height: Int) {}
 }
 
 actual fun createBitmap(width: Int, height: Int): Bitmap = Bitmap(width, height)

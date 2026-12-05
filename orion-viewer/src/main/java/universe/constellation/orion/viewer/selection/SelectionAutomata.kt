@@ -18,7 +18,7 @@ import universe.constellation.orion.viewer.view.PageLayoutManager
 import kotlin.math.max
 import kotlin.math.min
 
-class SelectionAutomata(val activity: OrionViewerActivity) :
+class SelectionAutomata(activity: OrionViewerActivity) :
     DialogOverView(activity, R.layout.text_selector, android.R.style.Theme_Translucent_NoTitleBar) {
     private enum class STATE {
         START, ACTIVE_SELECTION, MOVING_HANDLER, CANCELED

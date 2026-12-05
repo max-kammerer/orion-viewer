@@ -98,7 +98,7 @@ class FileChooserAdapter(
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val newConvertView = super.getView(position, convertView, parent)
-        getItem(position)?.let { data ->
+        getItem(position).let { data ->
             val isDirectory = data.isDirectory
             val name = if (position  == 0 && hasParent) ".." else data.name
 

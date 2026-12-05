@@ -8,7 +8,7 @@ enum class ContextAction(customName: String? = null) {
     //now just do word selection
     SELECT_TEXT {
         override fun doAction(activity: OrionViewerActivity, clickInfo: ClickInfo) {
-            val pos = clickInfo as? ClickInfo ?: return
+            val pos = clickInfo
             val selectionAutomata = activity.selectionAutomata
             selectionAutomata.initSelectionByPosition(pos, false)
         }
