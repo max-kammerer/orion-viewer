@@ -572,6 +572,11 @@ class PageLayoutManager(val controller: Controller, val scene: OrionDrawScene) {
      * from the page's current position, and [getCenteredYInSinglePageMode] needs the real height.
      */
     private fun scrollLaidOutPageTo(page: PageView, x: Int, y: Int, isTapNavigation: Boolean) {
+        /* An exact move: the part of a pixel left by finger scrolls would make it stop a pixel
+           short, and at a page edge the next tap went to that pixel instead of the next page
+           (issue #250). */
+        scrollX.reset()
+        scrollY.reset()
         val oldPosition = page.layoutData.position
         val newY = getCenteredYInSinglePageMode(y.toFloat(), page.height)
         doScrollAndDoRendering(
