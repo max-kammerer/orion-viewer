@@ -1,3 +1,8 @@
+===== 0.97.8 (Dec 09, 2026) =====
+* Fixed taps at the page edge sometimes needing a second tap to turn the page (issue #250)
+* Moving through pages in the go-to dialog adds only the starting page to the navigation history
+* The help describes how to open the menu by a tap
+
 ===== 0.97.7 (Dec 03, 2026) =====
 * The status bar shows the visible part of a zoomed page as a small page map instead of pixel offsets (can be switched back in the settings)
 * The outline opens in full screen
