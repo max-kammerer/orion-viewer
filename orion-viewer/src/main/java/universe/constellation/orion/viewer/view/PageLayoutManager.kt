@@ -206,7 +206,7 @@ class PageLayoutManager(val controller: Controller, val scene: OrionDrawScene) {
     fun doScroll(xPos: Float, yPos: Float, distanceX: Float, distanceY: Float) {
         scene.unfreeze()
         setSinglePageMode(false, -1)
-        doScrollAndDoRendering(xPos, yPos, distanceX, distanceY)
+        doScrollAndDoRendering(xPos, yPos, distanceX, distanceY, isFingerMove = true)
         scene.postInvalidate()
     }
 
@@ -215,8 +215,17 @@ class PageLayoutManager(val controller: Controller, val scene: OrionDrawScene) {
         yPos: Float,
         rawDistanceX: Float,
         rawDistanceY: Float,
-        isTapNavigation: Boolean = false
+        isTapNavigation: Boolean = false,
+        isFingerMove: Boolean = false
     ) {
+        /* Finger and fling moves keep the part of a pixel they haven't moved yet for the next
+           move. Any other move is exact and drops it: added to a tap move, it made the page stop
+           a pixel short of its edge, and at a page edge the next tap went to that pixel instead
+           of the next page (issue #250). */
+        if (!isFingerMove) {
+            scrollX.reset()
+            scrollY.reset()
+        }
         val wholeY = scrollY.take(rawDistanceY)
         val distanceY2 = if (isTapNavigation) wholeY else clampLimits(wholeY)
         //stopped at the first or the last page: nothing left to scroll that way
@@ -572,11 +581,6 @@ class PageLayoutManager(val controller: Controller, val scene: OrionDrawScene) {
      * from the page's current position, and [getCenteredYInSinglePageMode] needs the real height.
      */
     private fun scrollLaidOutPageTo(page: PageView, x: Int, y: Int, isTapNavigation: Boolean) {
-        /* An exact move: the part of a pixel left by finger scrolls would make it stop a pixel
-           short, and at a page edge the next tap went to that pixel instead of the next page
-           (issue #250). */
-        scrollX.reset()
-        scrollY.reset()
         val oldPosition = page.layoutData.position
         val newY = getCenteredYInSinglePageMode(y.toFloat(), page.height)
         doScrollAndDoRendering(

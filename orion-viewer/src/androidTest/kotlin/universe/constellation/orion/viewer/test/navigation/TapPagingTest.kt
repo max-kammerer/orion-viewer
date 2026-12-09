@@ -42,4 +42,40 @@ class TapPagingTest {
             }
         }
     }
+
+    /**
+     * A tap turn to the previous page lands where it lands without a finger scroll before it: a
+     * remainder of the other sign than the move of the turn took a pixel off.
+     */
+    @Test
+    fun tapTurnBackIsExactAfterAFingerScroll() {
+        ActivityScenario.launch<OrionViewerActivity>(BookFile(BaseTest.SICP).toOpenIntent()).use { scenario ->
+            Thread.sleep(3000)
+            scenario.onActivity { it.controller!!.changeZoom(13000) }
+            Thread.sleep(1500)
+            fun turnBack(page: Int, remainder: Float): String {
+                scenario.onActivity { it.controller!!.goToPage(page) }
+                Thread.sleep(500)
+                scenario.onActivity {
+                    val controller = it.controller!!
+                    //less than a pixel: the page doesn't move, the remainder stays for the next move
+                    controller.pageLayoutManager.doScroll(0f, 0f, remainder, remainder)
+                    controller.drawPrev()
+                }
+                Thread.sleep(500)
+                var position = ""
+                scenario.onActivity {
+                    val layout = it.controller!!.pageLayoutManager.currentPageLayout()!!
+                    position = "p=${layout.pageNumber} x=${layout.x.offset} y=${layout.y.offset}"
+                }
+                return position
+            }
+            for (page in 6 downTo 3) {
+                val expected = turnBack(page, 0f)
+                for (remainder in listOf(0.6f, -0.6f)) {
+                    assertEquals("from page $page, remainder $remainder", expected, turnBack(page, remainder))
+                }
+            }
+        }
+    }
 }
