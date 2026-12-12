@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="zoom">打开缩放对话框. 放大值为0表示以宽度放大.</string>
-    <string name="rotation">顺时针90度旋转页面.长按逆时针旋转.</string>
-    <string name="crop">打开切边对话框. 数值大小为相对于页面尺寸的百分比. 长按+/-以10%调整数值. 负数增加边界大小.</string>
+    <string name="rotation">顺时针90度旋转页面。长按逆时针旋转。</string>
+    <string name="crop">打开切边对话框。数值大小为相对于页面尺寸的百分比.。长按+/-以10%调整数值。负数增加页边空白。</string>
     <string name="apply">应用当前选项.</string>
     <string name="escape">返回/退出.</string>
     <string name="general_usage">使用方法:</string>
@@ -11,7 +11,7 @@
     <string name="general_usage_step2">
         2. 选择适当的方向: 竖屏 或 横屏
         </string>
-    <string name="general_usage_step3">3. 剪切边界, 文字大小将相应变化 (如果设定为按照宽度缩放)</string>
+    <string name="general_usage_step3">3. 切边，文字大小将相应变化 (如果设定为按照宽度缩放)</string>
     <string name="general_usage_step4">
         4. 享受阅读!</string>
     <!--<string name="help_taps">-->

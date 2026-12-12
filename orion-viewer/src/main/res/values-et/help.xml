@@ -15,4 +15,5 @@
     <string name="dictionary_help">Avab välise kausta. Seadistustes saad soovitud kausta valida.</string>
     <string name="tap_help">Puutealad võimaldavad seadme ekraani erinevaid alasid siduda levinud käskudega. Need on 3x3 ruudud, millele kasutaja saab määrata tegevusi lühikese (ülasilt) või pika puudutuse (alasilt) jaoks.</string>
     <string name="bookmarks_export_help">Võimaldab kasutajal eksportida järjehoidjaid (kas kõikidest raamatutest või vaid avatud raamatust). Järjehoidjad eksporditakse xml-faili, mille nimi moodustub avatud raamatu nimest + [bookmarks.xml või all_bookmarks.xml] eesliitest. See eelistus on saadaval Järjehoidjate ekraanimenüüs.</string>
+    <string name="menu_help">Menüü: klõpsa ekraani keskpunkti (pikem puudutus avab seadistused). Ülemises reas on rakenduse sulgemine, sõnastik, raamatu seadistused ja üldseadistused; selllise ikooni⋮ taga on veel järgmised valikud: faili jagamine, avamine, abi ja teave. Alumises osas on lehekülje liugur, suum, kärpimine, järjehoidjad, sisukord, otsing ja teksti valimine. Ekraani keskpunkti puudutamist saab muuta puudutusvööndite seadistustes.</string>
 </resources>
