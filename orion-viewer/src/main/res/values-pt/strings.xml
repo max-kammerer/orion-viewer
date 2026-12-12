@@ -40,7 +40,7 @@
     <string name="color_mode_grayscale_dark">Tons de cinzento em fundo cinzento escuro</string>
     <string name="color_mode_white_on_blue">Texto branco em fundo azul</string>
     <string name="select_color_mode">Escolha o modo de cor para trocar</string>
-    <string name="saveFileNameTooltip">NomeDoArquivo.extensão</string>
+    <string name="saveFileNameTooltip">NomeDoFicheiro.extensão</string>
     <string name="save">Gravar</string>
     <string name="orientation_default_rotation">Aplicação Predefinida</string>
 </resources>
