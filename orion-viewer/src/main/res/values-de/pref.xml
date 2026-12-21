@@ -118,4 +118,6 @@
     <string name="settings_transfer_failed">Konnte auf die Datei nicht zugreifen: %1$s</string>
     <string name="pref_open_archives_as_comics_desc">Zeigt diese Archive im Dateimanager und bietet die App zum Öffnen dieser Archive aus anderen Apps an</string>
     <string name="pref_open_archives_as_comics">ZIP und RAR als Comic-Buch öffnen</string>
+    <string name="pref_showOffsetAsMap">Versatz als Seitenübersicht</string>
+    <string name="pref_showOffsetAsMap_desc">Ein Rahmen der Seite zeigt den auf dem Bildschirm sichtbaren Ausschnitt statt Seitenzahlen. Ist ausgeblendet, wenn die gesamte Seite angezeigt wird</string>
 </resources>
