@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="contribution_code">• implementera <a href="https://github.com/max-kammerer/orion-viewer/?tab=readme-ov-file#how-to-build-project">ny funktion</a> eller <a href="https://github.com/max-kammerer/orion-viewer/issues">lös en bugg</a></string>
-    <string name="contribution_do_translation">• översätt <a href="https://github.com/max-kammerer/orion-viewer/wiki/Translations">applikationen till andra språk</a> eller förbättra en befintlig översättning</string>
+    <string name="contribution_code">• implementera en <a href="https://github.com/max-kammerer/orion-viewer/?tab=readme-ov-file#how-to-build-project">ny funktion</a> eller <a href="https://github.com/max-kammerer/orion-viewer/issues">rätta ett fel</a></string>
+    <string name="contribution_do_translation">• översätta <a href="https://github.com/max-kammerer/orion-viewer/wiki/Translations">programmet till andra språk</a> eller förbättra en befintlig översättning</string>
     <string name="contribution_intro">Orion Viewer är ett projekt med öppen källkod och du kan hjälpa till att förbättra det!</string>
-    <string name="contribution_report_bug">• föreslå en funktion eller rapportera ett problem till <a href="https://github.com/max-kammerer/orion-viewer/issues">ärendehanterare</a></string>
-    <string name="contribution_review">• skriv ett applikationsomdöme<a href="https://play.google.com/store/apps/details?id=universe.constellation.orion.viewer">på Google Play</a> eller någon annan plattform</string>
+    <string name="contribution_report_bug">• föreslå en funktion eller rapportera ett problem i <a href="https://github.com/max-kammerer/orion-viewer/issues">ärendehanteraren</a></string>
+    <string name="contribution_review">• skriva ett <a href="https://play.google.com/store/apps/details?id=universe.constellation.orion.viewer">omdöme på Google Play</a> eller på någon annan plattform</string>
+    <string name="contribution_ways">Det finns många sätt att bidra till projektet</string>
+    <string name="contribution_design">• utforma ett nytt programtema eller ett nytt användargränssnitt eller en ny användarupplevelse, eller båda</string>
+    <string name="contribution_survey">Hjälp till att förbättra programmet genom att svara på enkäten! (5–10 minuter)</string>
+    <string name="survey_title">Användarenkät</string>
+    <string name="survey_purpose">Svaren avgör vilka funktioner som kommer härnäst.</string>
+    <string name="survey_take">Svara på enkäten</string>
+    <string name="survey_thanks">Tack för att du deltog!</string>
+    <string name="survey_reopen">Öppna enkäten igen</string>
 </resources>
