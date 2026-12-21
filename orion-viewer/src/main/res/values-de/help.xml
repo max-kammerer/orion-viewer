@@ -25,4 +25,5 @@
     <string name="apply">Aktuelle Einstellungen anwenden.</string>
     <string name="escape">Zurück/Abbruch.</string>
     <string name="rotation">Dreht das Dokument um 90 Grad im Uhrzeigersinn. Ein langer Klick dreht das Dokument gegen den Uhrzeigersinn.</string>
+    <string name="menu_help">"Menü: auf die Mitte des Bildschirms tippen (durch langes Drücken werden die Einstellungen geöffnet).\n\nIn der oberen Leiste befinden sich:\n Beenden\n    Wörterbuch\n    Bucheinstellungen\n    Einstellungen\n\nÜber das Symbol ⋮ werden weitere Optionen angezeigt:\n    Datei teilen\n    Öffnen\n    Hilfe\n    Info\n\nIm unteren Bereich befinden sich:\n    Seitenschieberegler\n    Zoom\n    Zuschneiden\n    Lesezeichen\n    Inhaltsverzeichnis\n    Suche\n    Textauswahl\n\nDie Funktion für das Tippen in die Bildschirmmitte kann in den Einstellungen für die Tippzonen geändert werden."</string>
 </resources>
