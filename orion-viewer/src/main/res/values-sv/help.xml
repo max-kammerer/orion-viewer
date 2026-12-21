@@ -7,6 +7,13 @@
     <string name="general_usage_step1">1. Öppna dokument (zooma efter bredd som standard)</string>
     <string name="dictionary_help">Öppnar externt lexikon. Välj passande Lexikon-applikation i Inställningar.</string>
     <string name="zoom">Öppnar zoom-ruta. Noll zoom-värde innebär zoomning efter bredd.</string>
-    <string name="rotation">Roterar dokument till 90 grader medurs. Långt tryck roterar moturs.</string>
-    <string name="general_usage_step3">3. Gränser för beskärning, textstorleken ändras i enlighet med ändrade gränser (om zoomning efter bredd anges)</string>
+    <string name="rotation">Roterar dokumentet 90 grader medurs. Ett långt klick roterar moturs.</string>
+    <string name="general_usage_step3">3. Beskär kanterna, textstorleken ändras efter kanterna (om zoomning efter bredd har angetts)</string>
+    <string name="crop">Öppnar beskärningsdialogen. Värdena är relativa till sidstorleken. Ett långt klick på plus eller minus ändrar värdet med 10%. Negativa värden lägger till marginaler.</string>
+    <string name="escape">Return/Escape.</string>
+    <string name="general_usage">Så här gör du</string>
+    <string name="navigation_help">Öppnar dialogrutan för sidlayout. När du läser serier eller tittar i böcker med bilder kan du välja en lämplig sidlayout.</string>
+    <string name="tap_help">Tryckzoner kopplar olika delar av skärmen till vanliga kommandon. Det finns 3x3 rutor där du kan ange åtgärder för korta (övre etiketten) och långa (nedre etiketten) tryck.</string>
+    <string name="bookmarks_export_help">Du kan exportera bokmärken för alla böcker eller den aktuella. Bokmärken exporteras till en XML-fil med den öppnade bokens namn följt av [bookmarks.xml eller all_bookmarks.xml]. Alternativet finns i menyn på bokmärkesskärmen.</string>
+    <string name="menu_help">Meny: tryck mitt på skärmen (ett långt tryck öppnar inställningarna). Översta raden har avsluta, ordbok, bokinställningar och inställningar. ⋮ visar fler alternativ där, som dela fil, öppna, hjälp och om. Nederdelen har sidreglage, zoom, beskärning, bokmärken, disposition, sökning och textmarkering. Mittknappens funktion kan ändras i tryckzonerna.</string>
 </resources>
