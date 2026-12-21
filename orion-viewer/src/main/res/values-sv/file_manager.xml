@@ -11,4 +11,11 @@
     <string name="file_manager_sdcard">SD-kort</string>
     <string name="file_manager_internal_storage">Internt lagringsutrymme</string>
     <string name="file_manager_grant_read_permissions">Bevilja läsrättigheter</string>
+    <string name="file_manager_contribution">Bidra</string>
+    <string name="file_manager_select_tip">Välj en fil att öppna i Orion Viewer</string>
+    <string name="file_manager_nav_locations">Platser</string>
+    <string name="file_manager_nav_other">Annat</string>
+    <string name="file_manager_nav_system_select">Välj fil i systemet</string>
+    <string name="file_manager_primary_storage">Primär lagring</string>
+    <string name="file_manager_nav_open">Öppna</string>
 </resources>
