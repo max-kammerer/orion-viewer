@@ -22,4 +22,10 @@
     <string name="export_bookmarks_menu_item">Exportera nuvarande bokmärken</string>
     <string name="menu_navigation_text">Sidlayout</string>
     <string name="menu_tap_text">Tryckzoner</string>
+    <string name="menu_zoom_text">Zoom</string>
+    <string name="menu_outline_text">Disposition</string>
+    <string name="menu_key_binder_text">Tangentbindningar</string>
+    <string name="menu_other">Annat …</string>
+    <string name="import_current_bookmarks_menu_item">Lägg till från …</string>
+    <string name="msg_share_file_failed">Det går inte att dela filen från den här platsen</string>
 </resources>
