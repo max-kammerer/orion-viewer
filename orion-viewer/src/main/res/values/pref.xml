@@ -98,6 +98,7 @@
     <string name="pref_book_page_numbering_message">Number printed on the current page (the first of the two on a spread). Leave empty to reset the numbering.</string>
 
     <string name="pref_category_page">Page</string>
+    <string name="pref_category_tap_navigation">Tap navigation</string>
     <string name="pref_category_colors">Colors</string>
     <string name="layout_past_edges">Allow scrolling past the edges</string>
     <string name="layout_inside_page">Stay within the page</string>
@@ -109,7 +110,7 @@
     <string name="pref_walk_order">Page traversal</string>
     <string name="pref_walk_order_desc">Page traversal: %s</string>
 
-    <string name="pref_page_layout">Page layout</string>
+    <string name="pref_page_layout">@string/menu_navigation_text</string>
 
     <string name="application_settings_title">Application Settings</string>
     <string name="pref_default_book_setting">Default Book Settings</string>

@@ -41,6 +41,7 @@ class BookNavigationSettingsTest {
         inst.waitForIdleSync()
         onActivity {
             val preference = it.settings.findPreference<ListPreference>(key)!!
+            assertEquals(it.getString(R.string.pref_category_tap_navigation), preference.parent?.title)
             assertEquals(it.getString(label), preference.summary)
             assertEquals(R.layout.navigation_preview, preference.widgetLayoutResource)
         }

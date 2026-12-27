@@ -1,14 +1,17 @@
 package universe.constellation.orion.viewer.prefs
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.os.Bundle
 import android.text.InputType
+import android.widget.TextView
 import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
+import androidx.preference.PreferenceViewHolder
 import universe.constellation.orion.viewer.PageNumbering
 import universe.constellation.orion.viewer.OrionBaseActivity
 import universe.constellation.orion.viewer.R
@@ -29,6 +32,17 @@ class OrionBookPreferencesActivityX : OrionBaseActivity() {
                 .replace(R.id.settings_container, OrionBookPreferencesFragment())
                 .commit()
         }
+    }
+}
+
+private class ContrastPreference(context: Context) : ListPreference(context) {
+    init {
+        widgetLayoutResource = R.layout.contrast_value
+    }
+
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+        super.onBindViewHolder(holder)
+        (holder.findViewById(R.id.contrast_value) as TextView).text = entry
     }
 }
 
@@ -184,10 +198,15 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
                         entryValues = default_zoom_option.stringArray
                     }
                 }
+            }
+
+            preferenceScreen.category {
+                title = pref_category_tap_navigation.stringRes
 
                 intListWithIcons {
                     key = PAGE_LAYOUT.prefKey
                     title = pref_page_layout.stringRes
+                    isSingleLineTitle = false
                     dialogTitle = title
                     setDefaultValue("0")
                     entries = page_layout_desc.stringArray
@@ -211,10 +230,9 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
                     preference(ColorModePreference(context, childFragmentManager, period)) {}
                 }
 
-                list {
+                preference(ContrastPreference(context)) {
                     key = CONTRAST.prefKey
                     title = pref_book_contrast.stringRes
-                    summaryProvider = selectedEntry
                     dialogTitle = title
 
                     val values = Array(17) { index ->

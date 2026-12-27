@@ -79,6 +79,7 @@
     <string name="pref_book_page_numbering_message">Номер, напечатанный на текущей странице (для разворота — первой из двух). Пустое поле сбрасывает нумерацию.</string>
 
     <string name="pref_category_page">Страница</string>
+    <string name="pref_category_tap_navigation">Навигация по тапам</string>
     <string name="pref_category_colors">Цвета</string>
     <string name="layout_past_edges">С выходом за края</string>
     <string name="layout_inside_page">В пределах страницы</string>
