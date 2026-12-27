@@ -149,10 +149,10 @@
     </string-array>
 
     <string-array name="walk_orders_desc">
-        <item>@string/ABCD</item>
-        <item>@string/ACBD</item>
-        <item>@string/BADC</item>
-        <item>@string/BDAC</item>
+        <item>@string/walk_rows_ltr</item>
+        <item>@string/walk_columns_ltr</item>
+        <item>@string/walk_rows_rtl</item>
+        <item>@string/walk_columns_rtl</item>
     </string-array>
 
     <string-array name="walk_orders">

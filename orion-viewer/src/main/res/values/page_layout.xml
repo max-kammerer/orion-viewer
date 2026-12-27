@@ -4,6 +4,11 @@
         <item>@drawable/navigation2</item>
         <item>@drawable/navigation3</item>
     </array>
+    <string-array name="page_layout_desc">
+        <item>@string/layout_past_edges</item>
+        <item>@string/layout_inside_page</item>
+        <item>@string/layout_past_bottom</item>
+    </string-array>
     <string-array name="page_layout_values">
         <item>0</item>
         <item>1</item>

@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<universe.constellation.orion.viewer.android.CheckableLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
+<universe.constellation.orion.viewer.android.CheckableLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:textAppearance="?android:attr/textAppearanceLarge"
     android:gravity="center_vertical"
-    android:checkMark="?android:attr/listChoiceIndicatorSingle"
-    android:paddingLeft="6dip"
-    android:paddingRight="6dip">
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
 
-    <ImageView android:id="@+id/ibutton"
-             android:layout_width="wrap_content" android:layout_height="wrap_content"
-             android:clickable="true" android:background="#ddd"
-             app:srcCompat="@drawable/new_cut" android:layout_gravity="center" android:layout_weight="0"/>
+    <include layout="@layout/navigation_preview"
+        android:layout_width="60dp"
+        android:layout_height="60dp" />
 
     <CheckedTextView
         android:id="@android:id/text1"
-        android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
-        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:textAppearance="?android:attr/textAppearanceMedium"
         android:gravity="center_vertical"
-        android:checkMark="?android:attr/listChoiceIndicatorSingle"
-        android:layout_weight="1"/>
+        android:checkMark="?android:attr/listChoiceIndicatorSingle" />
 
 </universe.constellation.orion.viewer.android.CheckableLinearLayout>

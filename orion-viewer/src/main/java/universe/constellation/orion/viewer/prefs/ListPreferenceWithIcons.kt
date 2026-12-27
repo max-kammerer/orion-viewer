@@ -22,23 +22,21 @@ package universe.constellation.orion.viewer.prefs
 import android.content.Context
 import android.util.AttributeSet
 import androidx.preference.ListPreference
+import androidx.preference.PreferenceViewHolder
+import universe.constellation.orion.viewer.R
 
-open class ListPreferenceWithIcons : ListPreference {
+open class ListPreferenceWithIcons @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null
+) : ListPreference(context, attrs) {
+    init {
+        summaryProvider = SimpleSummaryProvider.getInstance()
+        widgetLayoutResource = R.layout.navigation_preview
+    }
 
-    var iconsRes: IntArray? = null
-
-    @JvmOverloads
-    constructor(
-        context: Context,
-        attrs: AttributeSet?,
-        defStyleAttr: Int,
-        defStyleRes: Int = 0
-    ) : super(context, attrs, defStyleAttr, defStyleRes)
-
-    @JvmOverloads
-    constructor(
-        context: Context,
-        attrs: AttributeSet? = null
-    ) : super(context, attrs)
-
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+        super.onBindViewHolder(holder)
+        val preview = holder.findViewById(R.id.navigation_preview) as NavigationPreview
+        preview.bind(value)
+    }
 }

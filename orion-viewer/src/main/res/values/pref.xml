@@ -42,7 +42,7 @@
     <string name="pref_rotate_new_book_on_opening">Rotate new book on opening</string>
 
     <string name="pref_screen_orientation">Screen orientation</string>
-    <string name="pref_screen_orientation_desc">Screen orientation: %s (restart application to apply)</string>
+    <string name="pref_screen_orientation_desc">%s (restart to apply)</string>
 
     <string name="pref_book_screen_orientation">Screen orientation for current book</string>
     <string name="pref_book_screen_orientation_desc">Screen orientation: %s</string>
@@ -97,6 +97,15 @@
     <string name="pref_book_page_numbering_desc">Document page %2$d is book page %1$s</string>
     <string name="pref_book_page_numbering_message">Number printed on the current page (the first of the two on a spread). Leave empty to reset the numbering.</string>
 
+    <string name="pref_category_page">Page</string>
+    <string name="pref_category_colors">Colors</string>
+    <string name="layout_past_edges">Allow scrolling past the edges</string>
+    <string name="layout_inside_page">Stay within the page</string>
+    <string name="layout_past_bottom">Allow scrolling past the bottom only</string>
+    <string name="walk_rows_ltr">Rows, left to right</string>
+    <string name="walk_columns_ltr">Columns, left to right</string>
+    <string name="walk_rows_rtl">Rows, right to left</string>
+    <string name="walk_columns_rtl">Columns, right to left</string>
     <string name="pref_walk_order">Page traversal</string>
     <string name="pref_walk_order_desc">Page traversal: %s</string>
 
@@ -104,7 +113,7 @@
 
     <string name="application_settings_title">Application Settings</string>
     <string name="pref_default_book_setting">Default Book Settings</string>
-    <string name="pref_default_book_setting_desc">Will be also applied to currently opened book!</string>
+    <string name="pref_default_book_setting_desc">Also applies to the open book</string>
 
     <string name="book_pref_title">Current Book Options</string>
 

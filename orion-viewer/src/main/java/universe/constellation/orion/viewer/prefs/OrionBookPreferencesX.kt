@@ -5,6 +5,7 @@ import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.os.Bundle
 import android.text.InputType
 import androidx.preference.EditTextPreference
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
@@ -97,7 +98,7 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
                 list {
                     key = PAGES_PER_SHEET.prefKey
                     title = pref_book_pages_per_sheet.stringRes
-                    summary = pref_book_pages_per_sheet_desc.stringRes
+                    summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
                     dialogTitle = pref_book_pages_per_sheet.stringRes
                     setDefaultValue("1")
 
@@ -152,50 +153,31 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
 
         fun DSLPreferenceFragment.bookPreferences(preferenceScreen: PreferenceScreen, isGeneral: Boolean) {
 
+            val selectedEntry = ListPreference.SimpleSummaryProvider.getInstance()
+
             preferenceScreen.category {
-                isIconSpaceReserved = false //TODO
+                title = pref_category_page.stringRes
 
-                list {
-                    key = DICTIONARY.prefKey
-                    title = pref_dictionary.stringRes
-                    summary = pref_dictionary_desc.stringRes
-                    dialogTitle = pref_dictionary.stringRes
-
-                    if (!isGeneral) {
-                        setDefaultValue("DEFAULT")
-                        entries = arrayOf("DEFAULT", *dictionaries_desc.stringArray)
-                        entryValues = arrayOf("DEFAULT", *dictionaries.stringArray)
-                    } else {
-                        setDefaultValue(DEFAULT_DICTIONARY)
-                        entries = dictionaries_desc.stringArray
-                        entryValues = dictionaries.stringArray
-                    }
-                }
-
-                //preference<OrionListPreference> {
                 list {
                     key = SCREEN_ORIENTATION.prefKey
                     title = pref_screen_orientation.stringRes
-                    summary = if (!isGeneral) pref_book_screen_orientation_desc.stringRes else pref_screen_orientation_desc.stringRes
-                    dialogTitle = pref_screen_orientation.stringRes
+                    if (isGeneral) summary = pref_screen_orientation_desc.stringRes
+                    else summaryProvider = selectedEntry
+                    dialogTitle = title
                     setDefaultValue("DEFAULT")
 
-                    screen_orientation_full_desc.stringArray.let {
-                        if (!isGeneral) {
-                            it[0] = orientation_default_rotation.stringRes
-                        }
-                        entries = it
+                    entries = screen_orientation_full_desc.stringArray.apply {
+                        if (!isGeneral) this[0] = orientation_default_rotation.stringRes
                     }
                     entryValues = screen_orientation_full.stringArray
                 }
 
                 if (isGeneral) {
-                    //preference<OrionListPreference> {
                     list {
                         key = ZOOM.prefKey
                         title = pref_bookDefaultZoom.stringRes
-                        summary = pref_bookDefaultZoom_desc.stringRes
-                        dialogTitle = pref_bookDefaultZoom.stringRes
+                        summaryProvider = selectedEntry
+                        dialogTitle = title
                         setDefaultValue("0")
 
                         entries = default_zoom_option_desc.stringArray
@@ -206,27 +188,24 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
                 intListWithIcons {
                     key = PAGE_LAYOUT.prefKey
                     title = pref_page_layout.stringRes
-                    summary = pref_page_layout.stringRes
-                    dialogTitle = pref_page_layout.stringRes
+                    dialogTitle = title
                     setDefaultValue("0")
-
-                    entries = arrayOf("", "", "")
-                    entryValues = arrayOf("0", "1", "2")
-                    iconsRes = intArrayOf(R.drawable.navigation1, R.drawable.navigation2, R.drawable.navigation3)
+                    entries = page_layout_desc.stringArray
+                    entryValues = page_layout_values.stringArray
                 }
 
-//                preference<OrionListPreference> {
-                list {
+                listWithIcons {
                     key = WALK_ORDER.prefKey
                     title = pref_walk_order.stringRes
-                    summary = pref_walk_order_desc.stringRes
-                    dialogTitle = pref_walk_order.stringRes
+                    dialogTitle = title
                     setDefaultValue(ABCD.stringRes)
-                    setDialogIcon(R.drawable.walk_order)
-
                     entries = walk_orders_desc.stringArray
                     entryValues = walk_orders.stringArray
                 }
+            }
+
+            preferenceScreen.category {
+                title = pref_category_colors.stringRes
 
                 for (period in ReadingPeriod.entries) {
                     preference(ColorModePreference(context, childFragmentManager, period)) {}
@@ -235,7 +214,8 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
                 list {
                     key = CONTRAST.prefKey
                     title = pref_book_contrast.stringRes
-                    summary = pref_book_contrast_desc.stringRes
+                    summaryProvider = selectedEntry
+                    dialogTitle = title
 
                     val values = Array(17) { index ->
                         when {
@@ -249,27 +229,11 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
                     entryValues = values
                     setDefaultValue("100")
                 }
-
-                if (!isGeneral) {
-                    //preference<SeekBarPreference> {
-                    seekBar {
-                        //isCurrentBookOption = !isGeneral
-                        key = THRESHOLD.prefKey
-                        title = pref_book_threshold.stringRes
-                        summary = pref_book_threshold_desc.stringRes
-                        showSeekBarValue = true
-
-                        min = 1
-                        max = 255
-                        setDefaultValue(255)
-                    }
-                }
             }
 
             if (isGeneral) {
                 preferenceScreen.category {
                     title = pref_default_crop.stringRes
-                    isIconSpaceReserved = false
 
                     listOf(
                         GlobalOptions.DEFAULT_CROP_LEFT to crop_left,
@@ -287,18 +251,43 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
                         }
                     }
                 }
-            }
-
-            if (!isGeneral) {
+            } else {
                 preferenceScreen.category {
                     title = pref_book_logical_pages.stringRes
-                    isIconSpaceReserved = false
-
                     pageNumberingPreferences(this)
+                }
+            }
+
+            preferenceScreen.category {
+                title = pref_category_add_parameters.stringRes
+
+                list {
+                    key = DICTIONARY.prefKey
+                    title = pref_dictionary.stringRes
+                    summaryProvider = selectedEntry
+                    dialogTitle = title
+                    if (isGeneral) {
+                        setDefaultValue(DEFAULT_DICTIONARY)
+                        entries = dictionaries_desc.stringArray
+                        entryValues = dictionaries.stringArray
+                    } else {
+                        setDefaultValue("DEFAULT")
+                        entries = arrayOf(orientation_default.stringRes, *dictionaries_desc.stringArray)
+                        entryValues = arrayOf("DEFAULT", *dictionaries.stringArray)
+                    }
+                }
+
+                if (!isGeneral) {
+                    seekBar {
+                        key = THRESHOLD.prefKey
+                        title = pref_book_threshold.stringRes
+                        showSeekBarValue = true
+                        min = 1
+                        max = 255
+                        setDefaultValue(255)
+                    }
                 }
             }
         }
     }
 }
-
-

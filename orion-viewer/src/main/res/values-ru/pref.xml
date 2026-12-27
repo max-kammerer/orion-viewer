@@ -34,7 +34,7 @@
     <string name="pref_bookDefaultZoom_desc">Масштаб: %s</string>
     <string name="pref_rotate_new_book_on_opening">Поворачивать книгу при первом открытии</string>
     <string name="pref_screen_orientation">Ориентация экрана</string>
-    <string name="pref_screen_orientation_desc">Ориентация экрана: %s (необходим перезапуск приложения)</string>
+    <string name="pref_screen_orientation_desc">%s (после перезапуска)</string>
     <string name="pref_book_screen_orientation">Ориентация экрана для текущей книги</string>
     <string name="pref_book_screen_orientation_desc">Ориентация экрана для текущей книги: %s</string>
     <string name="pref_close_dialog_on_apply">Закрывать диалог при применении настроек</string>
@@ -78,11 +78,20 @@
     <string name="pref_book_page_numbering_desc">Страница документа %2$d — это страница %1$s в книге</string>
     <string name="pref_book_page_numbering_message">Номер, напечатанный на текущей странице (для разворота — первой из двух). Пустое поле сбрасывает нумерацию.</string>
 
+    <string name="pref_category_page">Страница</string>
+    <string name="pref_category_colors">Цвета</string>
+    <string name="layout_past_edges">С выходом за края</string>
+    <string name="layout_inside_page">В пределах страницы</string>
+    <string name="layout_past_bottom">С выходом только за нижний край</string>
+    <string name="walk_rows_ltr">По строкам слева направо</string>
+    <string name="walk_columns_ltr">По столбцам слева направо</string>
+    <string name="walk_rows_rtl">По строкам справа налево</string>
+    <string name="walk_columns_rtl">По столбцам справа налево</string>
     <string name="pref_walk_order">@string/navigation</string>
     <string name="pref_walk_order_desc">Порядок переходов: %s</string>
     <string name="pref_page_layout">@string/menu_navigation_text</string>
-    <string name="pref_default_book_setting">Параметры по умолчанию для книги</string>
-    <string name="pref_default_book_setting_desc">Будет также применена к текущей открытой книге!</string>
+    <string name="pref_default_book_setting">Настройки новых книг</string>
+    <string name="pref_default_book_setting_desc">Применяются и к открытой книге</string>
     <string name="book_pref_title">Настройки для открытой книги</string>
     <string name="application_settings_title">Настройки приложения</string>
     <string name="pref_screen_backlight_timeout">Подсветка экрана</string>

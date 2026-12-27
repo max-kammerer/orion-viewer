@@ -6,8 +6,6 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.CheckedTextView
-import android.widget.ImageView
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.PreferenceDialogFragmentCompat
 import universe.constellation.orion.viewer.R
@@ -18,7 +16,6 @@ class ListPreferenceWithIconsLayoutDialog : PreferenceDialogFragmentCompat() {
 
     private var mEntries: Array<CharSequence>? = null
     private var mEntryValues: Array<CharSequence>? = null
-    private var mIconsRes: IntArray? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,7 +25,6 @@ class ListPreferenceWithIconsLayoutDialog : PreferenceDialogFragmentCompat() {
             mClickedDialogEntryIndex = preference.findIndexOfValue(preference.value)
             mEntries = preference.entries
             mEntryValues = preference.entryValues
-            mIconsRes = preference.iconsRes
         } else {
             mClickedDialogEntryIndex = savedInstanceState.getInt(
                 SAVE_STATE_INDEX,
@@ -38,9 +34,6 @@ class ListPreferenceWithIconsLayoutDialog : PreferenceDialogFragmentCompat() {
                 savedInstanceState.getCharSequenceArray(SAVE_STATE_ENTRIES)
             mEntryValues = savedInstanceState.getCharSequenceArray(
                 SAVE_STATE_ENTRY_VALUES
-            )
-            mIconsRes = savedInstanceState.getIntArray(
-                SAVE_STATE_ICONS
             )
         }
     }
@@ -59,7 +52,6 @@ class ListPreferenceWithIconsLayoutDialog : PreferenceDialogFragmentCompat() {
             SAVE_STATE_ENTRY_VALUES,
             mEntryValues
         )
-        outState.putIntArray(SAVE_STATE_ICONS, mIconsRes)
     }
 
     private val listPreference: ListPreferenceWithIcons
@@ -73,7 +65,7 @@ class ListPreferenceWithIconsLayoutDialog : PreferenceDialogFragmentCompat() {
                 R.layout.page_layout_pref,
                 android.R.id.text1,
                 mEntries!!,
-                mIconsRes
+                mEntryValues!!
             ), mClickedDialogEntryIndex
         ) { dialog, which ->
             mClickedDialogEntryIndex = which
@@ -110,9 +102,6 @@ class ListPreferenceWithIconsLayoutDialog : PreferenceDialogFragmentCompat() {
         private const val SAVE_STATE_ENTRY_VALUES =
             "ListPreferenceWithIconsLayoutDialog.entryValues"
 
-        private const val SAVE_STATE_ICONS =
-            "ListPreferenceWithIconsLayoutDialog.icons"
-
         fun newInstance(key: String): ListPreferenceWithIconsLayoutDialog {
             val fragment = ListPreferenceWithIconsLayoutDialog()
             val b = Bundle(1)
@@ -128,16 +117,13 @@ class ListPreferenceWithIconsLayoutDialog : PreferenceDialogFragmentCompat() {
         res: Int,
         textViewResourceId: Int,
         entriesText: Array<CharSequence>,
-        private val iconsRes: IntArray?
+        private val entryValues: Array<CharSequence>
     ) :
         ArrayAdapter<CharSequence>(context, res, textViewResourceId, entriesText) {
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View =
             super.getView(position, convertView, parent).apply {
-                val view = findViewById<CheckedTextView>(android.R.id.text1)
-                view.text = ""
-                val button = findViewById<ImageView>(R.id.ibutton)
-                button.setImageResource(iconsRes?.getOrNull(position) ?: 0)
+                findViewById<NavigationPreview>(R.id.navigation_preview).bind(entryValues[position].toString())
             }
 
         override fun hasStableIds(): Boolean {
