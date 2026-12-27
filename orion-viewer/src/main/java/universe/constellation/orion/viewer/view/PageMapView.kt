@@ -104,12 +104,19 @@ class PageMapView @JvmOverloads constructor(
         //at high zoom the part is smaller than a pixel: grown around its center, within the frame
         val minSide = MIN_PART_DP * density
         val isTiny = drawnPart.width() < minSide || drawnPart.height() < minSide
-        if (drawnPart.width() < minSide) {
+        // A narrow or short frame may itself be smaller than the minimum marker size.
+        if (frame.width() <= minSide) {
+            drawnPart.left = frame.left
+            drawnPart.right = frame.right
+        } else if (drawnPart.width() < minSide) {
             val left = (drawnPart.centerX() - minSide / 2).coerceIn(frame.left, frame.right - minSide)
             drawnPart.left = left
             drawnPart.right = left + minSide
         }
-        if (drawnPart.height() < minSide) {
+        if (frame.height() <= minSide) {
+            drawnPart.top = frame.top
+            drawnPart.bottom = frame.bottom
+        } else if (drawnPart.height() < minSide) {
             val top = (drawnPart.centerY() - minSide / 2).coerceIn(frame.top, frame.bottom - minSide)
             drawnPart.top = top
             drawnPart.bottom = top + minSide
