@@ -1,8 +1,12 @@
 package universe.constellation.orion.viewer
 
+import android.os.Build
 import android.view.ViewGroup
 import android.view.WindowManager
 import androidx.core.internal.view.SupportMenuItem
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import universe.constellation.orion.viewer.prefs.GlobalOptions
 
 enum class OptionActions(@JvmField val key: String) {
@@ -10,10 +14,37 @@ enum class OptionActions(@JvmField val key: String) {
 
     FULL_SCREEN("FULL_SCREEN") {
         override fun doAction(activity: OrionViewerActivity, newValue: Boolean) {
-            activity.window.setFlags(
+            val window = activity.window
+            window.setFlags(
                 if (newValue) WindowManager.LayoutParams.FLAG_FULLSCREEN else 0,
                 WindowManager.LayoutParams.FLAG_FULLSCREEN
             )
+            /* The navigation bar too, shown for a while by a swipe from the edge (issue #204). Only
+               since Android 4.4: before the immersive mode any touch brought the navigation bar back
+               and resized the window. */
+            WindowInsetsControllerCompat(window, window.decorView).apply {
+                if (newValue) {
+                    systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    hide(
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) WindowInsetsCompat.Type.systemBars()
+                        else WindowInsetsCompat.Type.statusBars()
+                    )
+                } else {
+                    show(WindowInsetsCompat.Type.systemBars())
+                }
+            }
+            /* The page also under the camera cutout: otherwise the system leaves a black band there. */
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                window.attributes = window.attributes.apply {
+                    layoutInDisplayCutoutMode = if (newValue) {
+                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                    } else {
+                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
+                    }
+                }
+            }
+            //the padding for the cutout changes with the mode, see OrionViewerActivity.fitToInsets
+            ViewCompat.requestApplyInsets(window.decorView)
             activity.device!!.fullScreen(newValue, activity)
         }
     },

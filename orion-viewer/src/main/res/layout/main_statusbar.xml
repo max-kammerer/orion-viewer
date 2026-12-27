@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<universe.constellation.orion.viewer.view.StatusBarLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/orion_status_bar"
     android:layout_width="match_parent"
@@ -69,6 +69,6 @@
         app:srcCompat="@drawable/battery_unknown"
         app:tint="#ff404040"
         android:layout_margin="0dp"/>
-</LinearLayout>
+</universe.constellation.orion.viewer.view.StatusBarLayout>
 
         

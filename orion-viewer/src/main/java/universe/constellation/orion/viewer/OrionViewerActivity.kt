@@ -18,6 +18,9 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDialog
 import androidx.core.internal.view.SupportMenuItem
 import androidx.core.math.MathUtils
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.textfield.TextInputEditText
@@ -53,6 +56,7 @@ import universe.constellation.orion.viewer.test.updateGlobalOptionsFromIntent
 import universe.constellation.orion.viewer.view.FullScene
 import universe.constellation.orion.viewer.view.OrionDrawScene
 import universe.constellation.orion.viewer.view.StatusBar
+import universe.constellation.orion.viewer.view.CutoutPadding
 import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
@@ -147,6 +151,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
 
         fullScene = FullScene(findViewById<View>(R.id.orion_full_scene) as ViewGroup, view, findViewById<View>(R.id.orion_status_bar) as ViewGroup, this)
         fullScene.setDrawOffPage(globalOptions.isDrawOffPage)
+        fitToInsets()
 
         newTouchProcessor = NewTouchProcessorWithScale(view, this)
         view.setOnTouchListener{ _, event ->
@@ -155,6 +160,24 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
         processIntentAndCheckPermission(intent, true)
 
         mainMenu = MainMenu(mainMenuLayout!!, this)
+    }
+
+    /** The document fills the screen. Only the controls need to clear the camera. */
+    private fun fitToInsets() {
+        val frame = findViewById<View>(R.id.main_frame)
+        val controls = listOf(
+            R.id.orion_status_bar, R.id.menu_top_actions, R.id.menu_top_extra,
+            R.id.menu_botton_actions_all, R.id.toolbar
+        ).map { CutoutPadding(findViewById(it)) }
+        ViewCompat.setOnApplyWindowInsetsListener(frame) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            val padding = if (globalOptions.FULL_SCREEN.value) bars else Insets.max(bars, cutout)
+            view.setPadding(padding.left, padding.top, padding.right, padding.bottom)
+            val bounds = insets.displayCutout?.boundingRects.orEmpty()
+            controls.forEach { it.cutouts = bounds }
+            WindowInsetsCompat.CONSUMED
+        }
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
