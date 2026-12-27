@@ -17,6 +17,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
+import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.navigation.NavigationView
@@ -322,9 +323,14 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
         if (addSupportTab) {
             tabLayout.getTabAt(2)?.let { tab ->
                 tab.setText(R.string.file_manager_contribution)
-                globalOptions.OPENED_SURVEY.observe(this) {
-                    tab.icon = getVectorDrawable(OrionHelpActivity.contributionTabIcon(this, it))
-                }
+                // Keep an explicit Observer to avoid the Function1 adapter that failed DEX
+                // verification on an Oppo PGW110 running Android 16 (0.97.8, build 2523).
+                globalOptions.OPENED_SURVEY.observe(this, object : Observer<String> {
+                    override fun onChanged(value: String) {
+                        val icon = OrionHelpActivity.contributionTabIcon(this@OrionFileManagerActivityBase, value)
+                        tab.icon = getVectorDrawable(icon)
+                    }
+                })
             }
         }
     }
