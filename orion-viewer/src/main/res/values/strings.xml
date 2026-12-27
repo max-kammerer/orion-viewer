@@ -75,6 +75,11 @@
     <string name="color_mode_white_on_blue">White on blue background</string>
     <string name="color_mode_custom">Custom colors</string>
     <string name="reading_color_sample" translatable="false">Aa</string>
+    <string name="off_page_background">Background around pages</string>
+    <string name="off_page_background_summary">Set the background for day and night reading</string>
+    <string name="off_page_automatic">Use book colors</string>
+    <string name="off_page_background_hint" formatted="false">0% matches the paper and 100% matches the text. Tap a swatch to choose a fixed color.</string>
+    <string name="off_page_percent">%1$d%%</string>
     <string name="reading_day">Day mode</string>
     <string name="reading_night">Night mode</string>
     <string name="switch_to_day">Switch to day reading. Hold to edit the current colors.</string>

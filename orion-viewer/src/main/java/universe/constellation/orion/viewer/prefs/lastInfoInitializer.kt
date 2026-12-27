@@ -13,10 +13,14 @@ fun initalizer(options: GlobalOptions): LastPageInfo.() -> Unit =
         bottomMargin = options.defaultCropBottom
         walkOrder = options.walkOrder
         pageLayout = options.pageLayout
-        colorMode = options.colorMode
-        customColors = options.customColors
-        initNightColors(options)
+        initColors(options)
     }
+
+internal fun LastPageInfo.initColors(options: GlobalOptions) {
+    colorMode = options.colorMode
+    customColors = options.customColors
+    initNightColors(options)
+}
 
 fun LastPageInfo.initNightColors(options: GlobalOptions) {
     nightColorMode = options.nightColorMode

@@ -81,10 +81,8 @@ class GlobalOptions(
                         context.currentBookParameters?.let { activity.controller?.changeColorMode(it, true) }
                     } else if (APP_LANGUAGE == name) {
                         context.setLanguage(appLanguage)
-                    } else if (DRAW_OFF_PAGE == name) {
-                        activity.fullScene.setDrawOffPage(isDrawOffPage)
-                        //TODO ?
-                        activity.view.invalidate()
+                    } else if (name == DRAW_OFF_PAGE || name == DAY_BACKGROUND || name == NIGHT_BACKGROUND) {
+                        activity.fullScene.updateBackground()
                     }
                 }
 
@@ -169,8 +167,12 @@ class GlobalOptions(
         prefs.getInt(key, 0).coerceIn(0, DEFAULT_CROP_MAX)
 
 
-    val isDrawOffPage: Boolean
-        get() = getBooleanProperty(DRAW_OFF_PAGE, instance.device !is EInkDevice)
+    internal fun offPageBackground(night: Boolean): OffPageBackground {
+        val key = if (night) NIGHT_BACKGROUND else DAY_BACKGROUND
+        // Older settings and backups have a single checkbox for both periods.
+        val drawOffPage = getBooleanProperty(DRAW_OFF_PAGE, instance.device !is EInkDevice)
+        return OffPageBackground.parse(getStringProperty(key, ""), drawOffPage)
+    }
 
     val isActionBarVisible: Boolean
         get() = getBooleanProperty(SHOW_ACTION_BAR.key, SHOW_ACTION_BAR.defaultValue)
@@ -333,6 +335,8 @@ class GlobalOptions(
         const val FULL_SCREEN: String = "FULL_SCREEN"
 
         const val DRAW_OFF_PAGE: String = "DRAW_OFF_PAGE"
+        const val DAY_BACKGROUND = "DAY_BACKGROUND"
+        const val NIGHT_BACKGROUND = "NIGHT_BACKGROUND"
 
         const val SHOW_ACTION_BAR: String = "SHOW_ACTION_BAR"
 

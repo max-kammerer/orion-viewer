@@ -7,7 +7,6 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.View
-import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
 import android.widget.CheckBox
 import android.widget.EditText
@@ -214,12 +213,6 @@ class CustomColorsDialog : DialogFragment() {
             text.setOnFocusChangeListener { _, focused -> if (focused) target.check(R.id.pick_text_color) }
             background.setOnFocusChangeListener { _, focused -> if (focused) target.check(R.id.pick_background_color) }
             target.setOnCheckedChangeListener { _, _ -> update() }
-            picker.setOnFocusChangeListener { v, focused ->
-                if (focused) {
-                    val keyboard = v.context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-                    keyboard.hideSoftInputFromWindow(v.windowToken, 0)
-                }
-            }
             for (i in 0 until target.childCount) {
                 target.getChildAt(i).setOnClickListener { picker.requestFocus() }
             }

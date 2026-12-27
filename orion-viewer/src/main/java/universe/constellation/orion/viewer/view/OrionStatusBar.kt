@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.ColorStateList
-import android.graphics.Color
 import android.graphics.Point
 import android.graphics.Rect
 import android.os.BatteryManager
@@ -20,7 +19,6 @@ import universe.constellation.orion.viewer.OrionBookListener
 import universe.constellation.orion.viewer.OrionViewerActivity
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.dpToPixels
-import universe.constellation.orion.viewer.util.ColorUtil
 
 class StatusBar(
     private val fullScene: ViewGroup,
@@ -133,22 +131,21 @@ class StatusBar(
         visibility = if (show) View.VISIBLE else View.GONE
     }
 
-    fun setColorMatrix(colorMatrix: FloatArray?) {
-        val transformedColor = ColorUtil.transformColor(Color.BLACK, colorMatrix)
+    fun setColor(color: Int) {
         (0 until panel.childCount).forEach {
             when (val child = panel.getChildAt(it)) {
                 is TextView -> {
-                    child.setTextColor(transformedColor)
+                    child.setTextColor(color)
                 }
 
                 is PageMapView -> {
-                    child.setColor(transformedColor)
+                    child.setColor(color)
                 }
 
                 is ImageView -> {
                     ImageViewCompat.setImageTintList(
                         child,
-                        ColorStateList.valueOf(transformedColor)
+                        ColorStateList.valueOf(color)
                     );
                 }
             }

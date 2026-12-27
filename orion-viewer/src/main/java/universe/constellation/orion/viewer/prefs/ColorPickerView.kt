@@ -9,6 +9,7 @@ import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import android.view.inputmethod.InputMethodManager
 
 /** Saturation and brightness above a hue strip. The HEX fields provide keyboard input. */
 class ColorPickerView(context: Context, attrs: AttributeSet) : View(context, attrs) {
@@ -27,6 +28,15 @@ class ColorPickerView(context: Context, attrs: AttributeSet) : View(context, att
     private val fieldHeight get() = height - 58 * dp
     private val hueY get() = height - 24 * dp
     var onColorPicked: ((Int) -> Unit)? = null
+
+    init {
+        setOnFocusChangeListener { _, focused ->
+            if (focused) {
+                val keyboard = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                keyboard.hideSoftInputFromWindow(windowToken, 0)
+            }
+        }
+    }
 
     var color: Int
         get() = Color.HSVToColor(hsv)

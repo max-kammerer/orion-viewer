@@ -51,11 +51,10 @@
             app:maxValue="50"
             app:minValue="0" />
 
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="DRAW_OFF_PAGE"
-            android:summary="@string/pref_renderOffPage"
-            android:title="@string/pref_renderOffPage"
+        <Preference
+            android:key="OFF_PAGE_BACKGROUND"
+            android:title="@string/off_page_background"
+            android:summary="@string/off_page_background_summary"
             app:iconSpaceReserved="false" />
 
         <CheckBoxPreference

@@ -48,6 +48,7 @@ import universe.constellation.orion.viewer.layout.SimpleLayoutStrategy
 import universe.constellation.orion.viewer.prefs.GlobalOptions
 import universe.constellation.orion.viewer.prefs.OrionApplication
 import universe.constellation.orion.viewer.prefs.initalizer
+import universe.constellation.orion.viewer.prefs.initColors
 import universe.constellation.orion.viewer.prefs.initNightColors
 import universe.constellation.orion.viewer.util.ColorUtil
 import universe.constellation.orion.viewer.selection.NewTouchProcessor
@@ -152,12 +153,9 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
         val view = findViewById<OrionDrawScene>(R.id.view)
 
         fullScene = FullScene(findViewById<View>(R.id.orion_full_scene) as ViewGroup, view, findViewById<View>(R.id.orion_status_bar) as ViewGroup, this)
-        fullScene.setDrawOffPage(globalOptions.isDrawOffPage)
-        if (globalOptions.nightReading) {
-            // Use the night background while the book and its own palette are loading.
-            val defaults = LastPageInfo().apply { initNightColors(globalOptions) }
-            fullScene.setColorMatrix(ColorUtil.getColorMode(defaults, night = true))
-        }
+        // Use the default palette until the book and its own colors are loaded.
+        val defaults = LastPageInfo().apply { initColors(globalOptions) }
+        fullScene.setColorMatrix(ColorUtil.getColorMode(defaults, globalOptions.nightReading))
         fitToInsets()
 
         newTouchProcessor = NewTouchProcessorWithScale(view, this)

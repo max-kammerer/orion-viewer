@@ -2,7 +2,7 @@
 package universe.constellation.orion.viewer.view
 
 import android.annotation.SuppressLint
-import android.graphics.drawable.ColorDrawable
+import android.graphics.Color
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
@@ -10,18 +10,12 @@ import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import universe.constellation.orion.viewer.OrionBookListener
 import universe.constellation.orion.viewer.OrionViewerActivity
 import universe.constellation.orion.viewer.R
+import universe.constellation.orion.viewer.prefs.OffPageBackground
+import universe.constellation.orion.viewer.util.ColorUtil
 import androidx.core.graphics.drawable.toDrawable
 
-interface Scene  {
-    fun setColorMatrix(colorMatrix: FloatArray?) {
-    }
-
-    fun setDrawOffPage(drawOffPage: Boolean) {
-    }
-}
-
 @SuppressLint("UseCompatLoadingForDrawables")
-class FullScene(private val scene: ViewGroup, val drawView: OrionDrawScene, statusBar: ViewGroup, val context: OrionViewerActivity) : Scene, OrionBookListener {
+class FullScene(private val scene: ViewGroup, val drawView: OrionDrawScene, statusBar: ViewGroup, val context: OrionViewerActivity) : OrionBookListener {
 
     val statusBarHelper = StatusBar(scene, statusBar, context)
 
@@ -38,12 +32,17 @@ class FullScene(private val scene: ViewGroup, val drawView: OrionDrawScene, stat
         statusBarHelper.onNewBook(title, pageCount)
     }
 
-    override fun setColorMatrix(colorMatrix: FloatArray?) {
-        colorStuff.setColorMatrix(scene, colorMatrix)
-        statusBarHelper.setColorMatrix(colorMatrix)
+    fun setColorMatrix(colorMatrix: FloatArray?) {
+        colorStuff.setColorMatrix(colorMatrix)
+        updateBackground()
     }
 
-    override fun setDrawOffPage(drawOffPage: Boolean) {
-        colorStuff.renderOffPage(scene, drawOffPage)
+    fun updateBackground() {
+        val options = context.globalOptions
+        val matrix = colorStuff.colorMatrix
+        val background = options.offPageBackground(options.nightReading).color(matrix)
+        scene.setBackgroundColor(background)
+        val ink = ColorUtil.transformColor(Color.BLACK, matrix)
+        statusBarHelper.setColor(OffPageBackground.readableInk(ink, background))
     }
 }

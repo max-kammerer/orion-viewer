@@ -66,7 +66,11 @@ class BehaviourPreferenceFragment : SwitchHeaderPreferenceFragment() {
 
 class AppearancePreferenceFragment : SwitchHeaderPreferenceFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-         setPreferencesFromResource(R.xml.user_pref_appearance, rootKey)
+        setPreferencesFromResource(R.xml.user_pref_appearance, rootKey)
+        findPreference<Preference>("OFF_PAGE_BACKGROUND")!!.setOnPreferenceClickListener {
+            OffPageBackgroundDialog().show(childFragmentManager, it.key)
+            true
+        }
     }
 }
 
