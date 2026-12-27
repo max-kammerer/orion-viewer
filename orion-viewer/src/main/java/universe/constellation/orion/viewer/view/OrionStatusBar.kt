@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.graphics.Point
 import android.graphics.Rect
 import android.os.BatteryManager
 import android.view.View
@@ -30,6 +31,7 @@ class StatusBar(
     private val panel = statusBar.findViewById<ViewGroup>(R.id.orion_status_bar)
     private val title = statusBar.findViewById<TextView>(R.id.title)
     private val offset = statusBar.findViewById<TextView>(R.id.offset)
+    private var lastOffset: Point? = null
     private val pageMap = statusBar.findViewById<PageMapView>(R.id.pageMap)
     private val clock = statusBar.findViewById<TextView>(R.id.clock)
     private val page = statusBar.findViewById<TextView>(R.id.page)
@@ -75,7 +77,8 @@ class StatusBar(
         this.totalPages.text = "/$pageCount"
         shownLastPageLabel = null
         this.page.text = "?"
-        this.offset.text = "[?, ?]"
+        lastOffset = null
+        updateOffsetText()
     }
 
     /** The offset as text or as a map of the page; the map hides while the whole page is shown. */
@@ -84,7 +87,14 @@ class StatusBar(
         val show = options.SHOW_OFFSET_ON_STATUS_BAR.value
         val asMap = options.SHOW_OFFSET_AS_MAP.value
         offset.setVisibleOrGone(show && !asMap)
+        if (show && !asMap) updateOffsetText()
         pageMap.setVisibleOrGone(show && asMap && !pageMap.showsWholePage)
+    }
+
+    private fun updateOffsetText() {
+        if (offset.visibility != View.VISIBLE) return
+        val text = lastOffset?.let { "[${pad(it.x)}:${pad(it.y)}]" } ?: "[?, ?]"
+        if (offset.text != text) offset.text = text
     }
 
     /** [visible] is the part of the page on the screen, in page pixels; the page is [pageWidth] x [pageHeight]. */
@@ -92,11 +102,15 @@ class StatusBar(
     fun onPageUpdate(pageLabel: String, lastPageLabel: String, visible: Rect?, pageWidth: Int, pageHeight: Int) {
         val x = visible?.left ?: 0
         val y = visible?.top ?: 0
-        offset.text = "[${pad(x)}:${pad(y)}]"
+        if (lastOffset?.equals(x, y) != true) {
+            if (lastOffset == null) lastOffset = Point()
+            lastOffset?.set(x, y)
+            updateOffsetText()
+        }
         val wasWhole = pageMap.showsWholePage
         pageMap.update(visible, pageWidth, pageHeight)
         if (wasWhole != pageMap.showsWholePage) updateOffsetViews()
-        page.text = pageLabel
+        if (page.text != pageLabel) page.text = pageLabel
         //changes with the book page numbering options only
         if (shownLastPageLabel != lastPageLabel) {
             shownLastPageLabel = lastPageLabel

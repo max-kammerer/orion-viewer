@@ -164,17 +164,22 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
 
     /** The document fills the screen. Only the controls need to clear the camera. */
     private fun fitToInsets() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) return
         val frame = findViewById<View>(R.id.main_frame)
-        val controls = listOf(
-            R.id.orion_status_bar, R.id.menu_top_actions, R.id.menu_top_extra,
-            R.id.menu_botton_actions_all, R.id.toolbar
-        ).map { CutoutPadding(findViewById(it)) }
+        var controls = emptyList<CutoutPadding>()
         ViewCompat.setOnApplyWindowInsetsListener(frame) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
-            val padding = if (globalOptions.FULL_SCREEN.value) bars else Insets.max(bars, cutout)
+            val fullScreen = globalOptions.FULL_SCREEN.value
+            val padding = if (fullScreen) bars else Insets.max(bars, insets.getInsets(WindowInsetsCompat.Type.displayCutout()))
             view.setPadding(padding.left, padding.top, padding.right, padding.bottom)
-            val bounds = insets.displayCutout?.boundingRects.orEmpty()
+            // Outside fullscreen the frame already clears the camera. Clear any per-row gaps on exit.
+            val bounds = if (fullScreen) insets.displayCutout?.boundingRects.orEmpty() else emptyList()
+            if (bounds.isNotEmpty() && controls.isEmpty()) {
+                controls = listOf(
+                    R.id.orion_status_bar, R.id.menu_top_actions, R.id.menu_top_extra,
+                    R.id.menu_botton_actions_all, R.id.toolbar
+                ).map { CutoutPadding(findViewById(it)) }
+            }
             controls.forEach { it.cutouts = bounds }
             WindowInsetsCompat.CONSUMED
         }

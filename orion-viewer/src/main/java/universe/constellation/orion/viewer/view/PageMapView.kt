@@ -60,19 +60,20 @@ class PageMapView @JvmOverloads constructor(
     fun update(visible: Rect?, width: Int, height: Int) {
         if (width <= 0 || height <= 0) return
         val newAspect = width.toFloat() / height
-        if (visible == null) {
-            part.set(0f, 0f, 1f, 1f)
-        } else {
-            part.set(
-                visible.left.toFloat() / width, visible.top.toFloat() / height,
-                visible.right.toFloat() / width, visible.bottom.toFloat() / height
-            )
-        }
-        if (newAspect != aspect) {
-            aspect = newAspect
-            requestLayout()
-        }
-        invalidate()
+        val left = (visible?.left ?: 0).toFloat() / width
+        val top = (visible?.top ?: 0).toFloat() / height
+        val right = (visible?.right ?: width).toFloat() / width
+        val bottom = (visible?.bottom ?: height).toFloat() / height
+        val aspectChanged = newAspect != aspect
+        if (!aspectChanged && part.left == left && part.top == top &&
+            part.right == right && part.bottom == bottom) return
+
+        // The status bar uses showsWholePage to decide when to show the map again.
+        part.set(left, top, right, bottom)
+        aspect = newAspect
+        if (visibility == GONE) return
+        if (aspectChanged) requestLayout()
+        if (visibility == VISIBLE) invalidate()
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
