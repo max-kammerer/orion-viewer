@@ -74,6 +74,7 @@
     <string name="color_mode_grayscale_dark">Grayscale on dark gray background</string>
     <string name="color_mode_white_on_blue">White on blue background</string>
     <string name="color_mode_custom">Custom colors</string>
+    <string name="color_mode_inherit">Use global settings</string>
     <string name="reading_color_sample" translatable="false">Aa</string>
     <string name="off_page_background">Background around pages</string>
     <string name="off_page_background_summary">Set the background for day and night reading</string>
@@ -82,8 +83,8 @@
     <string name="off_page_percent">%1$d%%</string>
     <string name="reading_day">Day mode</string>
     <string name="reading_night">Night mode</string>
-    <string name="switch_to_day">Switch to day reading. Hold to edit the current colors.</string>
-    <string name="switch_to_night">Switch to night reading. Hold to edit the current colors.</string>
+    <string name="switch_to_day">Night mode. Tap to switch to day mode. Hold to edit night colors.</string>
+    <string name="switch_to_night">Day mode. Tap to switch to night mode. Hold to edit day colors.</string>
     <string name="custom_colors_text">Text</string>
     <string name="custom_colors_background">Background</string>
     <string name="custom_colors_swap">Swap</string>

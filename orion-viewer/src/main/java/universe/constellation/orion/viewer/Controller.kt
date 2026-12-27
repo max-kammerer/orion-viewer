@@ -45,7 +45,7 @@ import universe.constellation.orion.viewer.document.withPage
 import universe.constellation.orion.viewer.layout.CropMargins
 import universe.constellation.orion.viewer.layout.LayoutPosition
 import universe.constellation.orion.viewer.layout.LayoutStrategy
-import universe.constellation.orion.viewer.util.ColorUtil
+import universe.constellation.orion.viewer.prefs.readingMatrix
 import universe.constellation.orion.viewer.view.PageLayoutManager
 import universe.constellation.orion.viewer.view.PageView
 import universe.constellation.orion.viewer.view.ViewDimensionAware
@@ -427,7 +427,7 @@ class Controller(
     }
 
     fun changeColorMode(info: LastPageInfo, invalidate: Boolean) {
-        activity.fullScene.setColorMatrix(ColorUtil.getColorMode(info, activity.globalOptions.nightReading))
+        activity.fullScene.setColorMatrix(activity.globalOptions.readingMatrix(info))
         if (invalidate) {
             activity.view.invalidate()
         }

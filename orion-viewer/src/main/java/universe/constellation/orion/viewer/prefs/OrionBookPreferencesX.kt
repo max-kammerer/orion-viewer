@@ -52,6 +52,8 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
         OnSharedPreferenceChangeListener { preference, key ->
             val context = context ?: return@OnSharedPreferenceChangeListener
             if (preference == null) return@OnSharedPreferenceChangeListener
+            // Inherited palettes are resolved when used. Never copy a global change into the book.
+            if (ReadingPeriod.entries.any { it.owns(key) }) return@OnSharedPreferenceChangeListener
             if (BookPreferenceKeyX.key2Operation[key] != null) {
                 val dataStore = createDataStore(context)
                 //seek bars and the page layout store ints, lists strings

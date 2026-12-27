@@ -2,7 +2,6 @@ package universe.constellation.orion.viewer.util
 
 import android.graphics.Color
 import androidx.annotation.ColorInt
-import universe.constellation.orion.viewer.LastPageInfo
 import kotlin.math.roundToInt
 
 object ColorUtil {
@@ -53,13 +52,6 @@ object ColorUtil {
                     0.00f, 0.00f, 0.00f, 1.0f, 0.0f
             )
     )
-
-    fun getColorMode(info: LastPageInfo, night: Boolean = false): FloatArray? {
-        val mode = if (night) info.nightColorMode.ifEmpty { "CM_INVERTED" } else info.colorMode
-        if (mode != CustomColors.MODE) return presetMatrix(mode)
-        val colors = if (night) info.nightCustomColors else info.customColors
-        return CustomColors.parse(colors)?.matrix() ?: if (night) presetMatrix("CM_INVERTED") else null
-    }
 
     fun presetMatrix(mode: String): FloatArray? = COLOR_MATRICES[mode]
 

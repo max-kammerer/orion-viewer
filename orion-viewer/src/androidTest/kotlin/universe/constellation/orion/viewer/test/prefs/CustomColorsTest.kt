@@ -32,22 +32,26 @@ import universe.constellation.orion.viewer.prefs.OrionApplication
 import universe.constellation.orion.viewer.prefs.OrionBookPreferencesActivityX
 import universe.constellation.orion.viewer.prefs.OrionPreferenceActivityX
 import universe.constellation.orion.viewer.prefs.initalizer
+import universe.constellation.orion.viewer.prefs.readingMatrix
 import universe.constellation.orion.viewer.save
 import universe.constellation.orion.viewer.util.ColorUtil
 import universe.constellation.orion.viewer.util.CustomColors
 
 class CustomColorsTest {
     private val options = ApplicationProvider.getApplicationContext<OrionApplication>().options
-    private val initialPeriod = options.prefs.getString(GlobalOptions.DAY_NIGHT_MODE, null)
+    private val initialColors = listOf(
+        GlobalOptions.DAY_NIGHT_MODE, GlobalOptions.COLOR_MODE, GlobalOptions.CUSTOM_COLORS,
+        GlobalOptions.NIGHT_COLOR_MODE, GlobalOptions.NIGHT_CUSTOM_COLORS
+    ).associateWith { options.prefs.getString(it, null) }
 
     @Before
-    fun startInDayMode() {
-        options.nightReading = false
+    fun startWithDefaultColors() {
+        options.prefs.edit().apply { initialColors.keys.forEach { remove(it) } }.commit()
     }
 
     @After
-    fun restorePeriod() {
-        options.prefs.edit().putString(GlobalOptions.DAY_NIGHT_MODE, initialPeriod).commit()
+    fun restoreColors() {
+        options.prefs.edit().apply { initialColors.forEach { (key, value) -> putString(key, value) } }.commit()
     }
 
     @Test
@@ -76,7 +80,7 @@ class CustomColorsTest {
         val info = LastPageInfo().apply { colorMode = CustomColors.MODE }
         fun transform(pair: String, pixel: Int): Int {
             info.customColors = pair
-            return ColorUtil.transformColor(pixel, ColorUtil.getColorMode(info))
+            return ColorUtil.transformColor(pixel, options.readingMatrix(info))
         }
         val sample = 0x7F1278BC
         assertEquals(sample, transform("#000000 #FFFFFF", sample))
@@ -93,14 +97,14 @@ class CustomColorsTest {
             colorMode = CustomColors.MODE
             customColors = "#FEDCBA #123456"
         }
-        val matrix = ColorUtil.getColorMode(info)
+        val matrix = options.readingMatrix(info)
         assertEquals(0xFFFEDCBA.toInt(), ColorUtil.transformColor(Color.BLACK, matrix))
         assertEquals(0xFF123456.toInt(), ColorUtil.transformColor(Color.WHITE, matrix))
         assertEquals(0x80123456.toInt(), ColorUtil.transformColor(0x80FFFFFF.toInt(), matrix))
         info.customColors = "broken"
-        assertNull(ColorUtil.getColorMode(info))
+        assertNull(options.readingMatrix(info))
         info.colorMode = "CM_INVERTED"
-        assertEquals(Color.WHITE, ColorUtil.transformColor(Color.BLACK, ColorUtil.getColorMode(info)))
+        assertEquals(Color.WHITE, ColorUtil.transformColor(Color.BLACK, options.readingMatrix(info)))
     }
 
     private val FragmentActivity.settings
@@ -146,7 +150,7 @@ class CustomColorsTest {
                     ok.performClick()
                 }
                 assertFalse(options.nightReading)
-                assertEquals("CM_NORMAL", book.colorMode)
+                assertEquals("", book.colorMode)
                 assertEquals("#F8DFB7 #182538 gray", book.nightCustomColors)
 
                 options.nightReading = true
@@ -158,8 +162,8 @@ class CustomColorsTest {
                 }
                 assertTrue(options.nightReading)
                 assertEquals("#000000 #FFF5DA", book.customColors)
-                assertEquals(0xFF182538.toInt(), ColorUtil.transformColor(Color.WHITE, ColorUtil.getColorMode(book, true)))
-                assertEquals(0xFFFFF5DA.toInt(), ColorUtil.transformColor(Color.WHITE, ColorUtil.getColorMode(book, false)))
+                assertEquals(0xFF182538.toInt(), ColorUtil.transformColor(Color.WHITE, options.readingMatrix(book, true)))
+                assertEquals(0xFFFFF5DA.toInt(), ColorUtil.transformColor(Color.WHITE, options.readingMatrix(book, false)))
                 scenario.editColors(GlobalOptions.NIGHT_COLOR_MODE) {
                     assertEquals("#182538", paper.text.toString())
                     assertTrue(desaturate.isChecked)
@@ -203,7 +207,7 @@ class CustomColorsTest {
                 assertEquals("#123456 #ABCDEF gray", book.customColors)
 
                 scenario.editColors {
-                    modes.setSelection(0)
+                    modes.setSelection(1) // Explicit normal colors, after the inheritance option.
                 }
                 scenario.onActivity { it.colorsDialog().ok.performClick() }
                 InstrumentationRegistry.getInstrumentation().waitForIdleSync()
@@ -278,17 +282,20 @@ class CustomColorsTest {
     }
 
     @Test
-    fun defaultsApplyToNewBooks() {
+    fun defaultsApplyToNewBooksWithoutOverwritingAnOpenBooksOwnColors() {
         val app = ApplicationProvider.getApplicationContext<OrionApplication>()
-        val prefs = app.options.prefs
-        val mode = prefs.getString(GlobalOptions.COLOR_MODE, null)
-        val colors = prefs.getString(GlobalOptions.CUSTOM_COLORS, null)
-        val nightMode = prefs.getString(GlobalOptions.NIGHT_COLOR_MODE, null)
-        val nightColors = prefs.getString(GlobalOptions.NIGHT_CUSTOM_COLORS, null)
+        val previous = app.currentBookParameters
+        val open = LastPageInfo().apply {
+            colorMode = CustomColors.MODE
+            customColors = "#112233 #DDCCBB"
+        }
+        app.currentBookParameters = open
+        val book = LastPageInfo().apply(initalizer(options))
         try {
             ActivityScenario.launch(OrionPreferenceActivityX::class.java).use { scenario ->
                 scenario.onActivity { it.settings.findPreference<Preference>("BOOK_DEFAULT")!!.performClick() }
                 scenario.editColors {
+                    assertEquals(app.resources.getStringArray(R.array.color_mode).size, modes.count)
                     ink.setText("00aa11")
                     paper.setText("#FFEEDD")
                     desaturate.isChecked = true
@@ -301,17 +308,69 @@ class CustomColorsTest {
                     ok.performClick()
                 }
                 assertFalse(options.nightReading)
-                val book = LastPageInfo().apply(initalizer(app.options))
-                assertEquals(CustomColors.MODE, book.colorMode)
-                assertEquals("#00AA11 #FFEEDD gray", book.customColors)
-                assertEquals(CustomColors.MODE, book.nightColorMode)
-                assertEquals("#FFCC99 #100800", book.nightCustomColors)
+                assertEquals("", book.colorMode)
+                assertEquals("", book.nightColorMode)
+                assertEquals("#112233 #DDCCBB", open.customColors)
+                assertEquals("", open.nightColorMode)
+                assertEquals("", open.nightCustomColors)
+                assertEquals(0xFFDDCCBB.toInt(), ColorUtil.transformColor(Color.WHITE, options.readingMatrix(open)))
+                assertEquals(0xFFFFEEDD.toInt(), ColorUtil.transformColor(Color.WHITE, options.readingMatrix(book)))
+                assertEquals(0xFF100800.toInt(), ColorUtil.transformColor(Color.WHITE, options.readingMatrix(open, true)))
+                assertEquals("#00AA11 #FFEEDD gray", options.customColors)
+                assertEquals("#FFCC99 #100800", options.nightCustomColors)
             }
         } finally {
-            prefs.edit().putString(GlobalOptions.NIGHT_COLOR_MODE, nightMode)
-                .putString(GlobalOptions.NIGHT_CUSTOM_COLORS, nightColors)
-                .putString(GlobalOptions.COLOR_MODE, mode)
-                .putString(GlobalOptions.CUSTOM_COLORS, colors).commit()
+            app.currentBookParameters = previous
+        }
+    }
+
+    @Test
+    fun inheritEditAndRevertPreservesLocalColorsAcrossReopening() {
+        val app = ApplicationProvider.getApplicationContext<OrionApplication>()
+        val previous = app.currentBookParameters
+        val book = LastPageInfo().apply { nightColorMode = "CM_WHITE_ON_BLUE" }
+        app.currentBookParameters = book
+        try {
+            options.prefs.edit().putString(GlobalOptions.COLOR_MODE, CustomColors.MODE)
+                .putString(GlobalOptions.CUSTOM_COLORS, "#112233 #EEFFCC gray").commit()
+            ActivityScenario.launch(OrionBookPreferencesActivityX::class.java).use { scenario ->
+                scenario.editColors {
+                    assertEquals(0, modes.selectedItemPosition)
+                    assertEquals(context.getString(R.string.color_mode_inherit), modes.selectedItem)
+                    assertEquals("#112233", ink.text.toString())
+                    assertTrue(desaturate.isChecked)
+                    paper.setText("#ABCDEF")
+                    ok.performClick()
+                }
+                assertEquals(CustomColors.MODE, book.colorMode)
+                assertEquals("#112233 #ABCDEF gray", book.customColors)
+                assertEquals("#112233 #EEFFCC gray", options.customColors)
+                scenario.editColors { modes.setSelection(0) }
+                scenario.onActivity {
+                    val dialog = it.colorsDialog()
+                    assertEquals("#EEFFCC", dialog.paper.text.toString())
+                    dialog.ok.performClick()
+                }
+                InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+                assertEquals("", book.colorMode)
+                assertEquals("#112233 #ABCDEF gray", book.customColors)
+                scenario.onActivity { activity ->
+                    val path = "inherited-palette-${System.nanoTime()}.pdf"
+                    book.fileData = loadBookParameters(activity, path) {}.fileData
+                    try {
+                        book.save(activity)
+                        val restored = loadBookParameters(activity, path) {}
+                        options.prefs.edit().putString(GlobalOptions.COLOR_MODE, "CM_INVERTED").apply()
+                        assertEquals(Color.BLACK, ColorUtil.transformColor(Color.WHITE, options.readingMatrix(restored)))
+                        assertEquals("CM_WHITE_ON_BLUE", restored.nightColorMode)
+                        assertEquals(book.customColors, restored.customColors)
+                    } finally {
+                        activity.deleteFile(book.fileData)
+                    }
+                }
+            }
+        } finally {
+            app.currentBookParameters = previous
         }
     }
 }

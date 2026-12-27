@@ -51,7 +51,7 @@
 
     <item
         android:id="@+id/day_night_menu_item"
-        android:icon="@drawable/reading_night"
+        android:icon="@drawable/reading_day"
         android:title="@string/menu_day_night_text"
         orion:iconTint="?attr/menuIconTint"
         orion:showAsAction="never" />

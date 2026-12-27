@@ -89,12 +89,16 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
     }
 
 
+    fun updateReadingMode() {
+        val night = activity.globalOptions.nightReading
+        dayNight.setImageResource(if (night) R.drawable.reading_night else R.drawable.reading_day)
+        dayNight.contentDescription = activity.getString(if (night) R.string.switch_to_day else R.string.switch_to_night)
+    }
+
     fun showMenu() {
         val controller = activity.controller
-        val night = activity.globalOptions.nightReading
         dayNight.isEnabled = controller != null
-        dayNight.setImageResource(if (night) R.drawable.reading_day else R.drawable.reading_night)
-        dayNight.contentDescription = activity.getString(if (night) R.string.switch_to_day else R.string.switch_to_night)
+        updateReadingMode()
         initPageNavigationValues(controller, pageSeeker, pageCount)
         mainMenu.visibility = VISIBLE
     }

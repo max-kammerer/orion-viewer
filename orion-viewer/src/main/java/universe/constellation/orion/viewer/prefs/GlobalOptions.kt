@@ -77,7 +77,8 @@ class GlobalOptions(
                             horizontalOverlapping,
                             verticalOverlapping
                         )
-                    } else if (DAY_NIGHT_MODE == name) {
+                    } else if (DAY_NIGHT_MODE == name || ReadingPeriod.entries.any { it.owns(name) }) {
+                        if (DAY_NIGHT_MODE == name && activity.isNewUI) activity.mainMenu.updateReadingMode()
                         context.currentBookParameters?.let { activity.controller?.changeColorMode(it, true) }
                     } else if (APP_LANGUAGE == name) {
                         context.setLanguage(appLanguage)

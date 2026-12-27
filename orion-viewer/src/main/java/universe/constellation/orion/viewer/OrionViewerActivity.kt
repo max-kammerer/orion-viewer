@@ -48,9 +48,7 @@ import universe.constellation.orion.viewer.layout.SimpleLayoutStrategy
 import universe.constellation.orion.viewer.prefs.GlobalOptions
 import universe.constellation.orion.viewer.prefs.OrionApplication
 import universe.constellation.orion.viewer.prefs.initalizer
-import universe.constellation.orion.viewer.prefs.initColors
-import universe.constellation.orion.viewer.prefs.initNightColors
-import universe.constellation.orion.viewer.util.ColorUtil
+import universe.constellation.orion.viewer.prefs.readingMatrix
 import universe.constellation.orion.viewer.selection.NewTouchProcessor
 import universe.constellation.orion.viewer.selection.NewTouchProcessorWithScale
 import universe.constellation.orion.viewer.selection.SelectionAutomata
@@ -154,8 +152,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
 
         fullScene = FullScene(findViewById<View>(R.id.orion_full_scene) as ViewGroup, view, findViewById<View>(R.id.orion_status_bar) as ViewGroup, this)
         // Use the default palette until the book and its own colors are loaded.
-        val defaults = LastPageInfo().apply { initColors(globalOptions) }
-        fullScene.setColorMatrix(ColorUtil.getColorMode(defaults, globalOptions.nightReading))
+        fullScene.setColorMatrix(globalOptions.readingMatrix())
         fitToInsets()
 
         newTouchProcessor = NewTouchProcessorWithScale(view, this)
@@ -413,7 +410,6 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
 
 
                 val lastPageInfo1 = loadBookParameters(rootJob, file)
-                if (lastPageInfo1.nightColorMode.isEmpty()) lastPageInfo1.initNightColors(globalOptions)
                 log("Read LastPageInfo for page ${lastPageInfo1.pageNumber}")
                 lastPageInfo = lastPageInfo1
                 orionApplication.currentBookParameters = lastPageInfo1
@@ -797,6 +793,13 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
             }
         }
         return !isNewUI
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.findItem(R.id.day_night_menu_item)?.setIcon(
+            if (globalOptions.nightReading) R.drawable.reading_night else R.drawable.reading_day
+        )
+        return super.onPrepareOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

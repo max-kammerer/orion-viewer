@@ -17,7 +17,6 @@
             android:layout_height="48dp"
             android:layout_marginBottom="8dp"
             android:contentDescription="@string/pref_color_mode"
-            android:entries="@array/color_mode_desc"
             android:spinnerMode="dropdown" />
 
         <TextView

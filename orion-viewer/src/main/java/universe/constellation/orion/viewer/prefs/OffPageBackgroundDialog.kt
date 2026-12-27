@@ -13,9 +13,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.DialogFragment
-import universe.constellation.orion.viewer.LastPageInfo
 import universe.constellation.orion.viewer.R
-import universe.constellation.orion.viewer.util.ColorUtil
 import universe.constellation.orion.viewer.util.CustomColors
 
 class OffPageBackgroundDialog : DialogFragment() {
@@ -25,7 +23,7 @@ class OffPageBackgroundDialog : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): AlertDialog {
         val app = requireContext().applicationContext as OrionApplication
         val options = app.options
-        val book = app.currentBookParameters ?: LastPageInfo().apply { initColors(options) }
+        val book = app.currentBookParameters
         val view = layoutInflater.inflate(R.layout.off_page_background_dialog, null)
         val dialog = AlertDialog.Builder(requireContext())
             .setTitle(R.string.off_page_background)
@@ -43,10 +41,10 @@ class OffPageBackgroundDialog : DialogFragment() {
             dialog.getButton(DialogInterface.BUTTON_POSITIVE)?.isEnabled = day.valid && night.valid
         }
         day = Section(view.findViewById(R.id.day_background), R.string.reading_day,
-            options.offPageBackground(false), ColorUtil.getColorMode(book, false),
+            options.offPageBackground(false), options.readingMatrix(book, false),
             savedInstanceState?.getBundle(GlobalOptions.DAY_BACKGROUND), ::validate)
         night = Section(view.findViewById(R.id.night_background), R.string.reading_night,
-            options.offPageBackground(true), ColorUtil.getColorMode(book, true),
+            options.offPageBackground(true), options.readingMatrix(book, true),
             savedInstanceState?.getBundle(GlobalOptions.NIGHT_BACKGROUND), ::validate)
         dialog.setOnShowListener { validate() }
         return dialog

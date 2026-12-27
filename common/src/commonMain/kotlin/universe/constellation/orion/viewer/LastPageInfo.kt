@@ -83,11 +83,11 @@ class LastPageInfo {
 
     @JvmField
     var walkOrder = "ABCD"
+    /** An empty mode follows the global palette for that period. Keep custom colors for later reuse. */
     @JvmField
-    var colorMode = "CM_NORMAL"
+    var colorMode = ""
     @JvmField
     var customColors = ""
-    /** Empty in books saved before the separate night palette was introduced. */
     @JvmField
     var nightColorMode = ""
     @JvmField
