@@ -291,7 +291,8 @@ class OrionApplication : Application(), DefaultLifecycleObserver {
                 "contrast" -> changeContrast(value as Int)
                 "threshold" -> changeThreshhold(value as Int)
                 "screenOrientation" -> changeOrinatation(value as String)
-                "colorMode" -> changeColorMode(value as String, true)
+                "colorMode", "customColors", "nightColorMode", "nightCustomColors" ->
+                    currentBookParameters?.let { changeColorMode(it, true) }
                 "zoom" -> changeZoom(value as Int)
                 "logicalPageOffset" -> changeLogicalPageOffset(value as Int)
                 "pagesPerSheet" -> changePagesPerSheet(value as Int)

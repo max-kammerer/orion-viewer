@@ -14,4 +14,11 @@ fun initalizer(options: GlobalOptions): LastPageInfo.() -> Unit =
         walkOrder = options.walkOrder
         pageLayout = options.pageLayout
         colorMode = options.colorMode
+        customColors = options.customColors
+        initNightColors(options)
     }
+
+fun LastPageInfo.initNightColors(options: GlobalOptions) {
+    nightColorMode = options.nightColorMode
+    nightCustomColors = options.nightCustomColors
+}

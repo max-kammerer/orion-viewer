@@ -228,15 +228,8 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
                     entryValues = walk_orders.stringArray
                 }
 
-                list {
-                    key = COLOR_MODE.prefKey
-                    title = pref_color_mode.stringRes
-                    summary = pref_color_mode_desc.stringRes
-                    dialogTitle = pref_color_mode.stringRes
-                    setDefaultValue("CM_NORMAL")
-
-                    entries = color_mode_desc.stringArray
-                    entryValues = color_mode.stringArray
+                for (period in ReadingPeriod.entries) {
+                    preference(ColorModePreference(context, childFragmentManager, period)) {}
                 }
 
                 list {

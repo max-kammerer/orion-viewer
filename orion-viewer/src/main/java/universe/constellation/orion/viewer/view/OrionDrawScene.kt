@@ -151,10 +151,6 @@ class OrionDrawScene : View {
         }
     }
 
-    fun isDefaultColorMatrix(): Boolean {
-        return defaultPaint!!.colorFilter == null
-    }
-
     fun doScale(scale: Float, startFocus: PointF, endFocus: PointF, enableMoveOnPinchZoom: Boolean) {
         this.scale = scale
         this.startFocus = startFocus

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/color_sample"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minWidth="52dp"
+    android:gravity="center"
+    android:importantForAccessibility="no"
+    android:padding="6dp"
+    android:text="@string/reading_color_sample"
+    android:textSize="18sp" />

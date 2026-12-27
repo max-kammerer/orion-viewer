@@ -73,6 +73,21 @@
     <string name="color_mode_grayscale">Grayscale on gray background</string>
     <string name="color_mode_grayscale_dark">Grayscale on dark gray background</string>
     <string name="color_mode_white_on_blue">White on blue background</string>
+    <string name="color_mode_custom">Custom colors</string>
+    <string name="reading_color_sample" translatable="false">Aa</string>
+    <string name="reading_day">Day mode</string>
+    <string name="reading_night">Night mode</string>
+    <string name="switch_to_day">Switch to day reading. Hold to edit the current colors.</string>
+    <string name="switch_to_night">Switch to night reading. Hold to edit the current colors.</string>
+    <string name="custom_colors_text">Text</string>
+    <string name="custom_colors_background">Background</string>
+    <string name="custom_colors_swap">Swap</string>
+    <string name="custom_colors_desaturate">Desaturate before tinting</string>
+    <string name="custom_colors_hint">Enter colors as #RRGGBB. Each RGB channel is adjusted separately.</string>
+    <string name="custom_colors_gray_hint">The entire page, including images, uses only shades of the text and background colors.</string>
+    <string name="custom_colors_preset">Editing these settings switches to Custom colors.</string>
+    <string name="custom_colors_invalid">Enter 6 hex digits, e.g. #12AB34.</string>
+    <string name="custom_colors_same">Choose different colors for text and background.</string>
     <string name="select_color_mode">Select color mode to switch</string>
 
     <string name="saveFileNameTooltip">FileName.extension</string>

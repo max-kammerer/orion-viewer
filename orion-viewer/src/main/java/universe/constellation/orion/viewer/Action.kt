@@ -18,7 +18,6 @@ import universe.constellation.orion.viewer.prefs.GlobalOptions
 import universe.constellation.orion.viewer.prefs.OrionApplication.Companion.instance
 import universe.constellation.orion.viewer.prefs.OrionBookPreferencesActivityX
 import universe.constellation.orion.viewer.prefs.OrionPreferenceActivityX
-import universe.constellation.orion.viewer.util.ColorUtil.getColorMode
 import java.io.File
 
 /** Section of the action picker; [needsBook] says whether the actions of it work on an opened book only. */
@@ -266,21 +265,8 @@ enum class Action(@StringRes val nameRes: Int, @IntegerRes idRes: Int, val group
             activity: OrionViewerActivity,
             parameter: Any?
         ) {
-            val view = activity.view
-            val scene = activity.fullScene
-            val currentBookParameters = activity.orionApplication.currentBookParameters
-            if (currentBookParameters != null && getColorMode(currentBookParameters.colorMode) == null) {
-                activity.showLongMessage(activity.getString(R.string.select_color_mode))
-                return
-            }
-            if (view.isDefaultColorMatrix()) {
-                if (currentBookParameters != null) {
-                    scene.setColorMatrix(getColorMode(currentBookParameters.colorMode))
-                }
-            } else {
-                scene.setColorMatrix(null)
-            }
-            view.invalidate()
+            val options = activity.globalOptions
+            options.nightReading = !options.nightReading
         }
     },
 

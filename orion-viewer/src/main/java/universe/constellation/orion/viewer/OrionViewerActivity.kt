@@ -48,6 +48,8 @@ import universe.constellation.orion.viewer.layout.SimpleLayoutStrategy
 import universe.constellation.orion.viewer.prefs.GlobalOptions
 import universe.constellation.orion.viewer.prefs.OrionApplication
 import universe.constellation.orion.viewer.prefs.initalizer
+import universe.constellation.orion.viewer.prefs.initNightColors
+import universe.constellation.orion.viewer.util.ColorUtil
 import universe.constellation.orion.viewer.selection.NewTouchProcessor
 import universe.constellation.orion.viewer.selection.NewTouchProcessorWithScale
 import universe.constellation.orion.viewer.selection.SelectionAutomata
@@ -151,6 +153,11 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
 
         fullScene = FullScene(findViewById<View>(R.id.orion_full_scene) as ViewGroup, view, findViewById<View>(R.id.orion_status_bar) as ViewGroup, this)
         fullScene.setDrawOffPage(globalOptions.isDrawOffPage)
+        if (globalOptions.nightReading) {
+            // Use the night background while the book and its own palette are loading.
+            val defaults = LastPageInfo().apply { initNightColors(globalOptions) }
+            fullScene.setColorMatrix(ColorUtil.getColorMode(defaults, night = true))
+        }
         fitToInsets()
 
         newTouchProcessor = NewTouchProcessorWithScale(view, this)
@@ -408,6 +415,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
 
 
                 val lastPageInfo1 = loadBookParameters(rootJob, file)
+                if (lastPageInfo1.nightColorMode.isEmpty()) lastPageInfo1.initNightColors(globalOptions)
                 log("Read LastPageInfo for page ${lastPageInfo1.pageNumber}")
                 lastPageInfo = lastPageInfo1
                 orionApplication.currentBookParameters = lastPageInfo1
@@ -812,6 +820,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
             R.id.select_text_menu_item ->  Action.SELECT_TEXT
             R.id.options_menu_item ->  Action.OPTIONS
             R.id.book_options_menu_item ->  Action.BOOK_OPTIONS
+            R.id.day_night_menu_item -> Action.SWITCH_COLOR_MODE
             R.id.outline_menu_item ->  Action.SHOW_OUTLINE
             R.id.open_menu_item ->  Action.OPEN_BOOK
             R.id.open_dictionary_menu_item ->  Action.DICTIONARY
@@ -1240,6 +1249,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
             R.id.goto_menu_item,
             R.id.select_text_menu_item,
             R.id.book_options_menu_item,
+            R.id.day_night_menu_item,
             R.id.outline_menu_item,
             R.id.bookmarks_menu_item,
             R.id.open_dictionary_menu_item

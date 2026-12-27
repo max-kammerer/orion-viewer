@@ -9,6 +9,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
+import universe.constellation.orion.viewer.prefs.CustomColorsDialog
+import universe.constellation.orion.viewer.prefs.GlobalOptions
 
 class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
 
@@ -16,11 +18,19 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
     private val pageCount = mainMenu.findViewById<TextView>(R.id.page_count)!!
     private val curPage = mainMenu.findViewById<TextView>(R.id.cur_page)!!
     private val topExtraPanel = mainMenu.findViewById<ViewGroup>(R.id.menu_top_extra)!!
+    private val dayNight = mainMenu.findViewById<ImageView>(R.id.day_night_menu_item)
 
     init {
         initImageViewActions(mainMenu, R.id.menu_top_actions)
         initImageViewActions(topExtraPanel)
         initImageViewActions(mainMenu, R.id.menu_botton_actions)
+
+        dayNight.setOnLongClickListener {
+            hideMenu()
+            val key = if (activity.globalOptions.nightReading) GlobalOptions.NIGHT_COLOR_MODE else GlobalOptions.COLOR_MODE
+            CustomColorsDialog().show(activity.supportFragmentManager, key)
+            true
+        }
 
         mainMenu.findViewById<LinearLayout>(R.id.menu_middle_part).setOnClickListener {
             hideMenu()
@@ -81,6 +91,10 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
 
     fun showMenu() {
         val controller = activity.controller
+        val night = activity.globalOptions.nightReading
+        dayNight.isEnabled = controller != null
+        dayNight.setImageResource(if (night) R.drawable.reading_day else R.drawable.reading_night)
+        dayNight.contentDescription = activity.getString(if (night) R.string.switch_to_day else R.string.switch_to_night)
         initPageNavigationValues(controller, pageSeeker, pageCount)
         mainMenu.visibility = VISIBLE
     }

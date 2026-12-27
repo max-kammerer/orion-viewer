@@ -347,7 +347,7 @@ class Controller(
 
             lastScreenSize = Point(info.screenWidth, info.screenHeight)
             changeOrinatation(screenOrientation)
-            changeColorMode(info.colorMode, false)
+            changeColorMode(info, false)
 
             pageLayoutManager = PageLayoutManager(this, activity.view)
             activity.subscriptionManager.addDocListeners(listener)
@@ -426,8 +426,8 @@ class Controller(
         activity.changeOrientation(activity.getScreenOrientation(realOrintationId))
     }
 
-    fun changeColorMode(colorMode: String, invalidate: Boolean) {
-        activity.fullScene.setColorMatrix(ColorUtil.getColorMode(colorMode))
+    fun changeColorMode(info: LastPageInfo, invalidate: Boolean) {
+        activity.fullScene.setColorMatrix(ColorUtil.getColorMode(info, activity.globalOptions.nightReading))
         if (invalidate) {
             activity.view.invalidate()
         }

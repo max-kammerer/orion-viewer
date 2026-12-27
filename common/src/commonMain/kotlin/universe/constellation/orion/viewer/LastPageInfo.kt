@@ -85,6 +85,13 @@ class LastPageInfo {
     var walkOrder = "ABCD"
     @JvmField
     var colorMode = "CM_NORMAL"
+    @JvmField
+    var customColors = ""
+    /** Empty in books saved before the separate night palette was introduced. */
+    @JvmField
+    var nightColorMode = ""
+    @JvmField
+    var nightCustomColors = ""
 
     @JvmField
     var isSinglePageMode = true

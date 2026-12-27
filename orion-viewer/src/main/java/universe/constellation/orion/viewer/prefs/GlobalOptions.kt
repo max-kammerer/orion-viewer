@@ -77,6 +77,8 @@ class GlobalOptions(
                             horizontalOverlapping,
                             verticalOverlapping
                         )
+                    } else if (DAY_NIGHT_MODE == name) {
+                        context.currentBookParameters?.let { activity.controller?.changeColorMode(it, true) }
                     } else if (APP_LANGUAGE == name) {
                         context.setLanguage(appLanguage)
                     } else if (DRAW_OFF_PAGE == name) {
@@ -231,6 +233,19 @@ class GlobalOptions(
     val colorMode: String
         get() = getStringProperty(COLOR_MODE, "CM_NORMAL")
 
+    val customColors: String
+        get() = getStringProperty(CUSTOM_COLORS, "")
+
+    var nightReading: Boolean
+        get() = getStringProperty(DAY_NIGHT_MODE, "DAY") == "NIGHT"
+        set(value) = saveStringProperty(DAY_NIGHT_MODE, if (value) "NIGHT" else "DAY")
+
+    val nightColorMode: String
+        get() = getStringProperty(NIGHT_COLOR_MODE, "CM_INVERTED")
+
+    val nightCustomColors: String
+        get() = getStringProperty(NIGHT_CUSTOM_COLORS, "")
+
     val SCREEN_BACKLIGHT_TIMEOUT = pref("SCREEN_BACKLIGHT_TIMEOUT", 10, stringAsInt = true)
 
     val FULL_SCREEN= pref("FULL_SCREEN", false)
@@ -378,6 +393,9 @@ class GlobalOptions(
         const val PAGE_LAYOUT: String = "PAGE_LAYOUT"
 
         const val COLOR_MODE: String = "COLOR_MODE"
+        const val CUSTOM_COLORS: String = "CUSTOM_COLORS"
+        const val NIGHT_COLOR_MODE = "NIGHT_COLOR_MODE"
+        const val NIGHT_CUSTOM_COLORS = "NIGHT_CUSTOM_COLORS"
 
         const val SHOW_TAP_HELP: String = "SHOW_TAP_HELP"
 

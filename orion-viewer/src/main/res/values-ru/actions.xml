@@ -18,7 +18,7 @@
     <string name="action_add_bookmark">Добавить закладку</string>
     <string name="action_full_screen">Переключить полноэкранный режим</string>
     <string name="action_open_bookmarks">Закладки</string>
-    <string name="action_switch_color_mode">Переключить цветовой режим</string>
+    <string name="action_switch_color_mode">Переключить день и ночь</string>
     <string name="action_close">Закрыть приложение</string>
 
     <string name="action_crop_left">Обрезать левое поле</string>
