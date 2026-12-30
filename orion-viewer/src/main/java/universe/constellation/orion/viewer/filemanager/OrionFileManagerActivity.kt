@@ -33,8 +33,7 @@ open class OrionFileManagerActivity : OrionFileManagerActivityBase(
 
         val dontStartRecent = intent.getBooleanExtra(DONT_OPEN_RECENT_FILE, false)
         if (!dontStartRecent && globalOptions.isOpenRecentBook) {
-            if (globalOptions.recentFiles.isNotEmpty()) {
-                val entry = globalOptions.recentFiles[0]
+            globalOptions.recentBooks.entries.firstOrNull()?.let { entry ->
                 val book = File(entry.path)
                 if (book.exists()) {
                     log("Opening recent book $book")

@@ -35,7 +35,7 @@ class GlobalOptions(
     context: OrionApplication,
     prefs: SharedPreferences
 ) : PreferenceWrapper(prefs), Serializable, PageOptions {
-    var recentFiles = mutableListOf<RecentEntry>()
+    internal val recentBooks by lazy { RecentBooks(prefs) }
 
     private val registeredPreferences = mutableMapOf<String, Preference<*>>()
 
@@ -45,15 +45,6 @@ class GlobalOptions(
     private val onSharedPreferenceChangeListener: OnSharedPreferenceChangeListener
 
     init {
-        for (i in 0 until MAX_RECENT_ENTRIES) {
-            val entry = prefs.getString(RECENT_PREFIX + i, null)
-            if (entry == null) {
-                break
-            } else {
-                recentFiles.add(RecentEntry(entry))
-            }
-        }
-
         //TODO ?
         onSharedPreferenceChangeListener =
             OnSharedPreferenceChangeListener { preferences1: SharedPreferences, name: String? ->
@@ -98,45 +89,6 @@ class GlobalOptions(
 
     val lastOpenedDirectory: String?
         get() = getNullableStringProperty(OrionFileManagerActivity.LAST_OPENED_DIRECTORY, null)
-
-    fun addRecentEntry(newEntry: RecentEntry) {
-        recentFiles.remove(newEntry)
-        recentFiles.add(0, newEntry)
-
-        if (recentFiles.size > MAX_RECENT_ENTRIES) {
-            recentFiles.removeAt(recentFiles.lastIndex)
-        }
-    }
-
-    fun removeRecentEntry(toRemove: RecentEntry) {
-        recentFiles.remove(toRemove)
-        saveRecentFiles()
-    }
-
-    fun saveRecentFiles() {
-        log("Saving recent files...")
-        var i = 0
-        val editor = prefs.edit()
-        val iterator: Iterator<RecentEntry> = recentFiles.iterator()
-        while (iterator.hasNext()) {
-            val next = iterator.next()
-            editor.putString(RECENT_PREFIX + i, next.path)
-            i++
-        }
-        //delete last entry on delete
-        editor.remove(RECENT_PREFIX + i)
-        editor.apply()
-    }
-
-    data class RecentEntry(val path: String) : Serializable {
-        val lastPathElement: String
-            get() = path.substring(path.lastIndexOf("/") + 1)
-
-        override fun toString(): String {
-            return lastPathElement
-        }
-    }
-
 
     val isSwapKeys: Boolean
         get() = getBooleanProperty(SWAP_KEYS, false)

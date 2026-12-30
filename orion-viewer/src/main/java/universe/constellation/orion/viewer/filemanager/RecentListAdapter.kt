@@ -20,41 +20,49 @@
 package universe.constellation.orion.viewer.filemanager
 
 import android.content.Context
+import android.text.format.DateFormat
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ImageView
+import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.core.view.isVisible
 import universe.constellation.orion.viewer.R
-import universe.constellation.orion.viewer.prefs.GlobalOptions
+import universe.constellation.orion.viewer.prefs.RecentBook
+import universe.constellation.orion.viewer.prefs.RecentBooks
+import java.text.NumberFormat
+import java.util.Date
 import java.util.Locale
 
-class RecentListAdapter(context: Context, val globalOptions: GlobalOptions) :
-    ArrayAdapter<GlobalOptions.RecentEntry>(context, R.layout.recent_entry, R.id.fileName, globalOptions.recentFiles) {
+internal class RecentListAdapter(context: Context, private val books: RecentBooks) :
+    ArrayAdapter<RecentBook>(context, R.layout.recent_entry, R.id.fileName, books.entries) {
 
+    private val dateFormat = DateFormat.getDateFormat(context)
+    private val percentFormat = NumberFormat.getPercentInstance()
     var showTrashButton = false
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-        val newConvertView = super.getView(position, convertView, parent)
-        getItem(position)?.let { entry ->
-            val name = entry.lastPathElement
-
-            val icon = getIconByNameExtension(name)
-            val iconView = newConvertView.findViewById<ImageView>(R.id.fileImage)!!
-            iconView.setImageResource(icon)
-
-            val delete = newConvertView.findViewById<ImageView>(R.id.trash)
-            delete.setOnClickListener {
-                this.remove(entry)
-                globalOptions.removeRecentEntry(entry)
-            }
-            delete.visibility = if (showTrashButton) View.VISIBLE else View.GONE
-
-            val fileName = newConvertView.findViewById<TextView>(R.id.fileName)!!
-            fileName.text = name
+        val row = super.getView(position, convertView, parent)
+        val book = getItem(position)!!
+        row.findViewById<ImageView>(R.id.fileImage).setImageResource(getIconByNameExtension(book.name))
+        row.findViewById<View>(R.id.continue_reading).isVisible = position == 0 && !showTrashButton
+        row.findViewById<View>(R.id.reading_details).isVisible = book.progress != null
+        book.progress?.let { progress ->
+            row.findViewById<TextView>(R.id.reading_position).text = context.getString(
+                R.string.recent_page_position, progress.pageLabel, progress.lastPageLabel,
+                dateFormat.format(Date(progress.openedAt))
+            )
+            row.findViewById<TextView>(R.id.reading_percent).text = percentFormat.format(progress.percent / 100.0)
+            row.findViewById<ProgressBar>(R.id.reading_progress).progress = progress.percent
         }
-
-        return newConvertView
+        val delete = row.findViewById<ImageView>(R.id.trash)
+        delete.isVisible = showTrashButton
+        delete.setOnClickListener {
+            books.remove(book)
+            notifyDataSetChanged()
+        }
+        return row
     }
 }
 

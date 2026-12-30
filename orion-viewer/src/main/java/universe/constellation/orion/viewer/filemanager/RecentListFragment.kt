@@ -8,7 +8,7 @@ import android.widget.ListView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import universe.constellation.orion.viewer.R
-import universe.constellation.orion.viewer.prefs.GlobalOptions
+import universe.constellation.orion.viewer.prefs.RecentBook
 import java.io.File
 
 class RecentListFragment : Fragment(R.layout.history_view) {
@@ -19,7 +19,7 @@ class RecentListFragment : Fragment(R.layout.history_view) {
         super.onViewCreated(view, savedInstanceState)
         listView = view.findViewById(R.id.list)
         listView.onItemClickListener = AdapterView.OnItemClickListener { parent, _, position, _ ->
-            val entry = parent.getItemAtPosition(position) as GlobalOptions.RecentEntry
+            val entry = parent.getItemAtPosition(position) as RecentBook
             val file = File(entry.path)
             if (file.exists()) {
                 (requireActivity() as OrionFileManagerActivityBase).openFile(file)
@@ -33,8 +33,9 @@ class RecentListFragment : Fragment(R.layout.history_view) {
         }
 
         view.findViewById<ImageView>(R.id.enableTrash).setOnClickListener {
-            (listView.adapter as? RecentListAdapter)?.showTrashButton = !((listView.adapter as? RecentListAdapter)?.showTrashButton ?: false)
-            (listView.adapter as? RecentListAdapter)?.notifyDataSetChanged()
+            val adapter = listView.adapter as? RecentListAdapter ?: return@setOnClickListener
+            adapter.showTrashButton = !adapter.showTrashButton
+            adapter.notifyDataSetChanged()
         }
     }
 
@@ -46,7 +47,7 @@ class RecentListFragment : Fragment(R.layout.history_view) {
     private fun updateRecentListAdapter() {
         listView.adapter = RecentListAdapter(
             requireActivity(),
-            (requireActivity() as OrionFileManagerActivityBase).globalOptions
+            (requireActivity() as OrionFileManagerActivityBase).globalOptions.recentBooks
         )
     }
 

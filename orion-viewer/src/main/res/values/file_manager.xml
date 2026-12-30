@@ -3,6 +3,9 @@
     <string name="file_manager_title">File Manager</string>
     <string name="file_manager_fodlers">Folders</string>
     <string name="file_manager_history">History</string>
+    <string name="recent_continue_reading">Continue reading</string>
+    <string name="recent_page_position">Page %1$s of %2$s · %3$s</string>
+    <string name="recent_remove">Remove from history</string>
     <string name="file_manager_contribution">Contribution</string>
 
     <string name="file_manager_select_tip">Please select a file to open in Orion Viewer</string>

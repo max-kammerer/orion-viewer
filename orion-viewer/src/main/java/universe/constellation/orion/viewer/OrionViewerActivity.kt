@@ -300,6 +300,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
                 if (openingFileName == filePath) {
                     log("Fast processing")
                     controller!!.restorePosition(this)
+                    if (!openAsTempTestBook) globalOptions.recentBooks.opened(this)
                     return
                 }
             }
@@ -425,9 +426,8 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
 
                 subscriptionManager.sendDocOpenedNotification(controller1)
 
-                globalOptions.addRecentEntry(GlobalOptions.RecentEntry(file.absolutePath))
-
                 lastPageInfo1.totalPages = newDocument.pageCount
+                if (!openAsTempTestBook) globalOptions.recentBooks.opened(lastPageInfo1)
                 orionApplication.onNewBook()
                 invalidateOrHideMenu()
                 doOnLayout(lastPageInfo1)
@@ -703,12 +703,12 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
             lastPageInfo?.let {
                 if (!openAsTempTestBook) {
                     controller?.serializeAndSave(it, this)
+                    globalOptions.recentBooks.updatePosition(it)
                 }
             }
         } catch (ex: Exception) {
             log(ex)
         }
-        globalOptions.saveRecentFiles()
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
