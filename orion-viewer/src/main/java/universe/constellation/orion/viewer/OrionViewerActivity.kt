@@ -796,9 +796,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        menu.findItem(R.id.day_night_menu_item)?.setIcon(
-            if (globalOptions.nightReading) R.drawable.reading_night else R.drawable.reading_day
-        )
+        menu.findItem(R.id.day_night_menu_item)?.setIcon(readingModeActionIcon(globalOptions.nightReading))
         return super.onPrepareOptionsMenu(menu)
     }
 

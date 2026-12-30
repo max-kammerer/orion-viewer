@@ -27,7 +27,7 @@
             android:id="@+id/day_night_menu_item"
             style="@style/New_Viewer_Menu_Item"
             android:contentDescription="@string/switch_to_night"
-            app:srcCompat="@drawable/reading_day" />
+            app:srcCompat="@drawable/reading_night" />
 
         <TextView
             android:layout_width="0dp"

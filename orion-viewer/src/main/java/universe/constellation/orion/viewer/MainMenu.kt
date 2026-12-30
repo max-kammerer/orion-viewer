@@ -10,6 +10,9 @@ import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
 
+internal fun readingModeActionIcon(nightReading: Boolean) =
+    if (nightReading) R.drawable.reading_day else R.drawable.reading_night
+
 class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
 
     private val pageSeeker = mainMenu.findViewById<SeekBar>(R.id.page_picker_seeker)!!
@@ -81,7 +84,7 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
 
     fun updateReadingMode() {
         val night = activity.globalOptions.nightReading
-        dayNight.setImageResource(if (night) R.drawable.reading_night else R.drawable.reading_day)
+        dayNight.setImageResource(readingModeActionIcon(night))
         dayNight.contentDescription = activity.getString(if (night) R.string.switch_to_day else R.string.switch_to_night)
     }
 
