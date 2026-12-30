@@ -38,6 +38,7 @@ class RecentListFragment : Fragment(R.layout.history_view) {
         listView.adapter = RecentListAdapter(requireContext(), books.entries) { anchor, book ->
             showMenu(anchor, book) {
                 books.remove(book)
+                parentFragmentManager.fragments.filterIsInstance<FoldersFragment>().firstOrNull()?.refreshHistory()
                 (listView.adapter as RecentListAdapter).notifyDataSetChanged()
             }
         }

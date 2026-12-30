@@ -20,11 +20,17 @@
 package universe.constellation.orion.viewer.filemanager
 
 import android.content.Context
+import android.text.format.DateFormat
+import android.text.format.Formatter
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
+import android.widget.BaseAdapter
 import android.widget.ImageView
+import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.core.view.isVisible
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import universe.constellation.orion.viewer.R
@@ -32,91 +38,91 @@ import universe.constellation.orion.viewer.formats.FileFormats.Companion.isArchi
 import universe.constellation.orion.viewer.formats.FileFormats.Companion.isSupportedFileExt
 import universe.constellation.orion.viewer.prefs.OrionApplication
 import universe.constellation.orion.viewer.log
+import universe.constellation.orion.viewer.prefs.RecentBook
 import java.io.File
 import java.io.FilenameFilter
+import java.text.NumberFormat
+import java.util.Date
 import java.util.Locale
 
 class FileChooserAdapter(
-    context: Context,
+    private val context: Context,
     startFolder: File,
     private val filter: FilenameFilter
-) : ArrayAdapter<File>(context, R.layout.file_entry, R.id.fileName) {
+) : BaseAdapter() {
 
-    private var currentList = arrayListOf<File>()
+    private data class Entry(val file: File, val size: Long? = null, val modified: Long = 0)
 
-    private var hasParent = false
+    private val dateFormat = DateFormat.getDateFormat(context)
+    private val percentFormat = NumberFormat.getPercentInstance()
+    private var entries = emptyList<Entry>()
+    private var history = emptyMap<String, RecentBook>()
 
     var currentFolder: File = startFolder
         private set
 
+    internal fun updateHistory(books: List<RecentBook>) {
+        history = books.associateBy { it.path }
+        notifyDataSetChanged()
+    }
+
     suspend fun changeFolderAsync(file: File) {
         try {
-            val result = withContext(Dispatchers.IO) {
-                listFolderFiles(file)
+            // Read file attributes once per listing, never while binding or sorting rows.
+            entries = withContext(Dispatchers.IO) {
+                file.listFiles(filter).orEmpty().map {
+                    if (it.isDirectory) Entry(it) else Entry(it, it.length(), it.lastModified())
+                }.sortedWith(compareBy({ it.size != null }, { it.file.name }))
             }
-
-            currentFolder = result.first
-            currentList.clear()
-            currentList = result.second
-            hasParent = result.third
-
+            currentFolder = file
             notifyDataSetChanged()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             log(e)
         }
     }
 
-
-    private fun listFolderFiles(newFolder: File): Triple<File, ArrayList<File>, Boolean> {
-        val result = ArrayList<File>()
-
-        val hasParent = newFolder.parentFile?.let {
-            result.add(it)
-            true
-        } ?: false
-
-        val children = newFolder.listFiles(filter)?.let {
-            it.sortWith (
-                Comparator { f1, f2 ->
-                    if (f1.isDirectory != f2.isDirectory) {
-                        return@Comparator if (f1.isDirectory) -1 else 1
-                    }
-                    f1.name.compareTo(f2.name)
-                }
-            )
-            it
-        } ?: emptyArray<File>()
-
-        result.addAll(children)
-
-        return Triple(newFolder, result, hasParent)
-    }
-
-    override fun getCount(): Int {
-        return currentList.size
-    }
-
-    override fun getPosition(item: File?): Int = currentList.indexOf(item)
+    override fun getCount() = entries.size
+    override fun getItem(position: Int) = entries[position].file
+    override fun getItemId(position: Int) = position.toLong()
+    fun getPosition(item: File) = entries.indexOfFirst { it.file == item }
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-        val newConvertView = super.getView(position, convertView, parent)
-        getItem(position).let { data ->
-            val isDirectory = data.isDirectory
-            val name = if (position  == 0 && hasParent) ".." else data.name
-
-            val icon = if(isDirectory) R.drawable.folder else getIconByNameExtension(name)
-            val fileIcon = newConvertView.findViewById<ImageView>(R.id.fileImage)
-            fileIcon.setImageResource(icon)
-
-            val fileName = newConvertView.findViewById<TextView>(R.id.fileName)
-            fileName.text = name
+        val row = convertView ?: LayoutInflater.from(context).inflate(R.layout.file_entry, parent, false)
+        val entry = entries[position]
+        val name = entry.file.name
+        val directory = entry.size == null
+        val progress = if (directory) null else history[entry.file.absolutePath]?.progress
+        row.findViewById<ImageView>(R.id.fileImage).setImageResource(
+            if (directory) R.drawable.new_folder else R.drawable.folder_document
+        )
+        row.findViewById<View>(R.id.folder_chevron).isVisible = directory
+        row.findViewById<TextView>(R.id.fileName).apply {
+            maxLines = if (directory) 1 else 2
+            text = name
         }
-
-        return newConvertView
-    }
-
-    override fun getItem(position: Int): File {
-        return currentList[position]
+        row.findViewById<TextView>(R.id.file_details).apply {
+            isVisible = !directory
+            if (entry.size != null) {
+                val date = when {
+                    progress != null -> context.getString(R.string.file_manager_opened, dateFormat.format(Date(progress.openedAt)))
+                    entry.modified > 0 -> context.getString(R.string.file_manager_modified, dateFormat.format(Date(entry.modified)))
+                    else -> null
+                }
+                val format = name.fileExtension.uppercase(Locale.ROOT).ifEmpty { null }
+                text = listOfNotNull(format, Formatter.formatFileSize(context, entry.size), date).joinToString(" · ")
+            }
+        }
+        row.findViewById<View>(R.id.reading_details).isVisible = progress != null
+        if (progress != null) {
+            row.findViewById<TextView>(R.id.reading_position).text = context.getString(
+                R.string.recent_page_position, progress.pageLabel, progress.lastPageLabel,
+                percentFormat.format(progress.percent / 100.0)
+            )
+            row.findViewById<ProgressBar>(R.id.reading_progress).progress = progress.percent
+        }
+        return row
     }
 
     companion object {

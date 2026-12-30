@@ -18,6 +18,9 @@
     <string name="file_manager_contribution">Contribution</string>
 
     <string name="file_manager_select_tip">Please select a file to open in Orion Viewer</string>
+    <string name="file_manager_up">Up one folder</string>
+    <string name="file_manager_opened">Opened %1$s</string>
+    <string name="file_manager_modified">Modified %1$s</string>
     <string name="file_manager_path">Path:</string>
     <string name="file_manager_documents">Documents</string>
     <string name="file_manager_downloads">Downloads</string>

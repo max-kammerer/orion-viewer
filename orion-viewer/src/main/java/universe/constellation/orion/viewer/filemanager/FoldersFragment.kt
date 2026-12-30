@@ -1,7 +1,11 @@
 package universe.constellation.orion.viewer.filemanager
 
+import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Environment
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.StyleSpan
 import android.view.View
 import android.widget.AdapterView
 import android.widget.Button
@@ -12,9 +16,7 @@ import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
-import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import universe.constellation.orion.viewer.Permissions
@@ -44,16 +46,15 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
 
     private lateinit var listView: ListView
 
-    private lateinit var pathView: TextView
+    private lateinit var adapter: FileChooserAdapter
 
     private lateinit var progressBar: ProgressBar
 
-    private val refreshJob = SupervisorJob()
+    private var refreshJob: Job? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         listView = view.findViewById(R.id.folderList)
-        pathView = view.findViewById(R.id.path)
         progressBar = view.findViewById(R.id.folder_loading_progress)
 
         val myActivity = requireActivity() as OrionFileManagerActivityBase
@@ -74,10 +75,12 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
             }
         val storages = requireContext().describeStorages()
         val startFolder = getStartFolder(storages)
-        pathView.text = startFolder.absolutePath
-
-        val adapter = FileChooserAdapter(requireActivity(), startFolder, myActivity.fileNameFilter)
+        adapter = FileChooserAdapter(requireActivity(), startFolder, myActivity.fileNameFilter)
         listView.adapter = adapter
+        view.findViewById<View>(R.id.folder_up).setOnClickListener {
+            adapter.currentFolder.parentFile?.let { changeFolder(it) }
+        }
+        showPath(startFolder)
         changeFolder(startFolder)
 
         val panel = view.findViewById<LinearLayout>(R.id.file_manager_goto_panel)
@@ -93,7 +96,7 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
 
     private fun setupGotoButtonIfExists(panel: LinearLayout, folder: Folder) {
         if (folder.file.exists()) {
-            val goto = AppCompatButton(requireContext())
+            val goto = layoutInflater.inflate(R.layout.folder_shortcut, panel, false) as AppCompatButton
             goto.text = folder.description
             goto.setOnClickListener {
                 (requireActivity() as? OrionFileManagerActivityBase)?.analytics?.action("folderNavButton")
@@ -103,21 +106,33 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
         }
     }
 
+    private fun showPath(folder: File) {
+        val path = SpannableString(folder.absolutePath)
+        if (folder.name.isNotEmpty()) {
+            path.setSpan(StyleSpan(Typeface.BOLD), path.length - folder.name.length, path.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        requireView().findViewById<TextView>(R.id.path).text = path
+        requireView().findViewById<View>(R.id.folder_up).isEnabled = folder.parentFile != null
+    }
+
     internal fun refreshFolder() {
-        changeFolder(File(pathView.text.toString()))
+        changeFolder(adapter.currentFolder)
+    }
+
+    internal fun refreshHistory() {
+        val manager = activity as? OrionFileManagerActivity ?: return
+        if (view != null) adapter.updateHistory(manager.globalOptions.recentBooks.entries)
     }
 
     internal fun changeFolder(file: File, scrollTo: File? = null) {
-        refreshJob.cancelChildren()
-        val enableProgress = viewLifecycleOwner.lifecycleScope.async(refreshJob) {
-            delay(75)
-            progressBar.visibility = View.VISIBLE
-        }
-
-        viewLifecycleOwner.lifecycleScope.launch(refreshJob) {
-            val adapter = listView.adapter as FileChooserAdapter
+        refreshJob?.cancel()
+        refreshJob = viewLifecycleOwner.lifecycleScope.launch {
+            val enableProgress = launch {
+                delay(75)
+                progressBar.visibility = View.VISIBLE
+            }
             adapter.changeFolderAsync(file)
-            pathView.text = file.absolutePath
+            showPath(adapter.currentFolder)
             if (scrollTo != null) {
                 val position = adapter.getPosition(scrollTo)
                 if (position >= 0) listView.setSelection(position)
@@ -129,6 +144,7 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
 
     override fun onResume() {
         super.onResume()
+        refreshHistory()
         if (activity !is OrionFileManagerActivity) {
             view?.findViewById<TextView>(R.id.file_manager_tip)?.visibility = View.GONE
         }
