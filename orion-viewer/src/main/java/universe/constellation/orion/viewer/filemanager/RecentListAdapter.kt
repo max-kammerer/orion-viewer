@@ -30,23 +30,24 @@ import android.widget.TextView
 import androidx.core.view.isVisible
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.prefs.RecentBook
-import universe.constellation.orion.viewer.prefs.RecentBooks
 import java.text.NumberFormat
 import java.util.Date
 import java.util.Locale
 
-internal class RecentListAdapter(context: Context, private val books: RecentBooks) :
-    ArrayAdapter<RecentBook>(context, R.layout.recent_entry, R.id.fileName, books.entries) {
+internal class RecentListAdapter(
+    context: Context,
+    entries: List<RecentBook>,
+    private val onMore: (View, RecentBook) -> Unit
+) : ArrayAdapter<RecentBook>(context, R.layout.recent_entry, R.id.fileName, entries) {
 
     private val dateFormat = DateFormat.getDateFormat(context)
     private val percentFormat = NumberFormat.getPercentInstance()
-    var showTrashButton = false
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val row = super.getView(position, convertView, parent)
         val book = getItem(position)!!
         row.findViewById<ImageView>(R.id.fileImage).setImageResource(getIconByNameExtension(book.name))
-        row.findViewById<View>(R.id.continue_reading).isVisible = position == 0 && !showTrashButton
+        row.findViewById<View>(R.id.continue_reading).isVisible = position == 0
         row.findViewById<View>(R.id.reading_details).isVisible = book.progress != null
         book.progress?.let { progress ->
             row.findViewById<TextView>(R.id.reading_position).text = context.getString(
@@ -56,11 +57,9 @@ internal class RecentListAdapter(context: Context, private val books: RecentBook
             row.findViewById<TextView>(R.id.reading_percent).text = percentFormat.format(progress.percent / 100.0)
             row.findViewById<ProgressBar>(R.id.reading_progress).progress = progress.percent
         }
-        val delete = row.findViewById<ImageView>(R.id.trash)
-        delete.isVisible = showTrashButton
-        delete.setOnClickListener {
-            books.remove(book)
-            notifyDataSetChanged()
+        row.findViewById<View>(R.id.recent_more).apply {
+            contentDescription = context.getString(R.string.recent_actions, book.name)
+            setOnClickListener { onMore(it, book) }
         }
         return row
     }

@@ -1,19 +1,26 @@
 package universe.constellation.orion.viewer.test.filemanager
 
 import android.content.Context
+import android.content.Intent
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Test
 import universe.constellation.orion.viewer.LastPageInfo
 import universe.constellation.orion.viewer.R
+import universe.constellation.orion.viewer.filemanager.OrionFileManagerActivity
 import universe.constellation.orion.viewer.filemanager.RecentListAdapter
+import universe.constellation.orion.viewer.filemanager.RecentListFragment
 import universe.constellation.orion.viewer.prefs.GlobalOptions
 import universe.constellation.orion.viewer.prefs.RecentBooks
 import universe.constellation.orion.viewer.prefs.SettingsTransfer
@@ -92,25 +99,58 @@ class RecentBooksTest {
     }
 
     @Test
-    fun recycledRowsHideUnknownProgressAndDeleteOnlyTheSelectedEntry() {
+    fun recycledRowsHideUnknownProgressAndTargetTheRightBook() {
         prefs.edit().putString("recent_0", "older.pdf").apply()
         val books = RecentBooks(prefs)
         books.opened(book("latest.pdf", 49))
         inst.runOnMainSync {
             val themedContext = ContextThemeWrapper(context, R.style.Theme_Orion_Dark_NoActionBar)
             val parent = FrameLayout(themedContext)
-            val adapter = RecentListAdapter(themedContext, books)
+            var selected: String? = null
+            val adapter = RecentListAdapter(themedContext, books.entries) { _, book -> selected = book.path }
             val row = adapter.getView(0, null, parent)
             assertEquals(50, row.findViewById<ProgressBar>(R.id.reading_progress).progress)
             assertEquals(View.VISIBLE, row.findViewById<View>(R.id.continue_reading).visibility)
-            adapter.showTrashButton = true
             adapter.getView(1, row, parent)
             assertEquals("older.pdf", row.findViewById<TextView>(R.id.fileName).text)
             assertEquals(View.GONE, row.findViewById<View>(R.id.reading_details).visibility)
             assertEquals(View.GONE, row.findViewById<View>(R.id.continue_reading).visibility)
-            row.findViewById<View>(R.id.trash).performClick()
-            assertEquals("latest.pdf", adapter.getItem(0)!!.path)
-            assertEquals(1, adapter.count)
+            row.findViewById<View>(R.id.recent_more).performClick()
+            assertEquals("older.pdf", selected)
+            assertEquals(2, adapter.count)
+        }
+    }
+
+    @Test
+    fun missingBookShowsItsPathAndCanBeRemovedFromItsMenu() {
+        val books = RecentBooks(prefs)
+        val path = "/books/missing.pdf"
+        books.opened(book(path))
+        val device = UiDevice.getInstance(inst)
+        fun tap(text: Int) {
+            val item = device.wait(Until.findObject(By.text(context.getString(text))), 5000)
+            requireNotNull(item) { context.getString(text) }.click()
+        }
+        val intent = Intent(context, OrionFileManagerActivity::class.java)
+            .putExtra(OrionFileManagerActivity.OPEN_RECENTS_TAB, true)
+        ActivityScenario.launch<OrionFileManagerActivity>(intent).use { scenario ->
+            scenario.onActivity { activity ->
+                activity.supportFragmentManager.fragments.filterIsInstance<RecentListFragment>().single()
+                    .showBooks(books)
+            }
+            val more = By.res(context.packageName, "recent_more")
+            requireNotNull(device.wait(Until.findObject(more), 5000)).click()
+            tap(R.string.recent_file_details)
+            val status = context.getString(R.string.recent_file_unavailable)
+            val message = device.wait(Until.findObject(By.res("android", "message")), 5000)
+            val text = requireNotNull(message).text
+            assertTrue(text, text.contains(path) && text.contains(status))
+            device.pressBack()
+            assertEquals(1, books.entries.size)
+            requireNotNull(device.wait(Until.findObject(more), 5000)).click()
+            tap(R.string.recent_remove)
+            assertTrue(device.wait(Until.gone(more), 5000))
+            assertTrue(RecentBooks(prefs).entries.isEmpty())
         }
     }
 }

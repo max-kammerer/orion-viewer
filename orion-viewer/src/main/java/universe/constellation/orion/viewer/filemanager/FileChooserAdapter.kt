@@ -96,6 +96,8 @@ class FileChooserAdapter(
         return currentList.size
     }
 
+    override fun getPosition(item: File?): Int = currentList.indexOf(item)
+
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val newConvertView = super.getView(position, convertView, parent)
         getItem(position).let { data ->

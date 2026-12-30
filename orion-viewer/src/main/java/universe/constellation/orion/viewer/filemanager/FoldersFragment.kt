@@ -107,9 +107,7 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
         changeFolder(File(pathView.text.toString()))
     }
 
-    internal fun changeFolder(
-        file: File
-    ) {
+    internal fun changeFolder(file: File, scrollTo: File? = null) {
         refreshJob.cancelChildren()
         val enableProgress = viewLifecycleOwner.lifecycleScope.async(refreshJob) {
             delay(75)
@@ -117,8 +115,13 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
         }
 
         viewLifecycleOwner.lifecycleScope.launch(refreshJob) {
-            (listView.adapter as FileChooserAdapter).changeFolderAsync(file)
+            val adapter = listView.adapter as FileChooserAdapter
+            adapter.changeFolderAsync(file)
             pathView.text = file.absolutePath
+            if (scrollTo != null) {
+                val position = adapter.getPosition(scrollTo)
+                if (position >= 0) listView.setSelection(position)
+            }
             enableProgress.cancel()
             progressBar.visibility = View.GONE
         }

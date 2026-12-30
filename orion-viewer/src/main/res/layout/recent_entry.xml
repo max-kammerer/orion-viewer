@@ -85,13 +85,11 @@
         </LinearLayout>
     </LinearLayout>
 
-    <ImageView
-        android:id="@+id/trash"
-        style="@style/ViewerIconWithTint"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:padding="8dp"
-        android:contentDescription="@string/recent_remove"
-        android:visibility="gone"
-        app:srcCompat="@drawable/trash" />
+    <ImageButton
+        android:id="@+id/recent_more"
+        style="@style/Viewer_Dialog_Panel_Icon"
+        android:focusable="false"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/more" />
 </LinearLayout>

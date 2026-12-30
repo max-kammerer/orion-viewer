@@ -110,15 +110,12 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
 
         val menu = navView.menu
         val locations = menu.findItem(R.id.nav_locations)
-        val viewPager = findViewById<ViewPager>(R.id.viewpager)
-
         for (storage in this.describeStorages()) {
             val folder = storage.file
             val subMenu = locations.subMenu!!//.addSubMenu(storage.description)
             addFolderItem(
                 subMenu,
                 storage.description,
-                viewPager,
                 folder,
                 R.drawable.sd_card
             )
@@ -127,7 +124,6 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
                 addFolderItem(
                     subMenu,
                     subFolder.description,
-                    viewPager,
                     subFolder.file,
                     R.drawable.new_folder
                 )
@@ -144,7 +140,6 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
     private fun addFolderItem(
         menu: SubMenu,
         name: String,
-        viewPager: ViewPager,
         folder: File,
         icon: Int
     ): MenuItem {
@@ -153,13 +148,16 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
         item.setOnMenuItemClickListener {
             analytics.action("folderNavMenu")
             drawerLayout.closeDrawer(GravityCompat.START)
-            if (viewPager.currentItem != 0) {
-                viewPager.setCurrentItem(0, false)
-            }
-            (supportFragmentManager.fragments.getOrNull(viewPager.currentItem) as? FoldersFragment)
-                ?.changeFolder(folder)?.run { true } ?: false
+            showFolder(folder)
+            true
         }
         return item
+    }
+
+    internal fun showFolder(folder: File, scrollTo: File? = null) {
+        findViewById<ViewPager>(R.id.viewpager).setCurrentItem(0, false)
+        supportFragmentManager.fragments.filterIsInstance<FoldersFragment>().firstOrNull()
+            ?.changeFolder(folder, scrollTo)
     }
 
     private fun refreshFolder() {
