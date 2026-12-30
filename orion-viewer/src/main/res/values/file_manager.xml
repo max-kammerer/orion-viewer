@@ -10,6 +10,8 @@
     <string name="recent_file_details">File details</string>
     <string name="recent_file_unavailable">File unavailable. It may have been moved or deleted, or the app may have lost access.</string>
     <string name="recent_local_copy">Temporary copy</string>
+    <string name="recent_copy_unavailable">The temporary copy is no longer available. Open the original file again.</string>
+    <string name="recent_file_access_denied">The app doesn’t have permission to read this file.</string>
     <string name="recent_copy_path">Copy path</string>
     <string name="recent_folder_unavailable">Folder unavailable</string>
     <string name="recent_remove">Remove from history</string>

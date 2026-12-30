@@ -10,6 +10,8 @@
     <string name="recent_file_details">Сведения о файле</string>
     <string name="recent_file_unavailable">Файл недоступен. Возможно, его переместили, удалили или приложение потеряло к нему доступ.</string>
     <string name="recent_local_copy">Временная копия</string>
+    <string name="recent_copy_unavailable">Временная копия больше недоступна. Откройте исходный файл повторно.</string>
+    <string name="recent_file_access_denied">У приложения нет доступа на чтение этого файла.</string>
     <string name="recent_copy_path">Скопировать путь</string>
     <string name="recent_folder_unavailable">Папка недоступна</string>
     <string name="recent_remove">Убрать из истории</string>

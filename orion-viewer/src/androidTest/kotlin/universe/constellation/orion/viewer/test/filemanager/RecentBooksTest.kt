@@ -18,12 +18,14 @@ import org.junit.Assert.*
 import org.junit.Test
 import universe.constellation.orion.viewer.LastPageInfo
 import universe.constellation.orion.viewer.R
+import universe.constellation.orion.viewer.cacheContentFolder
 import universe.constellation.orion.viewer.filemanager.OrionFileManagerActivity
 import universe.constellation.orion.viewer.filemanager.RecentListAdapter
 import universe.constellation.orion.viewer.filemanager.RecentListFragment
 import universe.constellation.orion.viewer.prefs.GlobalOptions
 import universe.constellation.orion.viewer.prefs.RecentBooks
 import universe.constellation.orion.viewer.prefs.SettingsTransfer
+import java.io.File
 
 class RecentBooksTest {
     private val inst = InstrumentationRegistry.getInstrumentation()
@@ -123,10 +125,26 @@ class RecentBooksTest {
 
     @Test
     fun missingBookShowsItsPathAndCanBeRemovedFromItsMenu() {
+        checkUnavailableBook(File("/books/missing.pdf"), isCopy = false)
+    }
+
+    @Test
+    fun missingCopySuggestsReopeningTheOriginalAndHidesCachePath() {
+        checkUnavailableBook(File(context.cacheContentFolder(), "test.provider/absent/story.djvu"), isCopy = true)
+    }
+
+    private fun checkUnavailableBook(file: File, isCopy: Boolean) {
         val books = RecentBooks(prefs)
-        val path = "/books/missing.pdf"
-        books.opened(book(path))
+        books.opened(book(file.path))
         val device = UiDevice.getInstance(inst)
+        val message = By.res("android", "message")
+        fun readDialog(): String {
+            val text = requireNotNull(device.wait(Until.findObject(message), 5000)).text
+            assertEquals(!isCopy, device.hasObject(By.res("android", "button3")))
+            device.pressBack()
+            assertTrue(device.wait(Until.gone(message), 5000))
+            return text
+        }
         fun tap(text: Int) {
             val item = device.wait(Until.findObject(By.text(context.getString(text))), 5000)
             requireNotNull(item) { context.getString(text) }.click()
@@ -139,13 +157,18 @@ class RecentBooksTest {
                     .showBooks(books)
             }
             val more = By.res(context.packageName, "recent_more")
+            requireNotNull(device.wait(Until.findObject(By.text(file.name)), 5000)).click()
+            val text = readDialog()
+            if (isCopy) {
+                assertTrue(text, text.contains(file.name) && !text.contains(file.parent!!))
+                assertTrue(text, text.contains(context.getString(R.string.recent_copy_unavailable)))
+            } else {
+                assertTrue(text, text.contains(file.path))
+                assertTrue(text, text.contains(context.getString(R.string.recent_file_unavailable)))
+            }
             requireNotNull(device.wait(Until.findObject(more), 5000)).click()
             tap(R.string.recent_file_details)
-            val status = context.getString(R.string.recent_file_unavailable)
-            val message = device.wait(Until.findObject(By.res("android", "message")), 5000)
-            val text = requireNotNull(message).text
-            assertTrue(text, text.contains(path) && text.contains(status))
-            device.pressBack()
+            assertEquals(text, readDialog())
             assertEquals(1, books.entries.size)
             requireNotNull(device.wait(Until.findObject(more), 5000)).click()
             tap(R.string.recent_remove)

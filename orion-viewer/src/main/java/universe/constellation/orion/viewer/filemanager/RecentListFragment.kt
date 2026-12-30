@@ -1,14 +1,9 @@
 package universe.constellation.orion.viewer.filemanager
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import android.os.Bundle
-import android.text.format.Formatter
 import android.view.View
 import android.widget.ListView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.PopupMenu
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -23,19 +18,14 @@ import java.io.File
 
 class RecentListFragment : Fragment(R.layout.history_view) {
 
-    private val manager get() = requireActivity() as OrionFileManagerActivityBase
+    private val manager get() = requireActivity() as OrionFileManagerActivity
     private val listView get() = requireView() as ListView
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         listView.setOnItemClickListener { parent, _, position, _ ->
             val entry = parent.getItemAtPosition(position) as RecentBook
-            val file = File(entry.path)
-            if (file.exists()) {
-                manager.openFile(file)
-            } else {
-                Toast.makeText(requireContext(), R.string.recent_book_not_found, Toast.LENGTH_SHORT).show()
-            }
+            manager.openFile(File(entry.path))
         }
     }
 
@@ -64,7 +54,7 @@ class RecentListFragment : Fragment(R.layout.history_view) {
             }
         }
         popup.menu.add(R.string.recent_file_details).setOnMenuItemClickListener {
-            showDetails(file, isCopy)
+            manager.showFileDetails(file)
             true
         }
         popup.menu.add(R.string.recent_remove).setOnMenuItemClickListener {
@@ -82,28 +72,6 @@ class RecentListFragment : Fragment(R.layout.history_view) {
             } else {
                 Toast.makeText(requireContext(), R.string.recent_folder_unavailable, Toast.LENGTH_SHORT).show()
             }
-        }
-    }
-
-    private fun showDetails(file: File, isCopy: Boolean) {
-        viewLifecycleOwner.lifecycleScope.launch {
-            val size = withContext(Dispatchers.IO) {
-                if (file.isFile && file.canRead()) file.length() else null
-            }
-            val location = if (isCopy) "${file.name}\n${getString(R.string.recent_local_copy)}" else file.path
-            val status = size?.let { Formatter.formatFileSize(requireContext(), it) }
-                ?: getString(R.string.recent_file_unavailable)
-            val dialog = AlertDialog.Builder(requireContext())
-                .setTitle(R.string.recent_file_details)
-                .setMessage("$location\n\n$status")
-                .setPositiveButton(R.string.string_close, null)
-            if (!isCopy) {
-                dialog.setNeutralButton(R.string.recent_copy_path) { _, _ ->
-                    val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clipboard.setPrimaryClip(ClipData.newPlainText(file.name, file.path))
-                }
-            }
-            dialog.show()
         }
     }
 }
