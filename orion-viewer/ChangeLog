@@ -1,3 +1,13 @@
+===== Unreleased =====
+* Tap the sun or moon in the reading menu to switch between day and night modes
+* Choose text and page colors for each mode. New books inherit both palettes, and you can customize either one in book settings
+* Set a background color around pages for each mode or let it follow the book colors
+* Book settings now preview how taps move through a zoomed page and what happens at the edges
+* Full-screen reading uses the space around camera cutouts while keeping menu controls and status bar text visible
+* Fixed a crash when the page map was too small to show the position marker
+* Added a workaround for a file manager startup crash reported on an Oppo phone running Android 16
+* Updated translations
+
 ===== 0.97.8 (Dec 09, 2026) =====
 * Fixed taps at the page edge sometimes needing a second tap to turn the page (issue #250)
 * Moving through pages in the go-to dialog adds only the starting page to the navigation history
