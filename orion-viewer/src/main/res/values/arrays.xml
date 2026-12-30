@@ -91,6 +91,10 @@
     </string-array>
 
     <string-array name="application_theme">
+        <item>SYSTEM</item>
+        <item>GRAPHITE</item>
+        <item>PAPER</item>
+        <item>E_INK</item>
         <item>DEFAULT</item>
         <item>DARK</item>
         <item>LIGHT</item>
@@ -123,6 +127,10 @@
     </string-array>
 
     <string-array name="application_theme_desc">
+        <item>@string/theme_system</item>
+        <item>@string/theme_graphite</item>
+        <item>@string/theme_paper</item>
+        <item>E-Ink</item>
         <item>Default</item>
         <item>Orion Dark</item>
         <item>Orion Light</item>

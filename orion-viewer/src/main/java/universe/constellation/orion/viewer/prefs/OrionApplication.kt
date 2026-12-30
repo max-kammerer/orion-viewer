@@ -24,6 +24,7 @@ import android.app.ActivityManager
 import android.app.Application
 import android.content.ComponentCallbacks2
 import android.content.Context
+import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
 import android.os.Build.VERSION.CODENAME
@@ -114,15 +115,6 @@ class OrionApplication : Application(), DefaultLifecycleObserver {
         get() {
             val theme = options.applicationTheme
             return if ("DEFAULT" == theme) device.defaultTheme else theme
-        }
-
-    private val themeId: Int
-        get() = when(appTheme) {
-            "DARK" -> R.style.Theme_Orion_Dark_NoActionBar
-            "LIGHT" -> R.style.Theme_Orion_Light_NoActionBar
-            "ANDROID_LIGHT" ->  R.style.Theme_Orion_Android_Light_NoActionBar
-            "ANDROID_DARK" ->  R.style.Theme_Orion_Android_Dark_NoActionBar
-            else -> R.style.Theme_Orion_Dark_NoActionBar
         }
 
     val sdkVersion: Int
@@ -257,9 +249,7 @@ class OrionApplication : Application(), DefaultLifecycleObserver {
 
 
     fun applyTheme(activity: Activity) {
-        if (this.themeId != -1) {
-            activity.setTheme(this.themeId)
-        }
+        activity.setTheme(applicationThemeId(appTheme, activity.resources.configuration.uiMode))
     }
 
     fun getBookmarkAccessor(): BookmarkAccessor {
@@ -452,4 +442,19 @@ class OrionApplication : Application(), DefaultLifecycleObserver {
             }
         }
     }
+}
+
+internal fun applicationThemeId(theme: String, uiMode: Int): Int = when (theme) {
+    "SYSTEM" -> if (uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES) {
+        R.style.Theme_Orion_Graphite
+    } else {
+        R.style.Theme_Orion_Paper
+    }
+    "GRAPHITE" -> R.style.Theme_Orion_Graphite
+    "PAPER" -> R.style.Theme_Orion_Paper
+    "E_INK" -> R.style.Theme_Orion_EInk
+    "LIGHT" -> R.style.Theme_Orion_Light_NoActionBar
+    "ANDROID_LIGHT" -> R.style.Theme_Orion_Android_Light_NoActionBar
+    "ANDROID_DARK" -> R.style.Theme_Orion_Android_Dark_NoActionBar
+    else -> R.style.Theme_Orion_Dark_NoActionBar
 }

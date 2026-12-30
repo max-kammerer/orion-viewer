@@ -71,6 +71,10 @@
     <string name="pref_brightness_desc">Brightness (1–100%)</string>
 
     <string name="pref_application_theme">Application Theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_graphite">Dark</string>
+    <string name="theme_paper">Light</string>
+    <string name="reader_more_actions">More actions</string>
     <string name="pref_application_theme_desc">Theme: %s. (Restart application on change)</string>
 
     <string name="pref_open_recent_book">Open recent book on start up</string>

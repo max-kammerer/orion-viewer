@@ -18,14 +18,13 @@
 
         <ImageView
             android:id="@+id/exit_menu_item"
-            style="@style/New_Viewer_Menu_Item"
-            android:layout_height="wrap_content"
+            style="?attr/readerActionStyle"
             android:contentDescription="@string/menu_exit_text"
             app:srcCompat="@drawable/new_exit" />
 
         <ImageView
             android:id="@+id/day_night_menu_item"
-            style="@style/New_Viewer_Menu_Item"
+            style="?attr/readerActionStyle"
             android:contentDescription="@string/switch_to_night"
             app:srcCompat="@drawable/reading_night" />
 
@@ -38,26 +37,26 @@
 
         <ImageView
             android:id="@+id/open_dictionary_menu_item"
-            style="@style/New_Viewer_Menu_Item"
+            style="?attr/readerActionStyle"
             android:contentDescription="@string/menu_open_dictionary_text"
             app:srcCompat="@drawable/new_dictionary" />
 
         <ImageView
             android:id="@+id/book_options_menu_item"
-            style="@style/New_Viewer_Menu_Item"
+            style="?attr/readerActionStyle"
             android:contentDescription="@string/menu_book_preferences"
             app:srcCompat="@drawable/new_book_settings" />
 
         <ImageView
             android:id="@+id/options_menu_item"
-            style="@style/New_Viewer_Menu_Item"
-            android:layout_height="wrap_content"
+            style="?attr/readerActionStyle"
             android:contentDescription="@string/menu_options_text"
             app:srcCompat="@drawable/new_settings" />
 
         <ImageView
             android:id="@+id/more_menu_item"
-            style="@style/New_Viewer_Menu_Item"
+            style="?attr/readerActionStyle"
+            android:contentDescription="@string/reader_more_actions"
             app:srcCompat="@drawable/more" />
 
     </LinearLayout>
@@ -77,25 +76,25 @@
 
         <ImageView
             android:id="@+id/share_menu_item"
-            style="@style/New_Viewer_Menu_Item"
+            style="?attr/readerActionStyle"
             android:contentDescription="@string/menu_share_file"
             app:srcCompat="@drawable/share_file"  />
 
         <ImageView
             android:id="@+id/open_menu_item"
-            style="@style/New_Viewer_Menu_Item"
-            android:contentDescription="@string/menu_about_text"
+            style="?attr/readerActionStyle"
+            android:contentDescription="@string/menu_open_text"
             app:srcCompat="@drawable/new_folder_open" />
 
         <ImageView
             android:id="@+id/help_menu_item"
-            style="@style/New_Viewer_Menu_Item"
-            android:contentDescription="@string/menu_about_text"
+            style="?attr/readerActionStyle"
+            android:contentDescription="@string/menu_help_text"
             app:srcCompat="@drawable/new_help" />
 
         <ImageView
             android:id="@+id/about_menu_item"
-            style="@style/New_Viewer_Menu_Item"
+            style="?attr/readerActionStyle"
             android:contentDescription="@string/menu_about_text"
             app:srcCompat="@drawable/new_info" />
 
@@ -130,50 +129,51 @@
 
             <ImageView
                 android:id="@+id/zoom_menu_item"
-                style="@style/New_Viewer_Menu_Item"
+                style="?attr/readerBottomActionStyle"
                 android:contentDescription="@string/menu_zoom_text"
                 app:srcCompat="@drawable/new_zoom" />
 
             <ImageView
                 android:id="@+id/crop_menu_item"
-                style="@style/New_Viewer_Menu_Item"
+                style="?attr/readerBottomActionStyle"
                 android:contentDescription="@string/menu_crop_text"
                 app:srcCompat="@drawable/new_cut" />
 
             <ImageView
                 android:id="@+id/bookmarks_menu_item"
-                style="@style/New_Viewer_Menu_Item"
+                style="?attr/readerBottomActionStyle"
                 android:contentDescription="@string/menu_bookmarks_text"
                 app:srcCompat="@drawable/new_bookmarks" />
 
             <ImageView
                 android:id="@+id/add_bookmark_menu_item"
-                style="@style/New_Viewer_Menu_Item"
+                style="?attr/readerBottomActionStyle"
                 android:contentDescription="@string/menu_add_bookmark_item"
                 app:srcCompat="@drawable/new_bookmark_add" />
 
             <ImageView
                 android:id="@+id/outline_menu_item"
-                style="@style/New_Viewer_Menu_Item"
+                style="?attr/readerBottomActionStyle"
                 android:contentDescription="@string/menu_outline_text"
                 app:srcCompat="@drawable/new_outline" />
 
             <ImageView
                 android:id="@+id/search_menu_item"
-                style="@style/New_Viewer_Menu_Item"
+                style="?attr/readerBottomActionStyle"
                 android:contentDescription="@string/menu_search_item"
                 app:srcCompat="@drawable/new_search" />
 
 
             <ImageView
                 android:id="@+id/select_text_menu_item"
-                style="@style/New_Viewer_Menu_Item"
+                style="?attr/readerBottomActionStyle"
                 android:contentDescription="@string/menu_select_text"
                 app:srcCompat="@drawable/new_select" />
 
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/page_position"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -210,6 +210,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/page_navigation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
@@ -217,11 +218,13 @@
             <ImageView
                 android:layout_margin="0dp"
                 android:id="@+id/page_picker_minus"
-                style="@style/New_Viewer_Menu_Item"
+                style="?attr/readerActionStyle"
+                android:contentDescription="@string/action_prev_page"
                 app:srcCompat="@drawable/new_back" />
 
             <SeekBar
                 android:id="@+id/page_picker_seeker"
+                style="?attr/readerPageSliderStyle"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"/>
@@ -229,7 +232,8 @@
             <ImageView
                 android:layout_margin="0dp"
                 android:id="@+id/page_picker_plus"
-                style="@style/New_Viewer_Menu_Item"
+                style="?attr/readerActionStyle"
+                android:contentDescription="@string/action_next_page"
                 app:srcCompat="@drawable/new_forward" />
 
         </LinearLayout>

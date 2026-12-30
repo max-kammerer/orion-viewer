@@ -17,7 +17,8 @@ class AllThemeTest : BaseInstrumentationTest() {
     fun testThemes() {
         val themes = appContext.resources.getStringArray(R.array.application_theme)
 
-        Assert.assertEquals(5, themes.size)
+        Assert.assertEquals(appContext.resources.getStringArray(R.array.application_theme_desc).size, themes.size)
+        Assert.assertEquals(themes.size, themes.toSet().size)
 
         themes.forEach { theme ->
             val activity = launchActivity<OrionViewerActivity>(BookDescription.SICP.toOpenIntent {
