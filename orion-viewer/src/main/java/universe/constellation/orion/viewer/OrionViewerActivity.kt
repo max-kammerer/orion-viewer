@@ -8,6 +8,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -21,8 +22,10 @@ import androidx.core.math.MathUtils
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.doOnLayout
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.*
 import universe.constellation.orion.viewer.formats.OpenProblem
@@ -164,6 +167,30 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
         mainMenu = MainMenu(mainMenuLayout!!, this)
     }
 
+    internal fun onReadingModeChanged() {
+        if (globalOptions.applicationTheme == GlobalOptions.THEME_READING) {
+            // New dialogs inherit the updated activity theme. Keep the document and its views alive.
+            orionApplication.applyTheme(this)
+            val menu = findViewById<LinearLayout>(R.id.main_menu)
+            window.setBackgroundDrawable(ColorDrawable(MaterialColors.getColor(menu, android.R.attr.colorBackground)))
+            WindowInsetsControllerCompat(window, window.decorView).apply {
+                isAppearanceLightStatusBars = !globalOptions.nightReading
+                isAppearanceLightNavigationBars = !globalOptions.nightReading
+            }
+            if (isNewUI) {
+                menu.removeAllViews()
+                layoutInflater.inflate(R.layout.new_menu, menu)
+                mainMenu = MainMenu(menu, this)
+                if (menu.visibility == View.VISIBLE) mainMenu.showMenu()
+                ViewCompat.requestApplyInsets(findViewById(R.id.main_frame))
+            } else {
+                toolbar.setBackgroundColor(MaterialColors.getColor(toolbar, R.attr.colorPrimary))
+                toolbar.setTitleTextColor(MaterialColors.getColor(toolbar, R.attr.navIconTint))
+            }
+        }
+        if (isNewUI) mainMenu.updateReadingMode() else invalidateOptionsMenu()
+    }
+
     /** The document fills the screen. Only the controls need to clear the camera. */
     private fun fitToInsets() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) return
@@ -177,12 +204,12 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
             // Outside fullscreen the frame already clears the camera. Clear any per-row gaps on exit.
             val bounds = if (fullScreen) insets.displayCutout?.boundingRects.orEmpty() else emptyList()
             if (bounds.isNotEmpty() && controls.isEmpty()) {
-                controls = listOf(
-                    R.id.orion_status_bar, R.id.menu_top_actions, R.id.menu_top_extra,
-                    R.id.menu_botton_actions_all, R.id.toolbar
-                ).map { CutoutPadding(findViewById(it)) }
+                controls = listOf(R.id.orion_status_bar, R.id.toolbar).map { CutoutPadding(findViewById(it)) }
             }
-            controls.forEach { it.cutouts = bounds }
+            if (controls.isNotEmpty()) {
+                controls.forEach { it.cutouts = bounds }
+                mainMenu.cutoutPadding.forEach { it.cutouts = bounds }
+            }
             WindowInsetsCompat.CONSUMED
         }
     }

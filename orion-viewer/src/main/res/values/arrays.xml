@@ -92,6 +92,7 @@
 
     <string-array name="application_theme">
         <item>SYSTEM</item>
+        <item>READING</item>
         <item>GRAPHITE</item>
         <item>PAPER</item>
         <item>E_INK</item>
@@ -128,6 +129,7 @@
 
     <string-array name="application_theme_desc">
         <item>@string/theme_system</item>
+        <item>@string/theme_reading</item>
         <item>@string/theme_graphite</item>
         <item>@string/theme_paper</item>
         <item>E-Ink</item>

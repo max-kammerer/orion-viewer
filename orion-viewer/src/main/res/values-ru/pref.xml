@@ -57,6 +57,7 @@
     <string name="pref_brightness_desc">Яркость (1–100%)</string>
     <string name="pref_application_theme">Тема приложения</string>
     <string name="theme_system">Как в системе</string>
+    <string name="theme_reading">По режиму чтения</string>
     <string name="theme_graphite">Тёмная</string>
     <string name="theme_paper">Светлая</string>
     <string name="reader_more_actions">Другие действия</string>

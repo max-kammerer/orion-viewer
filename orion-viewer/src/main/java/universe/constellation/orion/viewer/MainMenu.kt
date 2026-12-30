@@ -19,11 +19,17 @@ import androidx.core.view.children
 import androidx.core.view.updateLayoutParams
 import androidx.core.widget.ImageViewCompat
 import com.google.android.material.color.MaterialColors
+import universe.constellation.orion.viewer.view.CutoutPadding
 
 internal fun readingModeActionIcon(nightReading: Boolean) =
     if (nightReading) R.drawable.reading_day else R.drawable.reading_night
 
 class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
+
+    internal val cutoutPadding by lazy {
+        listOf(R.id.menu_top_actions, R.id.menu_top_extra, R.id.menu_botton_actions_all)
+            .map { CutoutPadding(mainMenu.findViewById(it)) }
+    }
 
     private val pageSeeker = mainMenu.findViewById<SeekBar>(R.id.page_picker_seeker)!!
     private val pageCount = mainMenu.findViewById<TextView>(R.id.page_count)!!

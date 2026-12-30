@@ -72,6 +72,7 @@
 
     <string name="pref_application_theme">Application Theme</string>
     <string name="theme_system">Follow system</string>
+    <string name="theme_reading">Follow reading mode</string>
     <string name="theme_graphite">Dark</string>
     <string name="theme_paper">Light</string>
     <string name="reader_more_actions">More actions</string>

@@ -249,7 +249,7 @@ class OrionApplication : Application(), DefaultLifecycleObserver {
 
 
     fun applyTheme(activity: Activity) {
-        activity.setTheme(applicationThemeId(appTheme, activity.resources.configuration.uiMode))
+        activity.setTheme(applicationThemeId(appTheme, activity.resources.configuration.uiMode, options.nightReading))
     }
 
     fun getBookmarkAccessor(): BookmarkAccessor {
@@ -444,12 +444,9 @@ class OrionApplication : Application(), DefaultLifecycleObserver {
     }
 }
 
-internal fun applicationThemeId(theme: String, uiMode: Int): Int = when (theme) {
-    "SYSTEM" -> if (uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES) {
-        R.style.Theme_Orion_Graphite
-    } else {
-        R.style.Theme_Orion_Paper
-    }
+internal fun applicationThemeId(theme: String, uiMode: Int, nightReading: Boolean): Int = when (theme) {
+    "SYSTEM" -> readerTheme(uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES)
+    GlobalOptions.THEME_READING -> readerTheme(nightReading)
     "GRAPHITE" -> R.style.Theme_Orion_Graphite
     "PAPER" -> R.style.Theme_Orion_Paper
     "E_INK" -> R.style.Theme_Orion_EInk
@@ -458,3 +455,6 @@ internal fun applicationThemeId(theme: String, uiMode: Int): Int = when (theme) 
     "ANDROID_DARK" -> R.style.Theme_Orion_Android_Dark_NoActionBar
     else -> R.style.Theme_Orion_Dark_NoActionBar
 }
+
+private fun readerTheme(night: Boolean) =
+    if (night) R.style.Theme_Orion_Graphite else R.style.Theme_Orion_Paper

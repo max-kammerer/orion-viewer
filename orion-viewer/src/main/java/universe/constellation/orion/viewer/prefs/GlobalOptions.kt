@@ -69,7 +69,7 @@ class GlobalOptions(
                             verticalOverlapping
                         )
                     } else if (DAY_NIGHT_MODE == name || ReadingPeriod.entries.any { it.owns(name) }) {
-                        if (DAY_NIGHT_MODE == name && activity.isNewUI) activity.mainMenu.updateReadingMode()
+                        if (DAY_NIGHT_MODE == name) activity.onReadingModeChanged()
                         context.currentBookParameters?.let { activity.controller?.changeColorMode(it, true) }
                     } else if (APP_LANGUAGE == name) {
                         context.setLanguage(appLanguage)
@@ -338,6 +338,7 @@ class GlobalOptions(
         const val APPLICATION_THEME: String = "APPLICATION_THEME"
 
         const val APPLICATION_THEME_DEFAULT: String = "DEFAULT"
+        const val THEME_READING = "READING"
 
         const val APP_LANGUAGE: String = "LANGUAGE"
 
