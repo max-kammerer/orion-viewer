@@ -9,8 +9,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
-import universe.constellation.orion.viewer.prefs.CustomColorsDialog
-import universe.constellation.orion.viewer.prefs.GlobalOptions
 
 class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
 
@@ -24,13 +22,6 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
         initImageViewActions(mainMenu, R.id.menu_top_actions)
         initImageViewActions(topExtraPanel)
         initImageViewActions(mainMenu, R.id.menu_botton_actions)
-
-        dayNight.setOnLongClickListener {
-            hideMenu()
-            val key = if (activity.globalOptions.nightReading) GlobalOptions.NIGHT_COLOR_MODE else GlobalOptions.COLOR_MODE
-            CustomColorsDialog().show(activity.supportFragmentManager, key)
-            true
-        }
 
         mainMenu.findViewById<LinearLayout>(R.id.menu_middle_part).setOnClickListener {
             hideMenu()
@@ -87,7 +78,6 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
     fun hideMenu() {
         mainMenu.visibility = View.INVISIBLE
     }
-
 
     fun updateReadingMode() {
         val night = activity.globalOptions.nightReading

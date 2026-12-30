@@ -25,7 +25,7 @@ import androidx.preference.PreferenceViewHolder
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.util.CustomColors
 
-/** Defaults use the app preferences. Both book settings and a long press edit the book's data store. */
+/** Defaults use the app preferences. Book settings use the book's data store. */
 private class Palettes(context: Context, private val store: PreferenceDataStore?) {
     val options = (context.applicationContext as OrionApplication).options
 
