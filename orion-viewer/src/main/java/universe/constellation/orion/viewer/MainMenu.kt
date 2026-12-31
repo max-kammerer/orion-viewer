@@ -2,6 +2,7 @@ package universe.constellation.orion.viewer
 
 import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.StateListDrawable
 import android.util.TypedValue
 import android.view.View
@@ -88,6 +89,24 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
         ImageViewCompat.setImageTintList(more, ColorStateList(
             arrayOf(selected, normal), intArrayOf(if (ink) panelColor else accent, iconColor)
         ))
+
+        // Extend just the outline into the gaps, keeping the slider and hit targets unchanged.
+        val side = activity.dpToPixels(3f)
+        val vertical = activity.dpToPixels(8f)
+        val outline = if (ink) iconColor else MaterialColors.layer(panelColor, iconColor, 0.48f)
+        fun pageFrame(active: Boolean) = GradientDrawable().apply {
+            setStroke(stroke, outline)
+            if (!ink) cornerRadius = activity.dpToPixels(9f).toFloat()
+            if (active) setColor(MaterialColors.layer(panelColor, iconColor, 0.16f))
+        }
+        val frame = StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), pageFrame(true))
+            addState(intArrayOf(android.R.attr.state_focused), pageFrame(true))
+            addState(normal, pageFrame(false))
+        }
+        val position = mainMenu.findViewById<View>(R.id.page_position)
+        ViewCompat.setBackground(position, InsetDrawable(frame, -side, vertical, -side, vertical))
+        position.setPadding(0, 0, 0, 0)
 
         val bottom = mainMenu.findViewById<LinearLayout>(R.id.menu_botton_actions_all)
         bottom.dividerDrawable = GradientDrawable().apply {
