@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/help_header"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="?attr/orionSkyBackground"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
     <ImageView
-        android:id="@+id/help_sky"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:contentDescription="@null"
-        android:scaleType="fitEnd" />
+        android:scaleType="fitEnd"
+        app:srcCompat="@drawable/orion_sky_grid" />
 
     <LinearLayout
         android:layout_width="match_parent"

@@ -53,7 +53,7 @@ class RecentListFragment : Fragment(R.layout.history_view) {
         val state = manager.controls.history.value!!
         val entries = state.history(books.entries)
         state.showCount(requireView(), getString(R.string.file_manager_history), entries.size)
-        val showEmpty = state.query == null && entries.isEmpty() && manager.showOrionArt
+        val showEmpty = state.query == null && entries.isEmpty()
         requireView().findViewById<View>(R.id.history_empty).isVisible = showEmpty
         listView.isVisible = !showEmpty
         listView.adapter = RecentListAdapter(requireContext(), entries, manager.fileIcons) { anchor, book ->

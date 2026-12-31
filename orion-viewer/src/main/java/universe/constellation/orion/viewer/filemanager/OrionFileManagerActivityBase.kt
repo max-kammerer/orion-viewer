@@ -8,7 +8,6 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
-import android.util.TypedValue
 import android.view.Menu
 import android.view.MenuItem
 import android.view.SubMenu
@@ -64,10 +63,6 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
     internal lateinit var controls: FileListControls
         private set
 
-    internal val showOrionArt by lazy {
-        theme.resolveAttribute(R.attr.orionSkyBackground, TypedValue(), true)
-    }
-
     internal val fileIcons = FileIcons()
 
     var prefs: SharedPreferences? = null
@@ -116,7 +111,6 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
         navView = findViewById(R.id.nav_view)
         navView.setNavigationItemSelectedListener(this)
 
-        if (showOrionArt) navView.inflateHeaderView(R.layout.file_drawer_header)
         // Keep system bar padding on the drawer, including when its header scrolls out of view.
         navView.padWithSystemBars()
 

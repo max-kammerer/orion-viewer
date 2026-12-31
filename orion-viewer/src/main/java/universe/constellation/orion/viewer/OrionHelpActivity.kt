@@ -131,16 +131,10 @@ class OrionHelpActivity : OrionBaseActivity() {
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
             super.onViewCreated(view, savedInstanceState)
             val header = view.findViewById<FrameLayout>(R.id.about_header)
-            if (header.context.theme.resolveAttribute(R.attr.orionSkyBackground, TypedValue(), true)) {
-                header.removeAllViews()
-                header.addView(OrionChartView(header.context) { card ->
-                    StarDialog().apply { arguments = bundleOf("card" to card) }
-                        .show(childFragmentManager, "star")
-                })
-            } else {
-                header.findViewById<TextView>(R.id.about_version_name).text =
-                    getString(R.string.app_name) + " " + getString(R.string.versionName)
-            }
+            header.addView(OrionChartView(header.context) { card ->
+                StarDialog().apply { arguments = bundleOf("card" to card) }
+                    .show(childFragmentManager, "star")
+            })
 
             view.link(R.id.project_ino_1, repository)
             view.link(R.id.project_ino_2, "$repository/issues")
@@ -298,15 +292,7 @@ private fun View.link(id: Int, url: String) {
 
 private fun View.bindHeader(title: Int, illustration: Int) {
     findViewById<TextView>(R.id.help_title).setText(title)
-    val image = findViewById<ImageView>(R.id.help_illustration)
-    val sky = TypedValue()
-    if (context.theme.resolveAttribute(R.attr.orionSkyBackground, sky, true)) {
-        findViewById<View>(R.id.help_header).setBackgroundResource(sky.resourceId)
-        findViewById<ImageView>(R.id.help_sky).setImageResource(R.drawable.orion_sky_grid)
-        image.setImageResource(illustration)
-    } else {
-        image.isVisible = false
-    }
+    findViewById<ImageView>(R.id.help_illustration).setImageResource(illustration)
 }
 
 /**

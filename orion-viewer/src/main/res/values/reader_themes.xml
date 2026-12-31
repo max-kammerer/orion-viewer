@@ -52,11 +52,6 @@
     </style>
 
     <style name="Theme.Orion.Graphite" parent="Theme.Orion.BaseDark">
-        <item name="orionSkyBackground">@drawable/orion_sky_dark</item>
-        <item name="orionStar">#CFEBFF</item>
-        <item name="orionGold">#FFCC88</item>
-        <item name="orionPage">#CFE9FF</item>
-        <item name="orionCover">#162F52</item>
         <item name="android:windowBackground">#171D24</item>
         <item name="android:colorBackground">#171D24</item>
         <item name="colorBackgroundFloating">#25313E</item>
@@ -88,11 +83,6 @@
     </style>
 
     <style name="Theme.Orion.Paper" parent="Theme.Orion.BasePaper">
-        <item name="orionSkyBackground">@drawable/orion_sky_light</item>
-        <item name="orionStar">#225D99</item>
-        <item name="orionGold">#B16B26</item>
-        <item name="orionPage">#FFFFFF</item>
-        <item name="orionCover">#234E80</item>
         <item name="colorBackgroundFloating">#F7F9FC</item>
         <item name="colorButtonNormal">#DFE8F1</item>
     </style>

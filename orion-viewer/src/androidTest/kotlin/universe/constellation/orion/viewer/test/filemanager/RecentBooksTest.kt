@@ -271,7 +271,7 @@ class RecentBooksTest {
         books.opened(book("/books/last.pdf"))
         val settings = PreferenceManager.getDefaultSharedPreferences(context)
         val theme = settings.getString(GlobalOptions.APPLICATION_THEME, null)
-        settings.edit().putString(GlobalOptions.APPLICATION_THEME, "GRAPHITE").commit()
+        settings.edit().putString(GlobalOptions.APPLICATION_THEME, "DARK").commit()
         try {
             withHistory(books) { scenario, resources ->
                 // A pause during startup must not replace the history bound to this fragment.

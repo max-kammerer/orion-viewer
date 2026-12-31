@@ -37,7 +37,7 @@ class AboutScreenTest {
         )
         val settings = PreferenceManager.getDefaultSharedPreferences(instrumentation.targetContext)
         val theme = settings.getString(GlobalOptions.APPLICATION_THEME, null)
-        settings.edit().putString(GlobalOptions.APPLICATION_THEME, "GRAPHITE").commit()
+        settings.edit().putString(GlobalOptions.APPLICATION_THEME, "LIGHT").commit()
         try {
             ActivityScenario.launch<OrionHelpActivity>(intent).use { scenario ->
                 for ((name, card) in cards) {
