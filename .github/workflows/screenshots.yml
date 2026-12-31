@@ -46,13 +46,14 @@ jobs:
       - name: Take screenshots
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
+          api-level: 36
+          system-image-api-level: ${{ matrix.api }}
           arch: ${{ matrix.api >= 21 && 'x86_64' || 'x86' }}
           profile: pixel_5
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           sdcard-path-or-size: 500M
-          script: ./gradlew forwardLogcat connectedTourAndroidTest -Porion.tour=true -Porion.CIBuild=true -Pandroid.testInstrumentationRunnerArguments.class=universe.constellation.orion.viewer.test.screenshots.ScreenTourTest -Pandroid.testInstrumentationRunnerArguments.tour.themes=${{ inputs.themes }}
+          script: python3 utils/ci_gradle.py ./gradlew --console=plain --build-cache forwardLogcat connectedTourAndroidTest -Porion.tour=true -Porion.CIBuild=true -Pandroid.testInstrumentationRunnerArguments.class=universe.constellation.orion.viewer.test.screenshots.ScreenTourTest -Pandroid.testInstrumentationRunnerArguments.tour.themes=${{ inputs.themes }}
 
       - name: Upload screenshots
         uses: actions/upload-artifact@v7

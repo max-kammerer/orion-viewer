@@ -13,18 +13,64 @@ on:
     branches:
       - master
       - dev**
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Android test matrix
+        type: choice
+        required: true
+        default: full
+        options:
+          - quick
+          - full
+
+# Only pushes to the same dev branch share a group. Keep PR, master and manual runs independent.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/dev') && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
+  prepare-matrix:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+      quick: ${{ steps.select.outputs.quick }}
+    steps:
+      - id: select
+        name: Select Android versions
+        env:
+          QUICK: ${{ (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/dev')) || (github.event_name == 'workflow_dispatch' && inputs.suite == 'quick') }}
+        run: |
+          matrix=$(jq -cn --argjson quick "$QUICK" '
+            [
+              {api: 15, arch: "x86",    os: "ubuntu-22.04", quick: true},
+              {api: 16, arch: "x86",    os: "ubuntu-24.04", quick: false},
+              {api: 19, arch: "x86",    os: "ubuntu-24.04", quick: false},
+              {api: 21, arch: "x86",    os: "ubuntu-24.04", quick: false},
+              {api: 23, arch: "x86",    os: "ubuntu-24.04", quick: true},
+              {api: 28, arch: "x86",    os: "ubuntu-24.04", quick: true},
+              {api: 30, arch: "x86_64", os: "ubuntu-24.04", quick: false},
+              {api: 33, arch: "x86_64", os: "ubuntu-24.04", quick: false},
+              {api: 35, arch: "x86_64", os: "ubuntu-24.04", quick: false},
+              {api: 36, arch: "x86_64", os: "ubuntu-24.04", quick: true}
+            ] | {include: map(select(.quick or ($quick | not)))}
+          ')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "quick=$QUICK" >> "$GITHUB_OUTPUT"
+
   build_and_upload_artifacts:
     name: Generate APKs
+    needs: prepare-matrix
+    if: needs.prepare-matrix.outputs.quick == 'false'
     runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/workflows/config
 
-      # Same cache as in the test jobs, for the tree with all four ABIs this job builds.
+      # Keep the tree with all four ABIs separate from the single-ABI emulator jobs.
       - name: Restore native build outputs
+        id: native-build
         uses: actions/cache@v6
         with:
           path: |
@@ -37,7 +83,9 @@ jobs:
             ${{ runner.os }}-native-build-all-
 
       - name: Build debug APK
-        run: bash ./gradlew assembleDebug --stacktrace -Porion.CIBuild=true
+        env:
+          NATIVE_BUILD_HIT: ${{ steps.native-build.outputs.cache-hit }}
+        run: python3 utils/ci_gradle.py bash ./gradlew --console=plain --build-cache assembleDebug --stacktrace -Porion.CIBuild=true
 
       - name: Read value from Properties-file
         id: read_version_property
@@ -68,14 +116,17 @@ jobs:
           path: orion-viewer/build/outputs/apk/debug/orion-viewer-*-x86_64-debug.apk
 
   test:
+    name: test (${{ matrix.api }}, ${{ matrix.arch }}, ${{ matrix.os }})
+    needs: prepare-matrix
     strategy:
       fail-fast: false
-      matrix:
-        arch: [[15, x86, ubuntu-22.04], [16, x86, ubuntu-24.04], [19, x86, ubuntu-24.04], [21, x86, ubuntu-24.04], [23, x86, ubuntu-24.04], [28, x86, ubuntu-24.04], [30, x86_64, ubuntu-24.04],  [33, x86_64, ubuntu-24.04], [35, x86_64, ubuntu-24.04], [36, x86_64, ubuntu-24.04]]
+      matrix: ${{ fromJSON(needs.prepare-matrix.outputs.matrix) }}
     env:
       ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 170
-      EMULATOR_API: ${{ matrix.arch[0] }}
-    runs-on: ${{ matrix.arch[2] }}
+      EMULATOR_API: ${{ matrix.api }}
+      TEST_RESULTS: orion-viewer/build/outputs/androidTest-results/connected/debug
+      PUBLISH_PROGRESS: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -84,13 +135,14 @@ jobs:
 
       - name: install libncurses5
         run: sudo apt-get update && sudo apt-get install -y libncurses5
-        if:  ${{ matrix.arch[0] == 15 }}
+        if: ${{ matrix.api == 15 }}
 
       # cmake/ninja outputs of mupdf and djvu for this job's ABI (about 110 MB compressed):
       # with injected.build.abi a job builds one ABI, so a restored tree makes buildCMakeDebug[abi]
       # a no-op apart from the few JNI files the checkout touched. Keyed by everything that goes
       # into the native build; the Android 4.0 build (API 15) has its own configuration.
       - name: Restore native build outputs
+        id: native-build
         uses: actions/cache@v6
         with:
           path: |
@@ -98,32 +150,48 @@ jobs:
             nativeLibs/mupdfModule/build/intermediates/cxx
             nativeLibs/djvuModule/.cxx
             nativeLibs/djvuModule/build/intermediates/cxx
-          key: ${{ runner.os }}-native-build-${{ matrix.arch[1] }}-android40_${{ matrix.arch[0] == 15 }}-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**', 'nativeLibs/common/**', 'nativeLibs/mupdfModule/jni/**', 'nativeLibs/mupdfModule/build.gradle', 'nativeLibs/djvuModule/jni/**', 'nativeLibs/djvuModule/cmake/**', 'nativeLibs/djvuModule/build.gradle', 'build.gradle', 'project.gradle') }}
+          key: ${{ runner.os }}-native-build-${{ matrix.arch }}-android40_${{ matrix.api == 15 }}-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**', 'nativeLibs/common/**', 'nativeLibs/mupdfModule/jni/**', 'nativeLibs/mupdfModule/build.gradle', 'nativeLibs/djvuModule/jni/**', 'nativeLibs/djvuModule/cmake/**', 'nativeLibs/djvuModule/build.gradle', 'build.gradle', 'project.gradle') }}
           restore-keys: |
-            ${{ runner.os }}-native-build-${{ matrix.arch[1] }}-android40_${{ matrix.arch[0] == 15 }}-
+            ${{ runner.os }}-native-build-${{ matrix.arch }}-android40_${{ matrix.api == 15 }}-
 
       - name: run tests
+        id: tests
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          NATIVE_BUILD_HIT: ${{ steps.native-build.outputs.cache-hit }}
+          CHECKS_TOKEN: ${{ env.PUBLISH_PROGRESS == 'true' && github.token || '' }}
+          CHECKS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         with:
-          api-level: ${{ matrix.arch[0] }}
-          arch: ${{ matrix.arch[1] }}
+          # Match orionCompileSdk without installing a separate SDK platform for each emulator.
+          api-level: 36
+          system-image-api-level: ${{ matrix.api }}
+          arch: ${{ matrix.arch }}
+          cores: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/dev') && 4 || 2 }}
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           sdcard-path-or-size: 500M
           # the manual screen tour (src/androidTestTour) is compiled only for the tour build type, see screenshots.yml
           # injected.build.abi: build and install the native libraries for the emulator's ABI only, not all four
-          script: ./gradlew forwardLogcat connectedDebugAndroidTest -Porion.CIBuild=true -Pandroid.injected.build.abi=${{ matrix.arch[1] }} -Porion.build.android40=${{ matrix.arch[0] == 15 }}
+          script: python3 utils/ci_test_progress.py ./gradlew --console=plain --build-cache forwardLogcat connectedDebugAndroidTest -Porion.CIBuild=true -Pandroid.injected.build.abi=${{ matrix.arch }} -Porion.build.android40=${{ matrix.api == 15 }}
+
+      - name: Finish test progress
+        if: always() && env.PUBLISH_PROGRESS == 'true' && steps.tests.outcome != 'skipped'
+        continue-on-error: true
+        env:
+          CHECKS_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status == 'cancelled' && 'cancelled' || steps.tests.outcome }}
+        run: python3 utils/ci_test_progress.py finish
 
       - name: Name test suite
         # AGP names the single <testsuite> after the first test class that ran
-        run: sed -i 's/<testsuite name="[^"]*"/<testsuite name="Instrumentation tests, API ${{ matrix.arch[0] }}"/' orion-viewer/build/outputs/androidTest-results/connected/debug/TEST-*.xml || true
+        run: sed -i 's/<testsuite name="[^"]*"/<testsuite name="Instrumentation tests, API ${{ matrix.api }}"/' "$TEST_RESULTS"/TEST-*.xml || true
         if: failure()
 
       - uses: dorny/test-reporter@v3
         with:
-          name: Test results ${{ matrix.arch[0] }}
-          path: orion-viewer/build/outputs/androidTest-results/connected/debug/TEST-*.xml
+          name: Test results ${{ matrix.api }}
+          path: ${{ env.TEST_RESULTS }}/TEST-*.xml
           reporter: java-junit
           use-actions-summary: false
           fail-on-error: true
@@ -134,7 +202,7 @@ jobs:
       - name: Upload screenshots and logcat
         uses: actions/upload-artifact@v7
         with:
-          name: screenshotsAndLogcat${{ matrix.arch[0] }}
+          name: screenshotsAndLogcat${{ matrix.api }}
           path: orion-viewer/build/failures/
           if-no-files-found: ignore
         if: failure()
@@ -142,5 +210,9 @@ jobs:
       - name: Test Summary
         uses: test-summary/action@v2
         with:
-          paths: orion-viewer/build/outputs/androidTest-results/connected/debug/TEST-*.xml
+          paths: ${{ env.TEST_RESULTS }}/TEST-*.xml
         if: always()
+
+      - name: Test timings
+        if: ${{ !cancelled() }}
+        run: python3 utils/ci_test_timings.py "$EMULATOR_API" "$TEST_RESULTS" >> "$GITHUB_STEP_SUMMARY"

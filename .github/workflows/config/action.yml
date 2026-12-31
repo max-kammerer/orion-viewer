@@ -1,4 +1,5 @@
 name: "config"
+description: Set up Java, Gradle, KVM and native dependencies for Android builds
 
 runs:
   using: "composite"
@@ -15,6 +16,16 @@ runs:
       uses: gradle/actions/setup-gradle@v6
       with:
         cache-provider: basic
+
+    # Restore the previous snapshot on a new commit. Gradle validates each task's inputs.
+    - name: Restore Gradle task outputs
+      id: gradle-tasks
+      uses: actions/cache@v6
+      with:
+        path: ${{ runner.temp }}/orion-gradle-build-cache
+        key: ${{ runner.os }}-gradle-tasks-v1-${{ github.job }}-android40_${{ env.EMULATOR_API == '15' }}-${{ github.sha }}
+        restore-keys: |
+          ${{ runner.os }}-gradle-tasks-v1-${{ github.job }}-android40_${{ env.EMULATOR_API == '15' }}-
 
     - name: Enable KVM group perms
       if: ${{ runner.os == 'Linux' }}
@@ -40,6 +51,13 @@ runs:
 #          nativeLibs/djvuModule/.cxx
         # the cached checkouts carry the local patches, so they must be rebuilt when those change
         key: ${{ runner.os }}-native-libs-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**') }}
+
+    - name: Configure Gradle build cache and reporting
+      shell: bash
+      run: |
+        echo "ORION_BUILD_CACHE_DIR=$RUNNER_TEMP/orion-gradle-build-cache" >> "$GITHUB_ENV"
+        echo "GRADLE_TASKS_HIT=${{ steps.gradle-tasks.outputs.cache-hit }}" >> "$GITHUB_ENV"
+        echo "NATIVE_SOURCES_HIT=${{ steps.restore-nativeLibs.outputs.cache-hit }}" >> "$GITHUB_ENV"
 
     - name: Prepare thirdparty
       shell: bash

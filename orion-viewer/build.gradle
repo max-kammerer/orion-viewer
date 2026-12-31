@@ -201,6 +201,13 @@ kotlin {
     }
 }
 
+if (isCIBuild) {
+    // The APK name includes GITHUB_RUN_NUMBER. Keep it out of Kotlin's compilation cache key.
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        compilerOptions.moduleName.set("orion-viewer_${name}")
+    }
+}
+
 tasks.register('downloadTestFiles') {
     doFirst {
         testFiles.forEach {
