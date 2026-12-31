@@ -7,9 +7,10 @@
     <string name="escape">Retour/Échap.</string>
     <string name="general_usage">Mode d\'emploi :</string>
     <string name="general_usage_step1">1. Ouvre un document (zoom largeur par défaut)</string>
-    <string name="general_usage_step2">2. Choisissez l\'orientation appropriée : portrait ou paysage</string>
-    <string name="general_usage_step3">3. Rogne les marges ; la taille du texte sera changée selon le changement des marges (si zoom largeur est spécifié)</string>
-    <string name="general_usage_step4">4. Bonne lecture !</string>
+    <string name="general_usage_step2">2. Touchez en bas à droite pour avancer ou en haut à gauche pour revenir en arrière. Les grandes pages s’affichent par sections.</string>
+    <string name="help_default_tap_zones">Zones tactiles par défaut, modifiables dans les paramètres.</string>
+    <string name="general_usage_step3">3. Touchez le centre de l’écran pour ouvrir le menu.</string>
+    <string name="general_usage_step4">4. Ajustez le zoom avec deux doigts ou rognez les marges vides dans le menu.</string>
     <!--<string name="help_taps">-->
         <!--Tape sur l\'écran - va à la page suivante, longue tape - va à la page précédente.</string>-->
 

@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <resources>
-    <string name="contribution_intro">Orion Viewer is an open source project, and you can help make it better!</string>
+    <string name="contribution_intro">Orion Viewer is open source. You can help even if you don’t write code.</string>
+    <string name="contribution_vote"><b>Support an issue</b>\n<small>Open a GitHub issue and add a thumbs-up reaction to the first post. Your vote helps us decide what to work on first.</small></string>
+    <string name="contribution_feature"><b>Request a feature</b>\n<small>Open a GitHub issue. Describe the problem you want to solve and how the feature should work.</small></string>
+    <string name="contribution_report_bug"><b>Report or confirm a bug</b>\n<small>List the steps to reproduce the bug, what you expected and what happened. Include your device model and Android version.</small></string>
+    <string name="contribution_discuss"><b>Join the discussion</b>\n<small>Ask a question, share your experience or explore ideas with other readers in GitHub Discussions.</small></string>
+    <string name="contribution_do_translation"><b>Improve a translation</b>\n<small>Correct a phrase or add a language with Weblate.</small></string>
+    <string name="contribution_design"><b>Suggest a design</b>\n<small>Suggest a new theme or a way to improve the interface on GitHub. Feel free to include a sketch or screenshot.</small></string>
+    <string name="contribution_code"><b>Contribute code</b>\n<small>Build Orion Viewer, fix a bug or add a feature.</small></string>
+    <string name="contribution_star"><b>Star Orion Viewer on GitHub</b>\n<small>Select Star on the project page to support Orion Viewer and help others discover it.</small></string>
+    <string name="contribution_review"><b>Leave a review</b>\n<small>Tell other readers about Orion Viewer on Google Play.</small></string>
 
-    <string name="contribution_ways">There are many things that you can bring to the project:</string>
-
-    <string name="contribution_report_bug">\u2022 suggest a feature or report a problem in the <a href="https://github.com/max-kammerer/orion-viewer/issues">issue tracker</a></string>
-    <string name="contribution_do_translation">\u2022 translate the <a href="https://github.com/max-kammerer/orion-viewer/wiki/Translations">application to other languages</a> or improve an existing translation</string>
-    <string name="contribution_code">\u2022 implement a <a href="https://github.com/max-kammerer/orion-viewer/?tab=readme-ov-file#how-to-build-project">new feature</a> or <a href="https://github.com/max-kammerer/orion-viewer/issues">fix a bug</a></string>
-    <string name="contribution_design">\u2022 design a new application theme or/and new UI/UX</string>
-    <string name="contribution_review">\u2022 write a <a href="https://play.google.com/store/apps/details?id=universe.constellation.orion.viewer">review on Google Play</a> or any other platform</string>
-
-    <string name="contribution_survey">Help improve the application by taking the survey! (5–10 minutes)</string>
+    <string name="contribution_survey"><b>Take the survey</b>\n<small>Tell us which features matter most to you. It takes 5–10 minutes.</small></string>
     <string name="survey_title">User survey</string>
     <string name="survey_purpose">The answers decide which features come next.</string>
     <string name="survey_take">Take the survey</string>

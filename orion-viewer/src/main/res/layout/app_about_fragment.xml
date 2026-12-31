@@ -13,18 +13,7 @@
         <FrameLayout
             android:id="@+id/about_header"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:id="@+id/about_version_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:drawablePadding="12dp"
-                android:gravity="center_vertical"
-                android:padding="19dp"
-                android:textSize="20sp"
-                app:drawableStartCompat="@mipmap/ic_launcher" />
-        </FrameLayout>
+            android:layout_height="wrap_content" />
 
         <TextView
             style="@style/AboutBody"

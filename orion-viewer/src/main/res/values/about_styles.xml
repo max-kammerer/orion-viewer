@@ -18,6 +18,21 @@
         <item name="drawableEndCompat">@drawable/about_arrow</item>
     </style>
 
+    <style name="AboutRow.Heading.Help">
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="AboutRow.Link.Contribution">
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <style name="AboutBody.Step">
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+
     <style name="AboutRow.MissingCredit">
         <item name="android:background">?attr/selectableItemBackground</item>
         <item name="android:paddingTop">8dp</item>

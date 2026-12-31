@@ -7,13 +7,14 @@
     <string name="escape">Tagasi/Välju.</string>
     <string name="general_usage">Kasutamine toimib nii:</string>
     <string name="general_usage_step1">1. Ava dokument (vaikimisi suumitud laiusele)</string>
-    <string name="general_usage_step2">2. Vali sobilik paigutus: püstvaade või rõhtvaade</string>
-    <string name="general_usage_step3">3. Kadreeri veeriseid/äärejooni ja teksti suurus muutub vastavalt (kui oled määranud suumi laiuse alusel)</string>
-    <string name="general_usage_step4">4. Ja naudi lugemist!</string>
+    <string name="general_usage_step2">2. Edasi liikumiseks puuduta ekraani all paremal ja tagasi liikumiseks üleval vasakul. Suuri lehti kuvatakse osade kaupa.</string>
+    <string name="help_default_tap_zones">Vaikimisi puudutusalad. Neid saab seadistustes muuta.</string>
+    <string name="general_usage_step3">3. Menüü avamiseks puuduta ekraani keskosa.</string>
+    <string name="general_usage_step4">4. Suumi kahe sõrmega või kärbi menüü kaudu tühjad veerised.</string>
     <string name="option_help">Rakenduse parameetrid</string>
     <string name="navigation_help">Avab lehe paigutuse vaate. Kui loed koomikseid või vaatad pildiraamatut, siis saad valida sobiliku lehe paigutuse.</string>
     <string name="dictionary_help">Avab välise kausta. Seadistustes saad soovitud kausta valida.</string>
     <string name="tap_help">Puutealad võimaldavad seadme ekraani erinevaid alasid siduda levinud käskudega. Need on 3x3 ruudud, millele kasutaja saab määrata tegevusi lühikese (ülasilt) või pika puudutuse (alasilt) jaoks.</string>
     <string name="bookmarks_export_help">Võimaldab kasutajal eksportida järjehoidjaid (kas kõikidest raamatutest või vaid avatud raamatust). Järjehoidjad eksporditakse xml-faili, mille nimi moodustub avatud raamatu nimest + [bookmarks.xml või all_bookmarks.xml] eesliitest. See eelistus on saadaval Järjehoidjate ekraanimenüüs.</string>
-    <string name="menu_help">Menüü: klõpsa ekraani keskpunkti (pikem puudutus avab seadistused). Ülemises reas on rakenduse sulgemine, sõnastik, raamatu seadistused ja üldseadistused; selllise ikooni⋮ taga on veel järgmised valikud: faili jagamine, avamine, abi ja teave. Alumises osas on lehekülje liugur, suum, kärpimine, järjehoidjad, sisukord, otsing ja teksti valimine. Ekraani keskpunkti puudutamist saab muuta puudutusvööndite seadistustes.</string>
+    <string name="menu_help">Menüü: klõpsa ekraani keskpunkti. Ülemises reas on rakenduse sulgemine, sõnastik, raamatu seadistused ja üldseadistused; selllise ikooni⋮ taga on veel järgmised valikud: faili jagamine, avamine, abi ja teave. Alumises osas on lehekülje liugur, suum, kärpimine, järjehoidjad, sisukord, otsing ja teksti valimine. Ekraani keskpunkti puudutamist saab muuta puudutusvööndite seadistustes.</string>
 </resources>

@@ -7,10 +7,11 @@
     <string name="escape">Retornar/Sair.</string>
     <string name="general_usage">Como usar:</string>
     <string name="general_usage_step1">1. Abrir documento (zoom por largura por padrão)</string>
-    <string name="general_usage_step2">2. Selecione a orientação desejada: retrato ou paisagem</string>
+    <string name="general_usage_step2">2. Toque no canto inferior direito para avançar ou no canto superior esquerdo para voltar. Páginas grandes são exibidas por partes.</string>
+    <string name="help_default_tap_zones">Zonas de toque padrão. Você pode alterá-las nas configurações.</string>
     <string name="option_help">Configurações do aplicativo</string>
-    <string name="general_usage_step4">4. Aproveite a leitura!</string>
-    <string name="general_usage_step3">3. Corte as bordas; o tamanho do texto será ajustado de acordo com as bordas alteradas (se o zoom por largura estiver definido)</string>
+    <string name="general_usage_step4">4. Ajuste o zoom com dois dedos ou recorte as margens em branco pelo menu.</string>
+    <string name="general_usage_step3">3. Toque no centro da tela para abrir o menu.</string>
     <string name="navigation_help">Abre a janela de layout da página. Durante a leitura de quadrinhos ou livros com imagens, é possível escolher o layout apropriado.</string>
     <string name="dictionary_help">Abre o Dicionário Externo. Selecione o aplicativo de dicionário nas Configurações.</string>
     <string name="tap_help">As zonas de toque permitem ao usuário mapear diferentes áreas da tela para comandos frequentes. A grade de 3x3 células permite definir ações para toque curto (rótulo superior) e toque longo (rótulo inferior).</string>

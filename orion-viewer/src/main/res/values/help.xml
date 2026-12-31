@@ -1,50 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <resources>
-    <string name="zoom">Opens zoom dialog. Zero zoom value means zooming by width.</string>
+    <string name="zoom">Choose Fit Width, Fit Height or Fit Page. Choose Custom… to set a percentage.</string>
     <string name="rotation">Rotates the document 90 degrees clockwise. Long click rotates counterclockwise.</string>
 
-    <string name="crop">Opens the crop dialog. Values are relative to the page size. A long click on plus or minus changes the value by 10%. Negative values add margins.</string>
+    <string name="crop">Adjust each margin as a percentage of the page size. Hold + or − to change it in steps of 10 percentage points. Negative values add space.</string>
 
-    <string name="apply">Apply current options.</string>
-    <string name="escape">Return/Escape.</string>
+    <string name="apply">Apply changes.</string>
+    <string name="escape">Cancel and go back.</string>
 
-    <string name="general_usage">How to use:</string>
+    <string name="general_usage">Getting started</string>
 
-    <string name="general_usage_step1">1. Open document (zoom by width by default)
-        </string>
+    <string name="general_usage_step1">1. Open a book from Folders or History.</string>
 
-    <string name="general_usage_step2">
-        2. Select appropriate orientation: portrait or landscape
-        </string>
+    <string name="general_usage_step2">2. Tap the lower right to move forward or the upper left to go back. Pages larger than the screen are shown one section at a time.</string>
+    <string name="help_default_tap_zones">Default tap zones. You can change them in settings.</string>
 
-    <string name="general_usage_step3">
-        3. Crop borders, text size will change according to the borders (if zoom by width specified)
-        </string>
+    <string name="general_usage_step3">3. Tap the center of the screen to open the menu.</string>
 
-    <string name="general_usage_step4">
-        4. Enjoy reading!</string>
+    <string name="general_usage_step4">4. Pinch to zoom or crop empty margins from the menu.</string>
 
-    <string name="menu_help">Tap the center of the screen to open the menu. Touch and hold the center to open settings. Tap the sun or moon in the top row to switch between day and night modes. To change the colors for either mode, open book settings and go to Colors. The top row also has exit, dictionary, book settings and app settings. Tap ⋮ to share or open a file, view help or learn about the app. The bottom part has the page slider, zoom, crop, bookmarks, outline, search and text selection. You can change the center tap action in tap zones.</string>
+    <string name="menu_help"><b>Top bar</b>\nTap the sun or moon to switch between day and night. Choose each palette under Colors in book settings. The top bar also has Back, the dictionary and both settings buttons.\n\n<b>Bottom bar</b>\nDrag the slider or tap a page number to jump to a page. You can also zoom, crop, open bookmarks or the outline, search and select text.\n\n<b>More ⋮</b>\nOpen or share a file, view help or learn about Orion Viewer.</string>
 
     <!--<string name="help_taps">-->
         <!--Click on screen - go to next page, long click - go to prev page.</string>-->
 
-    <string name="option_help">
-        Application parameters</string>
+    <string name="option_help">Use book settings for the current book and app settings for general preferences.</string>
 
-    <string name="navigation_help">
-        Opens page layout dialog. On reading comics or viewing books with images you could select appropriate page layout.</string>
+    <string name="navigation_help">When you turn pages by tapping, the view can stay within the page, extend past the bottom edge or extend past any edge. Try staying within the page for comics.</string>
 
-    <string name="dictionary_help">
-        Opens External Dictionary. Choose appropriate Dictionary application in Settings.</string>
+    <string name="dictionary_help">Choose an external dictionary in settings. Open it from the top bar to look up a word.</string>
 
-    <string name="tap_help">
-        Tap zones allow user to link different parts of device screen to commonly used commands.
-        There are 3x3 cells where user could define actions for short (top label) and long (bottom label) clicks.</string>
+    <string name="tap_help">The screen has nine tap zones. In each zone the upper label shows what a tap does and the lower label shows what a long press does. You can also change the center action.</string>
 
-    <string name="bookmarks_export_help">
-        Allow user to export bookmarks (for all books or for current one).
-        Bookmarks are exported to xml file with the name of opened book + [bookmarks.xml or all_bookmarks.xml] suffix.
-        This option is available at Bookmarks screen menu.</string>
+    <string name="bookmarks_export_help">Open the menu on the Bookmarks screen to export bookmarks for this book or all books. The XML filename starts with the book name and ends in bookmarks.xml or all_bookmarks.xml.</string>
 </resources>
