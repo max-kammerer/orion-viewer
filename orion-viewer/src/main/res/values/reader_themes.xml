@@ -46,9 +46,11 @@
         <item name="android:scaleType">centerInside</item>
     </style>
 
-    <style name="Theme.Orion.Graphite" parent="Theme.Orion.Dark.NoActionBar">
+    <style name="Theme.Orion.Graphite" parent="Theme.Orion.BaseDark">
         <item name="android:windowBackground">#171D24</item>
         <item name="android:colorBackground">#171D24</item>
+        <item name="colorBackgroundFloating">#25313E</item>
+        <item name="colorButtonNormal">#354557</item>
         <item name="colorPrimary">#202A35</item>
         <item name="colorPrimaryDark">#202A35</item>
         <item name="colorAccent">#9ACCFF</item>
@@ -61,7 +63,7 @@
         <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped</item>
     </style>
 
-    <style name="Theme.Orion.Paper" parent="Theme.Orion.Light.NoActionBar">
+    <style name="Theme.Orion.BasePaper" parent="Theme.Orion.BaseLight">
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowBackground">#FCFCFC</item>
@@ -75,7 +77,12 @@
         <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped</item>
     </style>
 
-    <style name="Theme.Orion.EInk" parent="Theme.Orion.Paper">
+    <style name="Theme.Orion.Paper" parent="Theme.Orion.BasePaper">
+        <item name="colorBackgroundFloating">#F7F9FC</item>
+        <item name="colorButtonNormal">#DFE8F1</item>
+    </style>
+
+    <style name="Theme.Orion.EInk" parent="Theme.Orion.BasePaper">
         <item name="android:windowBackground">@color/white</item>
         <item name="android:colorBackground">@color/white</item>
         <item name="android:textColorPrimary">@color/black</item>
