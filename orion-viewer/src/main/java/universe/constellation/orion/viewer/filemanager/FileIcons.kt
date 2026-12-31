@@ -15,7 +15,11 @@ val String.fileExtension
 val String.fileExtensionLC
     get() = fileExtension.lowercase()
 
-/** Both tabs use 32dp icons. Keep one bitmap per resource for the lifetime of this themed activity. */
+/**
+ * Android can copy the mutable native vector tree for thread safety, giving each row its own
+ * raster cache even for the same resource. Both tabs use static 32dp icons, so we rasterize
+ * once per resource and themed activity. Each ImageView keeps its own drawable around shared pixels.
+ */
 internal class FileIcons {
     private val bitmaps = SparseArray<Bitmap>()
 
