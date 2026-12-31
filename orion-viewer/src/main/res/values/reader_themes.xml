@@ -4,6 +4,15 @@
     <attr name="readerGroupedActionStyle" format="reference" />
     <attr name="readerPanelBorder" format="color" />
     <attr name="readerPageSliderStyle" format="reference" />
+    <attr name="readerPageSliderTheme" format="reference" />
+
+    <style name="ClassicDarkSlider">
+        <item name="colorControlActivated">#96D8FF</item>
+    </style>
+
+    <style name="ClassicLightSlider">
+        <item name="colorControlActivated">#2168A7</item>
+    </style>
 
     <style name="InkPageSlider" parent="Widget.AppCompat.SeekBar">
         <item name="android:minHeight">6dp</item>
@@ -46,7 +55,7 @@
         <item name="android:scaleType">centerInside</item>
     </style>
 
-    <style name="Theme.Orion.Graphite" parent="Theme.Orion.Dark.NoActionBar">
+    <style name="Theme.Orion.Graphite" parent="Theme.Orion.BaseDark">
         <item name="android:windowBackground">#171D24</item>
         <item name="android:colorBackground">#171D24</item>
         <item name="colorPrimary">#202A35</item>
@@ -61,7 +70,7 @@
         <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped</item>
     </style>
 
-    <style name="Theme.Orion.Paper" parent="Theme.Orion.Light.NoActionBar">
+    <style name="Theme.Orion.Paper" parent="Theme.Orion.BaseLight">
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowBackground">#FCFCFC</item>

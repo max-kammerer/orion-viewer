@@ -126,7 +126,8 @@
         <item name="navigationViewStyle">@style/OrionNavigation</item>
     </style>
 
-    <style name="Theme.Orion.Dark.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+    <style name="Theme.Orion.BaseDark" parent="Theme.AppCompat.NoActionBar">
+        <item name="readerPageSliderTheme">@null</item>
         <item name="readerPageSliderStyle">?attr/seekBarStyle</item>
         <item name="readerActionStyle">@style/ReaderAction.Legacy</item>
         <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped.Legacy</item>
@@ -135,8 +136,8 @@
         <item name="appIconTint">?attr/navIconTint</item>
         <item name="menuIconTint">?attr/navIconTint</item>
 
-        <item name="newMenuTint">@color/white</item>
-        <item name="newMenuBackground">@color/orion_blue</item>
+        <item name="newMenuTint">?attr/navIconTint</item>
+        <item name="newMenuBackground">?attr/colorPrimary</item>
 
         <item name="folderFace">#263545</item>
         <item name="folderEdge">#C2D3E5</item>
@@ -164,9 +165,10 @@
     <!-- Older Android versions draw their own dark system bars over the legacy light theme. -->
     <bool name="legacy_light_system_bars">false</bool>
 
-    <style name="Theme.Orion.Light.NoActionBar" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="Theme.Orion.BaseLight" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowLightStatusBar">@bool/legacy_light_system_bars</item>
         <item name="android:windowLightNavigationBar">@bool/legacy_light_system_bars</item>
+        <item name="readerPageSliderTheme">@null</item>
         <item name="readerPageSliderStyle">?attr/seekBarStyle</item>
         <item name="readerActionStyle">@style/ReaderAction.Legacy</item>
         <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped.Legacy</item>
@@ -201,20 +203,24 @@
         <item name="comicRed">#EF525C</item>
     </style>
 
-    <style name="Theme.Orion.Android.Dark.NoActionBar" parent="Theme.Orion.Dark.NoActionBar">
-        <item name="android:fitsSystemWindows">true</item>
-        <item name="navIconTint">?attr/colorControlNormal</item>
-
-        <item name="newMenuTint">?attr/navIconTint</item>
-        <item name="newMenuBackground">?attr/colorPrimary</item>
+    <style name="Theme.Orion.Dark.NoActionBar" parent="Theme.Orion.BaseDark">
+        <item name="newMenuBackground">#375979</item>
+        <item name="newMenuTint">#F8FBFF</item>
+        <item name="readerPageSliderTheme">@style/ClassicDarkSlider</item>
     </style>
 
-    <style name="Theme.Orion.Android.Light.NoActionBar" parent="Theme.Orion.Light.NoActionBar">
-        <item name="android:fitsSystemWindows">true</item>
-        <item name="navIconTint">?attr/colorControlNormal</item>
+    <style name="Theme.Orion.Light.NoActionBar" parent="Theme.Orion.BaseLight">
+        <item name="newMenuBackground">#EAF1F9</item>
+        <item name="newMenuTint">#26496F</item>
+        <item name="readerPageSliderTheme">@style/ClassicLightSlider</item>
+    </style>
 
-        <item name="newMenuTint">?attr/navIconTint</item>
-        <item name="newMenuBackground">?attr/colorPrimary</item>
+    <style name="Theme.Orion.Android.Dark.NoActionBar" parent="Theme.Orion.BaseDark">
+        <item name="navIconTint">?attr/colorControlNormal</item>
+    </style>
+
+    <style name="Theme.Orion.Android.Light.NoActionBar" parent="Theme.Orion.BaseLight">
+        <item name="navIconTint">?attr/colorControlNormal</item>
     </style>
 
 </resources>
