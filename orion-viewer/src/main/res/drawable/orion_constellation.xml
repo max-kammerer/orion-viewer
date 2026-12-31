@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="112dp"
+    android:height="132dp"
+    android:viewportWidth="280"
+    android:viewportHeight="330">
+
+    <!-- Orion as seen from Earth, from the raised hand to the bow. -->
+    <group android:translateX="-54" android:translateY="-84">
+        <path
+            android:strokeColor="?attr/orionStar"
+            android:strokeAlpha="0.72"
+            android:strokeWidth="3"
+            android:strokeLineJoin="round"
+            android:pathData="M73.4,110.5L86.1,104.1 99.3,165Z
+                M99.3,165L120,192 179.4,162.1 209.1,204.9 188.6,284.4 240.3,377.6 142.2,394.6 162.5,304 120,192
+                M162.5,304L176,295.2 188.6,284.4 M209.1,204.9L313.2,196.6
+                M297.5,158.8L310.3,173.5 313.2,196.6 309.5,212.9 303.6,250.1 301,250.9 288.3,259.8" />
+        <path
+            android:strokeColor="?attr/orionStar"
+            android:strokeLineCap="round"
+            android:strokeWidth="8"
+            android:pathData="M73.4,110.5h0.1 M86.1,104.1h0.1 M99.3,165h0.1 M179.4,162.1h0.1
+                M297.5,158.8h0.1 M310.3,173.5h0.1 M313.2,196.6h0.1 M309.5,212.9h0.1
+                M303.6,250.1h0.1 M301,250.9h0.1 M288.3,259.8h0.1" />
+        <path
+            android:strokeColor="?attr/orionGold"
+            android:strokeAlpha="0.12"
+            android:strokeLineCap="round"
+            android:strokeWidth="48"
+            android:pathData="M120,192h0.1" />
+        <path
+            android:fillColor="?attr/orionGold"
+            android:pathData="M120,169Q122,190 140,192Q122,194 120,215Q118,194 100,192Q118,190 120,169Z" />
+        <path
+            android:strokeColor="?attr/orionStar"
+            android:strokeAlpha="0.10"
+            android:strokeLineCap="round"
+            android:strokeWidth="32"
+            android:pathData="M240,378h0.1 M209,205h0.1 M142,395h0.1 M162,304L189,284" />
+        <path
+            android:fillColor="?attr/orionStar"
+            android:pathData="M240,355Q242,376 260,378Q242,380 240,401Q238,380 220,378Q238,376 240,355Z
+                M209,187Q211,203 225,205Q211,207 209,223Q207,207 193,205Q207,203 209,187Z
+                M142,379Q144,393 156,395Q144,397 142,411Q140,397 128,395Q140,393 142,379Z
+                M162,292Q164,302 173,304Q164,306 162,316Q160,306 151,304Q160,302 162,292Z
+                M176,283Q178,293 187,295Q178,297 176,307Q174,297 165,295Q174,293 176,283Z
+                M189,272Q191,282 200,284Q191,286 189,296Q187,286 178,284Q187,282 189,272Z" />
+    </group>
+</vector>

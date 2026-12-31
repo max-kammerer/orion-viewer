@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <attr name="orionSkyBackground" format="reference" />
+    <attr name="orionStar" format="color" />
+    <attr name="orionGold" format="color" />
+    <attr name="orionPage" format="color" />
+    <attr name="orionCover" format="color" />
     <attr name="readerActionStyle" format="reference" />
     <attr name="readerGroupedActionStyle" format="reference" />
     <attr name="readerPanelBorder" format="color" />
@@ -47,6 +52,11 @@
     </style>
 
     <style name="Theme.Orion.Graphite" parent="Theme.Orion.BaseDark">
+        <item name="orionSkyBackground">@drawable/orion_sky_dark</item>
+        <item name="orionStar">#CFEBFF</item>
+        <item name="orionGold">#FFCC88</item>
+        <item name="orionPage">#CFE9FF</item>
+        <item name="orionCover">#162F52</item>
         <item name="android:windowBackground">#171D24</item>
         <item name="android:colorBackground">#171D24</item>
         <item name="colorBackgroundFloating">#25313E</item>
@@ -78,11 +88,21 @@
     </style>
 
     <style name="Theme.Orion.Paper" parent="Theme.Orion.BasePaper">
+        <item name="orionSkyBackground">@drawable/orion_sky_light</item>
+        <item name="orionStar">#225D99</item>
+        <item name="orionGold">#B16B26</item>
+        <item name="orionPage">#FFFFFF</item>
+        <item name="orionCover">#234E80</item>
         <item name="colorBackgroundFloating">#F7F9FC</item>
         <item name="colorButtonNormal">#DFE8F1</item>
     </style>
 
     <style name="Theme.Orion.EInk" parent="Theme.Orion.BasePaper">
+        <item name="orionSkyBackground">@color/white</item>
+        <item name="orionStar">@color/black</item>
+        <item name="orionGold">@color/black</item>
+        <item name="orionPage">@color/white</item>
+        <item name="orionCover">@color/black</item>
         <item name="android:windowBackground">@color/white</item>
         <item name="android:colorBackground">@color/white</item>
         <item name="android:textColorPrimary">@color/black</item>

@@ -9,6 +9,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.preference.PreferenceManager
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -234,7 +235,7 @@ class RecentBooksTest {
         }
     }
 
-    private fun withHistory(books: RecentBooks, check: () -> Unit) {
+    private fun withHistory(books: RecentBooks, check: (ActivityScenario<OrionFileManagerActivity>) -> Unit) {
         val intent = Intent(context, OrionFileManagerActivity::class.java)
             .putExtra(OrionFileManagerActivity.OPEN_RECENTS_TAB, true)
         ActivityScenario.launch<OrionFileManagerActivity>(intent).use { scenario ->
@@ -250,7 +251,34 @@ class RecentBooksTest {
                 device.pressBack()
                 assertTrue(device.wait(Until.gone(warning), 5000))
             }
-            check()
+            check(scenario)
+        }
+    }
+
+    @Test
+    fun removingLastBookShowsChooserExceptDuringSearch() {
+        val books = recentBooks()
+        books.opened(book("/books/last.pdf"))
+        val settings = PreferenceManager.getDefaultSharedPreferences(context)
+        val theme = settings.getString(GlobalOptions.APPLICATION_THEME, null)
+        settings.edit().putString(GlobalOptions.APPLICATION_THEME, "GRAPHITE").commit()
+        try {
+            withHistory(books) { scenario ->
+                val choose = By.res(context.packageName, "choose_book")
+                val more = By.res(context.packageName, "recent_more")
+                requireNotNull(device.wait(Until.findObject(more), 5000)).click()
+                val remove = By.text(context.getString(R.string.recent_remove))
+                requireNotNull(device.wait(Until.findObject(remove), 5000)).click()
+                assertTrue(device.wait(Until.hasObject(choose), 5000))
+                scenario.onActivity { activity ->
+                    activity.findViewById<View>(R.id.file_search).performClick()
+                    assertFalse(activity.findViewById<View>(R.id.choose_book).isShown)
+                    activity.controls.closeSearch()
+                    assertTrue(activity.findViewById<View>(R.id.choose_book).isShown)
+                }
+            }
+        } finally {
+            settings.edit().putString(GlobalOptions.APPLICATION_THEME, theme).commit()
         }
     }
 

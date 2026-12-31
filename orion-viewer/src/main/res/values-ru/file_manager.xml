@@ -2,6 +2,9 @@
 <resources>
     <string name="file_manager_title">Менеджер файлов</string>
     <string name="file_manager_fodlers">Папки</string>
+    <string name="history_empty_title">История пока пуста</string>
+    <string name="history_empty_message">Здесь появятся книги, которые вы открывали в Orion Viewer.</string>
+    <string name="history_choose_book">Выбрать книгу</string>
     <string name="file_manager_history">История</string>
     <string name="recent_continue_reading">Продолжить чтение</string>
     <string name="recent_page_position">Стр. %1$s из %2$s · %3$s</string>

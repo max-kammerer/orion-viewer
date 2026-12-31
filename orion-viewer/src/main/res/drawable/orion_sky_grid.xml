@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="298dp"
+    android:height="102dp"
+    android:viewportWidth="298"
+    android:viewportHeight="102">
+    <path
+        android:strokeColor="?attr/orionStar"
+        android:strokeAlpha="0.17"
+        android:strokeWidth="0.6"
+        android:pathData="M121,116Q169,82 213,-12 M148,116Q190,82 221,-12 M175,116Q211,82 229,-12
+            M202,116Q232,82 237,-12 M229,116Q253,82 245,-12
+            M146,0Q200,29 306,-1 M146,33Q200,60 306,31 M146,66Q200,91 306,63 M146,99Q200,122 306,95" />
+    <path
+        android:strokeColor="?attr/orionStar"
+        android:strokeAlpha="0.55"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4"
+        android:pathData="M8,50h0.1 M14,14h0.1 M32,29h0.1 M67,8h0.1 M82,18h0.1 M41,78h0.1 M13,95h0.1 M76,89h0.1
+            M115,28h0.1 M105,66h0.1 M134,12h0.1 M163,46h0.1 M172,20h0.1 M187,69h0.1 M148,97h0.1 M184,94h0.1
+            M203,56h0.1 M223,27h0.1 M231,9h0.1 M250,21h0.1 M265,8h0.1 M292,39h0.1 M283,65h0.1 M290,88h0.1
+            M259,93h0.1 M273,80h0.1 M252,64h0.1 M235,74h0.1 M210,87h0.1 M198,17h0.1 M177,36h0.1 M159,80h0.1" />
+    <path
+        android:fillColor="?attr/orionStar"
+        android:pathData="M124,73Q125,77 128,77Q125,78 124,81Q123,78 120,77Q123,77 124,73Z
+            M272,22Q273,26 277,27Q273,28 272,32Q271,28 267,27Q271,26 272,22Z" />
+</vector>
