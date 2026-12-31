@@ -303,7 +303,7 @@ private fun OrionHelpActivity.ContributionFragment.showSurveyCard(view: View) {
     val activity = requireActivity() as OrionBaseActivity
     val key = getString(R.string.survey_key)
     val card = view.findViewById<View>(R.id.survey_card)
-    card.background = surveyCardBackground(card)
+    ViewCompat.setBackground(card, surveyCardBackground(card))
     card.visibility = View.VISIBLE
 
     val open = View.OnClickListener {
