@@ -2,6 +2,8 @@ package universe.constellation.orion.viewer.test.filemanager
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
+import android.os.Build
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.ViewConfiguration
@@ -9,7 +11,10 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.lifecycle.Lifecycle
+import androidx.preference.PreferenceManager
 import androidx.test.core.app.ActivityScenario
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
@@ -234,51 +239,102 @@ class RecentBooksTest {
         }
     }
 
-    private fun withHistory(books: RecentBooks, check: () -> Unit) {
+    private fun withHistory(
+        books: RecentBooks,
+        check: (ActivityScenario<OrionFileManagerActivity>, Resources) -> Unit
+    ) {
         val intent = Intent(context, OrionFileManagerActivity::class.java)
             .putExtra(OrionFileManagerActivity.OPEN_RECENTS_TAB, true)
         ActivityScenario.launch<OrionFileManagerActivity>(intent).use { scenario ->
+            lateinit var resources: Resources
             var permissionDialog = false
             scenario.onActivity { activity ->
+                resources = activity.resources
                 permissionDialog = !Permissions.hasReadStoragePermission(activity)
                 activity.supportFragmentManager.fragments.filterIsInstance<RecentListFragment>().single()
                     .showBooks(books)
             }
             if (permissionDialog) {
-                val warning = By.text(context.getString(R.string.permission_directory_warning))
+                val warning = By.text(resources.getString(R.string.permission_directory_warning))
                 assertTrue(device.wait(Until.hasObject(warning), 5000))
                 device.pressBack()
                 assertTrue(device.wait(Until.gone(warning), 5000))
             }
-            check()
+            check(scenario, resources)
         }
     }
 
     @Test
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.JELLY_BEAN_MR2)
+    fun removingLastBookShowsChooserExceptDuringSearch() {
+        val books = recentBooks()
+        books.opened(book("/books/last.pdf"))
+        val settings = PreferenceManager.getDefaultSharedPreferences(context)
+        val theme = settings.getString(GlobalOptions.APPLICATION_THEME, null)
+        settings.edit().putString(GlobalOptions.APPLICATION_THEME, "GRAPHITE").commit()
+        try {
+            withHistory(books) { scenario, resources ->
+                // A pause during startup must not replace the history bound to this fragment.
+                scenario.moveToState(Lifecycle.State.STARTED)
+                scenario.moveToState(Lifecycle.State.RESUMED)
+                val more = By.res(context.packageName, "recent_more")
+                requireNotNull(device.wait(Until.findObject(more), 5000)).click()
+                removeLastBook(resources)
+                scenario.onActivity { activity ->
+                    activity.findViewById<View>(R.id.file_search).performClick()
+                    assertFalse(activity.findViewById<View>(R.id.choose_book).isShown)
+                    activity.controls.closeSearch()
+                    assertTrue(activity.findViewById<View>(R.id.choose_book).isShown)
+                }
+            }
+        } finally {
+            settings.edit().putString(GlobalOptions.APPLICATION_THEME, theme).commit()
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.JELLY_BEAN_MR2)
     fun longPressOpensMenuForThePressedBook() {
         val books = recentBooks()
         books.opened(book("/books/older.pdf"))
         books.opened(book("/books/latest.pdf"))
-        withHistory(books) {
+        withHistory(books) { _, resources ->
             val older = By.text("older.pdf")
             // UI Automator 2.2 releases longClick() right at the system timeout.
             requireNotNull(device.wait(Until.findObject(older), 5000))
                 .click(2L * ViewConfiguration.getLongPressTimeout())
-            val remove = By.text(context.getString(R.string.recent_remove))
-            requireNotNull(device.wait(Until.findObject(remove), 5000)).click()
+            val remove = resources.getString(R.string.recent_remove)
+            tapMenuItem(remove)
+            assertTrue(device.wait(Until.gone(By.text(remove)), 5000))
+            assertTrue(device.wait(Until.hasObject(By.text("latest.pdf")), 5000))
             assertTrue(device.wait(Until.gone(older), 5000))
-            assertEquals("/books/latest.pdf", recentBooks().entries.single().path)
+            assertEquals(listOf("/books/latest.pdf"), recentBooks().entries.map { it.path })
         }
     }
 
     @Test
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.JELLY_BEAN_MR2)
     fun missingBookShowsItsPathAndCanBeRemovedFromItsMenu() {
         checkUnavailableBook(File("/books/missing.pdf"), isCopy = false)
     }
 
     @Test
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.JELLY_BEAN_MR2)
     fun missingCopySuggestsReopeningTheOriginalAndHidesCachePath() {
         checkUnavailableBook(File(context.cacheContentFolder(), "test.provider/absent/story.djvu"), isCopy = true)
+    }
+
+    private fun tapMenuItem(label: String) {
+        val item = By.text(label)
+        requireNotNull(device.wait(Until.findObject(item), 5000)) { label }.click()
+    }
+
+    private fun removeLastBook(resources: Resources) {
+        tapMenuItem(resources.getString(R.string.recent_remove))
+        // The popup can hide the row from UI Automator before the removal callback runs.
+        val choose = By.res(context.packageName, "choose_book")
+        assertTrue("Expected empty history after removal", device.wait(Until.hasObject(choose), 5000))
+        assertEquals(emptyList<String>(), recentBooks().entries.map { it.path })
     }
 
     private fun checkUnavailableBook(file: File, isCopy: Boolean) {
@@ -292,29 +348,23 @@ class RecentBooksTest {
             assertTrue(device.wait(Until.gone(message), 5000))
             return text
         }
-        fun tap(text: Int) {
-            val item = device.wait(Until.findObject(By.text(context.getString(text))), 5000)
-            requireNotNull(item) { context.getString(text) }.click()
-        }
-        withHistory(books) {
+        withHistory(books) { _, resources ->
             val more = By.res(context.packageName, "recent_more")
             requireNotNull(device.wait(Until.findObject(By.text(file.name)), 5000)).click()
             val text = readDialog()
             if (isCopy) {
                 assertTrue(text, text.contains(file.name) && !text.contains(file.parent!!))
-                assertTrue(text, text.contains(context.getString(R.string.recent_copy_unavailable)))
+                assertTrue(text, text.contains(resources.getString(R.string.recent_copy_unavailable)))
             } else {
                 assertTrue(text, text.contains(file.path))
-                assertTrue(text, text.contains(context.getString(R.string.recent_file_unavailable)))
+                assertTrue(text, text.contains(resources.getString(R.string.recent_file_unavailable)))
             }
             requireNotNull(device.wait(Until.findObject(more), 5000)).click()
-            tap(R.string.recent_file_details)
+            tapMenuItem(resources.getString(R.string.recent_file_details))
             assertEquals(text, readDialog())
             assertEquals(1, books.entries.size)
             requireNotNull(device.wait(Until.findObject(more), 5000)).click()
-            tap(R.string.recent_remove)
-            assertTrue(device.wait(Until.gone(more), 5000))
-            assertTrue(recentBooks().entries.isEmpty())
+            removeLastBook(resources)
         }
     }
 }

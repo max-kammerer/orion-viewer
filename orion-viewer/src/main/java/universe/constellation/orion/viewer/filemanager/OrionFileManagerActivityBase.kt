@@ -2,11 +2,13 @@ package universe.constellation.orion.viewer.filemanager
 
 import universe.constellation.orion.viewer.prefs.SettingsTransferUi
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
+import android.util.TypedValue
 import android.view.Menu
 import android.view.MenuItem
 import android.view.SubMenu
@@ -62,6 +64,10 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
     internal lateinit var controls: FileListControls
         private set
 
+    internal val showOrionArt by lazy {
+        theme.resolveAttribute(R.attr.orionSkyBackground, TypedValue(), true)
+    }
+
     internal val fileIcons = FileIcons()
 
     var prefs: SharedPreferences? = null
@@ -72,7 +78,7 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
 
     val settingsTransfer = SettingsTransferUi(this, this) { this }
 
-    val selectDocumentInSystem = if (isAtLeastKitkat()) registerForActivityResult(
+    private val selectDocumentInSystem = if (isAtLeastKitkat()) registerForActivityResult(
         ActivityResultContracts.OpenDocument()
         ) { result ->
             if (result != null) {
@@ -110,10 +116,8 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
         navView = findViewById(R.id.nav_view)
         navView.setNavigationItemSelectedListener(this)
 
-        //DrawerLayout distributes the insets on its own, so android:fitsSystemWindows of the theme
-        //doesn't reach this screen. NavigationView routes the top inset into its header layout, and
-        //there is no header here, so it would be dropped and the first menu item would end up under
-        //the status bar.
+        if (showOrionArt) navView.inflateHeaderView(R.layout.file_drawer_header)
+        // Keep system bar padding on the drawer, including when its header scrolls out of view.
         navView.padWithSystemBars()
 
         val menu = navView.menu
@@ -171,6 +175,18 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
             showFolder(folder.file)
             true
         }
+    }
+
+    internal fun chooseDocument(useSystemPicker: Boolean) {
+        if (useSystemPicker && selectDocumentInSystem != null) {
+            try {
+                selectDocumentInSystem.launch(systemSelectMimeTypes)
+                return
+            } catch (_: ActivityNotFoundException) {
+                // Some readers ship without a system document picker.
+            }
+        }
+        findViewById<ViewPager>(R.id.viewpager).setCurrentItem(0, false)
     }
 
     internal fun showFolder(folder: File, scrollTo: File? = null) {

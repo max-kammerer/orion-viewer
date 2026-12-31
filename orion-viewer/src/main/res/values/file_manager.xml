@@ -2,6 +2,9 @@
 <resources>
     <string name="file_manager_title">File Manager</string>
     <string name="file_manager_fodlers">Folders</string>
+    <string name="history_empty_title">No recent books</string>
+    <string name="history_empty_message">Books you open in Orion Viewer will appear here.</string>
+    <string name="history_choose_book">Choose a book</string>
     <string name="file_manager_history">History</string>
     <string name="recent_continue_reading">Continue reading</string>
     <string name="recent_page_position">Page %1$s of %2$s · %3$s</string>
