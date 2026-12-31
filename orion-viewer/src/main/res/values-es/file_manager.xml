@@ -3,7 +3,7 @@
     <string name="file_manager_title">Gestor de archivos</string>
     <string name="file_manager_fodlers">Carpetas</string>
     <string name="file_manager_history">Historial</string>
-    <string name="file_manager_contribution">Colaboración</string>
+    <string name="file_manager_contribution">Colabora en el proyecto</string>
     <string name="file_manager_select_tip">Por favor, selecciona un archivo para abrirlo en Orion Viewer</string>
     <string name="file_manager_path">Ruta:</string>
     <string name="file_manager_documents">Documentos</string>

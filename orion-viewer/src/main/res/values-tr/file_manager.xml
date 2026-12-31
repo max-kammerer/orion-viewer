@@ -3,7 +3,7 @@
     <string name="file_manager_title">Dosya Yöneticisi</string>
     <string name="file_manager_fodlers">Klasörler</string>
     <string name="file_manager_history">Geçmiş</string>
-    <string name="file_manager_contribution">Katkıda bulunma</string>
+    <string name="file_manager_contribution">Projeye katkıda bulun</string>
     <string name="file_manager_select_tip">Lütfen Orion Viewer\'da açmak için bir dosya seçin</string>
     <string name="file_manager_path">Yol:</string>
     <string name="file_manager_documents">Belgeler</string>
