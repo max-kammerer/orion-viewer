@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="folderFace" format="color" />
+    <attr name="folderEdge" format="color" />
+    <attr name="folderBookBlue" format="color" />
+    <attr name="folderBookGold" format="color" />
+    <attr name="folderBookPurple" format="color" />
+    <attr name="filePaper" format="color" />
+    <attr name="filePaperEdge" format="color" />
+    <attr name="filePaperFold" format="color" />
+    <attr name="fileRed" format="color" />
+    <attr name="fileBlue" format="color" />
+    <attr name="fileBlueFold" format="color" />
+    <attr name="filePurple" format="color" />
+    <attr name="filePurpleFold" format="color" />
+    <attr name="fileLabel" format="color" />
+    <attr name="fileLabelEdge" format="color" />
+    <attr name="comicEdge" format="color" />
+    <attr name="comicYellow" format="color" />
+    <attr name="comicOrange" format="color" />
+    <attr name="comicBlue" format="color" />
+    <attr name="comicGreen" format="color" />
+    <attr name="comicRed" format="color" />
+</resources>

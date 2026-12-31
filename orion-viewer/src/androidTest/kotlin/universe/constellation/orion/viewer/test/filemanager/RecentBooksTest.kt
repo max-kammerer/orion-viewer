@@ -5,6 +5,7 @@ import android.content.Intent
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
@@ -19,6 +20,7 @@ import org.junit.Test
 import universe.constellation.orion.viewer.LastPageInfo
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.cacheContentFolder
+import universe.constellation.orion.viewer.filemanager.FileIcons
 import universe.constellation.orion.viewer.filemanager.OrionFileManagerActivity
 import universe.constellation.orion.viewer.filemanager.RecentListAdapter
 import universe.constellation.orion.viewer.filemanager.RecentListFragment
@@ -109,11 +111,14 @@ class RecentBooksTest {
             val themedContext = ContextThemeWrapper(context, R.style.Theme_Orion_Dark_NoActionBar)
             val parent = FrameLayout(themedContext)
             var selected: String? = null
-            val adapter = RecentListAdapter(themedContext, books.entries) { _, book -> selected = book.path }
+            val adapter = RecentListAdapter(themedContext, books.entries, FileIcons()) { _, book -> selected = book.path }
             val row = adapter.getView(0, null, parent)
+            val icon = row.findViewById<ImageView>(R.id.fileImage)
+            val pdf = requireNotNull(icon.drawable)
             assertEquals(50, row.findViewById<ProgressBar>(R.id.reading_progress).progress)
             assertEquals(View.VISIBLE, row.findViewById<View>(R.id.continue_reading).visibility)
             adapter.getView(1, row, parent)
+            assertSame(pdf, icon.drawable)
             assertEquals("older.pdf", row.findViewById<TextView>(R.id.fileName).text)
             assertEquals(View.GONE, row.findViewById<View>(R.id.reading_details).visibility)
             assertEquals(View.GONE, row.findViewById<View>(R.id.continue_reading).visibility)

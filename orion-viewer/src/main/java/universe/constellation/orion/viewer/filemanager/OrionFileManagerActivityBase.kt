@@ -57,6 +57,8 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
 
     private lateinit var navView: NavigationView
 
+    internal val fileIcons = FileIcons()
+
     var prefs: SharedPreferences? = null
         private set
 
