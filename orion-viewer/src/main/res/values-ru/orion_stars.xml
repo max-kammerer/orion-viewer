@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orion_belt">Пояс Ориона</string>
+    <string name="orion_betelgeuse">Бетельгейзе</string>
+    <string name="orion_bellatrix">Беллатрикс</string>
+    <string name="orion_saiph">Саиф</string>
+    <string name="orion_rigel">Ригель</string>
+
+    <string name="orion_learn_more">Подробнее</string>
+    <string name="orion_sources">Карта Ориона и сведения о звёздах · МАС, NASA, ESA</string>
+
+    <string-array name="orion_betelgeuse_card">
+        <item>@string/orion_betelgeuse</item>
+        <item><i>α Ориона · Красный сверхгигант</i>\n\nОранжево-красная звезда на правом плече Ориона. Её диаметр примерно в 700 раз больше солнечного.\n\nОднажды Бетельгейзе вспыхнет как сверхновая. Вспышка может оказаться такой яркой, что её будет видно даже днём.</item>
+        <item>https://ru.wikipedia.org/wiki/Бетельгейзе</item>
+    </string-array>
+    <string-array name="orion_bellatrix_card">
+        <item>@string/orion_bellatrix</item>
+        <item><i>γ Ориона · Голубой гигант</i>\n\nБеллатрикс отмечает левое плечо Ориона. В переводе с латыни её имя означает «воительница».\n\nСравните её голубовато-белый свет с оранжевым сиянием Бетельгейзе на другом плече. По цвету можно понять, что поверхность Беллатрикс гораздо горячее.</item>
+        <item>https://ru.wikipedia.org/wiki/Беллатрикс</item>
+    </string-array>
+    <string-array name="orion_belt_card">
+        <item>@string/orion_belt</item>
+        <item><i>Альнитак · Альнилам · Минтака</i>\n\nТри звезды на поясе Ориона выстроились почти в одну линию.\n\nМысленно проведите её от Минтаки через Альнитак и продолжите дальше. Так можно найти Сириус, самую яркую звезду ночного неба.</item>
+        <item>https://ru.wikipedia.org/wiki/Пояс_Ориона</item>
+    </string-array>
+    <string-array name="orion_saiph_card">
+        <item>@string/orion_saiph</item>
+        <item><i>κ Ориона · Голубой сверхгигант</i>\n\nСаиф легко найти под поясом Ориона с той же стороны, что и Бетельгейзе.\n\nСаиф кажется гораздо тусклее Ригеля. Звезда так горяча, что значительную часть энергии излучает в невидимом для нас ультрафиолете.</item>
+        <item>https://ru.wikipedia.org/wiki/Саиф</item>
+    </string-array>
+    <string-array name="orion_rigel_card">
+        <item>@string/orion_rigel</item>
+        <item><i>β Ориона · Голубой сверхгигант</i>\n\nРигель сияет у левой ступни Ориона, по диагонали от Бетельгейзе.\n\nБлагодаря Ригелю мы видим и туманность Голова Ведьмы. Пылинки в этом огромном облаке отражают свет звезды, и на небе проступает силуэт лица в профиль.</item>
+        <item>https://ru.wikipedia.org/wiki/Ригель_(звезда)</item>
+    </string-array>
+</resources>

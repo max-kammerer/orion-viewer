@@ -35,11 +35,14 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.appcompat.app.AlertDialog
+import androidx.core.os.bundleOf
 import androidx.core.view.forEach
 import androidx.core.view.isVisible
 import androidx.core.widget.TextViewCompat
 import universe.constellation.orion.viewer.android.openLinkOrCopy
 import universe.constellation.orion.viewer.android.useSafeLinks
+import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentStatePagerAdapter
 import androidx.viewpager.widget.ViewPager
@@ -51,6 +54,20 @@ import java.util.GregorianCalendar
 class OrionHelpActivity : OrionBaseActivity() {
 
     class InfoFragment : Fragment(R.layout.general_help)
+
+    class StarDialog : DialogFragment() {
+        override fun onCreateDialog(savedInstanceState: Bundle?): AlertDialog {
+            val (title, description, url) = resources.getTextArray(requireArguments().getInt("card"))
+            return AlertDialog.Builder(requireContext())
+                .setTitle(title)
+                .setMessage(description)
+                .setNegativeButton(R.string.string_close, null)
+                .setPositiveButton(R.string.orion_learn_more) { _, _ ->
+                    requireContext().openLinkOrCopy(url.toString())
+                }
+                .create()
+        }
+    }
 
     class AboutFragment : Fragment(R.layout.app_about_fragment) {
         private val collapsed = mutableSetOf<String>()
@@ -66,7 +83,10 @@ class OrionHelpActivity : OrionBaseActivity() {
             val header = view.findViewById<FrameLayout>(R.id.about_header)
             if (header.context.theme.resolveAttribute(R.attr.orionSkyBackground, TypedValue(), true)) {
                 header.removeAllViews()
-                header.addView(OrionChartView(header.context))
+                header.addView(OrionChartView(header.context) { card ->
+                    StarDialog().apply { arguments = bundleOf("card" to card) }
+                        .show(childFragmentManager, "star")
+                })
             } else {
                 header.findViewById<TextView>(R.id.about_version_name).text =
                     getString(R.string.app_name) + " " + getString(R.string.versionName)

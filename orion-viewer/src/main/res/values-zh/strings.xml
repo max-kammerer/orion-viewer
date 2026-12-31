@@ -67,11 +67,6 @@
     <string name="about_contact">给作者发邮件</string>
     <string name="about_libraries">第三方库</string>
     <string name="about_license">许可证</string>
-    <string name="orion_belt">猎户座腰带</string>
-    <string name="orion_betelgeuse">参宿四</string>
-    <string name="orion_bellatrix">参宿五</string>
-    <string name="orion_saiph">参宿六</string>
-    <string name="orion_rigel">参宿七</string>
     <string name="about_authors">Michael Bogdanov 及其他贡献者</string>
     <string name="about_contributors">贡献者</string>
     <string name="about_artwork">插图和图标</string>

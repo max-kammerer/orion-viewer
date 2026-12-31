@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orion_belt">Пояс Арыёна</string>
+    <string name="orion_betelgeuse">Бетэльгейзэ</string>
+    <string name="orion_bellatrix">Белатрыкс</string>
+    <string name="orion_saiph">Саіф</string>
+    <string name="orion_rigel">Рыгель</string>
+</resources>

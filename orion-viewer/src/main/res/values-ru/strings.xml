@@ -87,11 +87,6 @@
     <string name="about_contact">Написать автору</string>
     <string name="about_libraries">Библиотеки</string>
     <string name="about_license">Лицензия</string>
-    <string name="orion_belt">Пояс Ориона</string>
-    <string name="orion_betelgeuse">Бетельгейзе</string>
-    <string name="orion_bellatrix">Беллатрикс</string>
-    <string name="orion_saiph">Саиф</string>
-    <string name="orion_rigel">Ригель</string>
     <string name="about_authors">Michael Bogdanov и контрибьюторы</string>
     <string name="about_contributors">Контрибьюторы</string>
     <string name="about_artwork">Иллюстрации и значки</string>

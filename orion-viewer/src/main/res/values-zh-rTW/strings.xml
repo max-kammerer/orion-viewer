@@ -45,11 +45,6 @@
     <string name="about_contact">寫信給作者</string>
     <string name="about_libraries">第三方程式庫</string>
     <string name="about_license">授權條款</string>
-    <string name="orion_belt">獵戶座腰帶</string>
-    <string name="orion_betelgeuse">參宿四</string>
-    <string name="orion_bellatrix">參宿五</string>
-    <string name="orion_saiph">參宿六</string>
-    <string name="orion_rigel">參宿七</string>
     <string name="about_authors">Michael Bogdanov 及其他貢獻者</string>
     <string name="about_contributors">貢獻者</string>
     <string name="about_artwork">插圖與圖示</string>

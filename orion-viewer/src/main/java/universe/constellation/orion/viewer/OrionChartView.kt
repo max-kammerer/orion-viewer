@@ -4,14 +4,17 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.view.View
+import android.view.ViewGroup
+import androidx.annotation.ArrayRes
 import androidx.appcompat.content.res.AppCompatResources
 import java.util.Random
 
 /** Coordinates are in the chart's 372 by 302 design space, including the leader lines. */
-internal class OrionChartView(context: Context) : View(context) {
+internal class OrionChartView(context: Context, onSelect: (Int) -> Unit) : ViewGroup(context) {
     private val orion = requireNotNull(AppCompatResources.getDrawable(context, R.drawable.orion_constellation))
     private val ink = Paint(Paint.ANTI_ALIAS_FLAG)
     private val grid = Path()
@@ -36,15 +39,15 @@ internal class OrionChartView(context: Context) : View(context) {
     private val titleSplit = title.indexOf(' ').takeIf { it > 0 } ?: title.length
     private val version = context.getString(R.string.versionName).replace("Beta", " Beta")
     private val labels = listOf(
-        Label(R.string.orion_betelgeuse, 22f, 98f, 108f),
-        Label(R.string.orion_bellatrix, 269f, 78f, 86f),
-        Label(R.string.orion_belt, 56f, 166f, 128f),
-        Label(R.string.orion_saiph, 116f, 250f, 66f),
-        Label(R.string.orion_rigel, 286f, 239f, 68f)
+        Label(R.array.orion_betelgeuse_card, 22f, 98f, 108f, Rect(10, 73, 208, 142)),
+        Label(R.array.orion_bellatrix_card, 269f, 78f, 86f, Rect(215, 50, 365, 150)),
+        Label(R.array.orion_belt_card, 56f, 166f, 128f, Rect(44, 150, 254, 214)),
+        Label(R.array.orion_saiph_card, 116f, 250f, 66f, Rect(104, 221, 227, 284)),
+        Label(R.array.orion_rigel_card, 286f, 239f, 68f, Rect(232, 214, 365, 275))
     )
 
-    private inner class Label(id: Int, val x: Float, val y: Float, maxWidth: Float) {
-        val text = context.getString(id)
+    private inner class Label(@ArrayRes val card: Int, val x: Float, val y: Float, maxWidth: Float, val target: Rect) {
+        val text = resources.getTextArray(card).first().toString()
         val size: Float
 
         init {
@@ -58,7 +61,19 @@ internal class OrionChartView(context: Context) : View(context) {
         ink.color = colors.getColor(0, 0)
         setBackgroundResource(colors.getResourceId(1, 0))
         colors.recycle()
-        contentDescription = listOf(title, version, labels.joinToString { it.text }).joinToString(", ")
+        contentDescription = "$title, $version"
+        // One focusable target per label, including its leader line and star(s).
+        val feedback = context.obtainStyledAttributes(intArrayOf(android.R.attr.selectableItemBackground))
+        val backgroundId = feedback.getResourceId(0, 0)
+        feedback.recycle()
+        for (label in labels) {
+            addView(View(context).apply {
+                contentDescription = label.text
+                isFocusable = true
+                setBackgroundResource(backgroundId)
+                setOnClickListener { onSelect(label.card) }
+            })
+        }
         orion.setBounds(134, 40, 330, 271)
         for (i in -1..7) {
             grid.moveTo(i * 59f + 22, -18f)
@@ -83,6 +98,24 @@ internal class OrionChartView(context: Context) : View(context) {
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = MeasureSpec.getSize(widthMeasureSpec)
         setMeasuredDimension(width, resolveSize(chartWidth(width) * 302 / 372, heightMeasureSpec))
+        val scale = chartWidth(width) / 372f
+        labels.forEachIndexed { index, label ->
+            getChildAt(index).measure(
+                MeasureSpec.makeMeasureSpec((label.target.width() * scale).toInt(), MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec((label.target.height() * scale).toInt(), MeasureSpec.EXACTLY)
+            )
+        }
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        val scale = chartWidth(width) / 372f
+        val offset = (width - chartWidth(width)) / 2f
+        labels.forEachIndexed { index, label ->
+            val child = getChildAt(index)
+            val x = (offset + label.target.left * scale).toInt()
+            val y = (label.target.top * scale).toInt()
+            child.layout(x, y, x + child.measuredWidth, y + child.measuredHeight)
+        }
     }
 
     override fun onDraw(canvas: Canvas) {

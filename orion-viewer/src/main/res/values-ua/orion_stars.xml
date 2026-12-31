@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orion_belt">Пояс Оріона</string>
+    <string name="orion_betelgeuse">Бетельгейзе</string>
+    <string name="orion_bellatrix">Беллатрікс</string>
+    <string name="orion_saiph">Саїф</string>
+    <string name="orion_rigel">Рігель</string>
+</resources>

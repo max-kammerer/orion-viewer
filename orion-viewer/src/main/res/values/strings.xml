@@ -107,11 +107,6 @@
     <string name="about_contact">Email the author</string>
     <string name="about_libraries">Libraries</string>
     <string name="about_license">License</string>
-    <string name="orion_belt">Orion’s Belt</string>
-    <string name="orion_betelgeuse">Betelgeuse</string>
-    <string name="orion_bellatrix">Bellatrix</string>
-    <string name="orion_saiph">Saiph</string>
-    <string name="orion_rigel">Rigel</string>
     <string name="about_authors">Michael Bogdanov and contributors</string>
     <string name="about_contributors">Contributors</string>
     <string name="project_credits" translatable="false">Adam Gashlin\nBruce Li\ndlmv\nEvgeniy (@evsinev)\nKristoffer Grundström\nnrovinskiy\nPoussinou\nRoman Artiukhin (@bahusoid)\nSean Jensen-Grey\nTai Lam\nvldm</string>

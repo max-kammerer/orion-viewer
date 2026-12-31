@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orion_belt">Orion’s Belt</string>
+    <string name="orion_betelgeuse">Betelgeuse</string>
+    <string name="orion_bellatrix">Bellatrix</string>
+    <string name="orion_saiph">Saiph</string>
+    <string name="orion_rigel">Rigel</string>
+
+    <string name="orion_learn_more">Learn more</string>
+    <string name="orion_sources">Orion chart and star facts · IAU, NASA, ESA</string>
+
+    <!-- Each card uses the chart label, a formatted description and the Wikipedia article in this language. -->
+    <string-array name="orion_betelgeuse_card">
+        <item>@string/orion_betelgeuse</item>
+        <item><i>α Orionis · Red supergiant</i>\n\nThe orange-red star on Orion’s right shoulder is about 700 times the diameter of the Sun.\n\nOne day Betelgeuse will explode as a supernova. It could shine brightly enough to be seen even in daylight.</item>
+        <item>https://en.wikipedia.org/wiki/Betelgeuse</item>
+    </string-array>
+    <string-array name="orion_bellatrix_card">
+        <item>@string/orion_bellatrix</item>
+        <item><i>γ Orionis · Blue giant</i>\n\nBellatrix marks Orion’s left shoulder. Its name means “female warrior” in Latin.\n\nCompare its blue-white glow with the orange of Betelgeuse on the opposite shoulder. The difference in colour tells us that Bellatrix has a much hotter surface.</item>
+        <item>https://en.wikipedia.org/wiki/Bellatrix</item>
+    </string-array>
+    <string-array name="orion_belt_card">
+        <item>@string/orion_belt</item>
+        <item><i>Alnitak · Alnilam · Mintaka</i>\n\nThese three stars form an almost straight line across Orion’s waist.\n\nFollow the line from Mintaka past Alnitak to find Sirius, the brightest star in the night sky.</item>
+        <item>https://en.wikipedia.org/wiki/Orion%27s_Belt</item>
+    </string-array>
+    <string-array name="orion_saiph_card">
+        <item>@string/orion_saiph</item>
+        <item><i>κ Orionis · Blue supergiant</i>\n\nLook below the belt on the same side as Betelgeuse to find Saiph.\n\nIt appears much fainter than Rigel. Saiph is so hot that much of its light falls in the ultraviolet, invisible to our eyes.</item>
+        <item>https://en.wikipedia.org/wiki/Saiph</item>
+    </string-array>
+    <string-array name="orion_rigel_card">
+        <item>@string/orion_rigel</item>
+        <item><i>β Orionis · Blue supergiant</i>\n\nRigel marks Orion’s left foot, diagonally opposite Betelgeuse.\n\nIts light also reveals the Witch Head Nebula. Dust in this vast cloud reflects Rigel’s light, tracing the profile of a face.</item>
+        <item>https://en.wikipedia.org/wiki/Rigel</item>
+    </string-array>
+</resources>
