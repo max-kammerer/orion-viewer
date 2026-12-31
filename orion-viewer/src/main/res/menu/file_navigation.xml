@@ -45,18 +45,17 @@
     <item android:title="@string/file_manager_nav_other">
         <menu>
             <item
+                android:id="@+id/nav_contribution"
+                android:title="@string/file_manager_contribution" />
+
+            <item
                 android:id="@+id/help_menu_item"
                 android:icon="@drawable/new_help"
                 android:title="@string/menu_help_text" />
             <item
                 android:id="@+id/about_menu_item"
                 android:icon="@drawable/new_info"
-                android:title="@string/menu_about_text"
-                />
-
-            <item
-                android:id="@+id/nav_contribution"
-                android:title="@string/file_manager_contribution" />
+                android:title="@string/menu_about_text" />
         </menu>
     </item>
 
