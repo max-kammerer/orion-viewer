@@ -117,6 +117,7 @@ jobs:
     env:
       ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 170
       EMULATOR_API: ${{ matrix.api }}
+      TEST_RESULTS: orion-viewer/build/outputs/androidTest-results/connected/debug
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
@@ -159,13 +160,13 @@ jobs:
 
       - name: Name test suite
         # AGP names the single <testsuite> after the first test class that ran
-        run: sed -i 's/<testsuite name="[^"]*"/<testsuite name="Instrumentation tests, API ${{ matrix.api }}"/' orion-viewer/build/outputs/androidTest-results/connected/debug/TEST-*.xml || true
+        run: sed -i 's/<testsuite name="[^"]*"/<testsuite name="Instrumentation tests, API ${{ matrix.api }}"/' "$TEST_RESULTS"/TEST-*.xml || true
         if: failure()
 
       - uses: dorny/test-reporter@v3
         with:
           name: Test results ${{ matrix.api }}
-          path: orion-viewer/build/outputs/androidTest-results/connected/debug/TEST-*.xml
+          path: ${{ env.TEST_RESULTS }}/TEST-*.xml
           reporter: java-junit
           use-actions-summary: false
           fail-on-error: true
@@ -184,5 +185,9 @@ jobs:
       - name: Test Summary
         uses: test-summary/action@v2
         with:
-          paths: orion-viewer/build/outputs/androidTest-results/connected/debug/TEST-*.xml
+          paths: ${{ env.TEST_RESULTS }}/TEST-*.xml
         if: always()
+
+      - name: Test timings
+        if: ${{ !cancelled() }}
+        run: python3 utils/ci_test_timings.py "$EMULATOR_API" "$TEST_RESULTS" >> "$GITHUB_STEP_SUMMARY"
