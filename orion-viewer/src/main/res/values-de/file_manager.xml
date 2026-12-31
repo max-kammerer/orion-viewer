@@ -3,7 +3,7 @@
     <string name="file_manager_path">Pfad:</string>
     <string name="file_manager_downloads">Downloads</string>
     <string name="file_manager_fodlers">Ordner</string>
-    <string name="file_manager_contribution">Mitwirkung</string>
+    <string name="file_manager_contribution">Am Projekt mitwirken</string>
     <string name="file_manager_select_tip">Bitte wähle eine Datei zum Öffnen im Orion Viewer aus</string>
     <string name="file_manager_sdcard">SD-Karte</string>
     <string name="file_manager_grant_read_permissions">Leseberechtigungen erteilen</string>

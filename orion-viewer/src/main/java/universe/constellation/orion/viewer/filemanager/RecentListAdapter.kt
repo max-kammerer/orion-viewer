@@ -39,6 +39,8 @@ internal class RecentListAdapter(
     private val onMore: (View, RecentBook) -> Unit
 ) : ArrayAdapter<RecentBook>(context, R.layout.recent_entry, R.id.fileName, entries) {
 
+    var showContinue = true
+
     private val dateFormat = DateFormat.getDateFormat(context)
     private val percentFormat = NumberFormat.getPercentInstance()
 
@@ -46,7 +48,7 @@ internal class RecentListAdapter(
         val row = super.getView(position, convertView, parent)
         val book = getItem(position)!!
         icons.bind(row.findViewById(R.id.fileImage), book.name)
-        row.findViewById<View>(R.id.continue_reading).isVisible = position == 0
+        row.findViewById<View>(R.id.continue_reading).isVisible = showContinue && position == 0
         row.findViewById<View>(R.id.reading_details).isVisible = book.progress != null
         book.progress?.let { progress ->
             row.findViewById<TextView>(R.id.reading_position).text = context.getString(
