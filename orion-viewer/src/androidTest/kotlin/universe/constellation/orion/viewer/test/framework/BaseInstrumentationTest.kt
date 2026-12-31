@@ -17,7 +17,16 @@ import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.android.isAtLeastKitkat
 import universe.constellation.orion.viewer.log
 import universe.constellation.orion.viewer.test.espresso.ScreenshotTakingRule
+import java.util.regex.Pattern
 
+private val systemErrorButtons = mapOf(
+    "System UI isn't responding" to "Close",
+    "stopping" to "Close app",
+    "has stopped" to "OK"
+)
+private val systemErrorText = Pattern.compile(
+    systemErrorButtons.keys.joinToString("|", ".*(", ").*", transform = Pattern::quote), Pattern.DOTALL
+)
 
 abstract class BaseInstrumentationTest : BaseTest() {
 
@@ -41,18 +50,11 @@ abstract class BaseInstrumentationTest : BaseTest() {
 
         device.waitForIdle()
 
+        // Check all messages in one pass. Dismissing a dialog can uncover another one.
         repeat(3) {
-            if (device.findObject(By.textContains("System UI isn't responding")) != null) {
-                device.findObject(By.textContains("Close"))?.click()
-            }
-            if (device.findObject(By.textContains("stopping")) != null) {
-                //workaround for: bluetooth keeps stopping
-                device.findObject(By.textContains("Close app"))?.click()
-            }
-            if (device.findObject(By.textContains("has stopped")) != null) {
-                //workaround for: ... process has stopped
-                device.findObject(By.textContains("OK"))?.click()
-            }
+            val message = device.findObject(By.text(systemErrorText))?.text ?: return
+            val button = systemErrorButtons.entries.first { message.contains(it.key) }.value
+            device.findObject(By.textContains(button))?.click()
         }
     }
 
