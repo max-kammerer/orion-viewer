@@ -31,9 +31,13 @@ import android.text.style.ClickableSpan
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.forEach
+import androidx.core.view.isVisible
+import androidx.core.widget.TextViewCompat
 import universe.constellation.orion.viewer.android.openLinkOrCopy
 import universe.constellation.orion.viewer.android.useSafeLinks
 import androidx.fragment.app.Fragment
@@ -49,26 +53,62 @@ class OrionHelpActivity : OrionBaseActivity() {
     class InfoFragment : Fragment(R.layout.general_help)
 
     class AboutFragment : Fragment(R.layout.app_about_fragment) {
-        private val hiddenArtwork = mutableSetOf<String>()
+        private val collapsed = mutableSetOf<String>()
 
         override fun onSaveInstanceState(outState: Bundle) {
             super.onSaveInstanceState(outState)
-            outState.putStringArrayList("hidden_artwork", ArrayList(hiddenArtwork))
+            outState.putStringArrayList("collapsed", ArrayList(collapsed))
         }
 
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
             super.onViewCreated(view, savedInstanceState)
-            savedInstanceState?.getStringArrayList("hidden_artwork")?.let { hiddenArtwork.addAll(it) }
-            view.findViewById<LinearLayout>(R.id.artwork_credits).addArtworkCredits(hiddenArtwork)
+            savedInstanceState?.getStringArrayList("collapsed")?.let { collapsed.addAll(it) }
+            val header = view.findViewById<FrameLayout>(R.id.about_header)
+            if (header.context.theme.resolveAttribute(R.attr.orionSkyBackground, TypedValue(), true)) {
+                header.removeAllViews()
+                header.addView(OrionChartView(header.context))
+            } else {
+                header.findViewById<TextView>(R.id.about_version_name).text =
+                    getString(R.string.app_name) + " " + getString(R.string.versionName)
+            }
+
+            val repository = "https://github.com/max-kammerer/orion-viewer"
+            val email = "mailto:mikhael.bogdanov+orion@gmail.com"
+            fun link(id: Int, url: String) {
+                view.findViewById<View>(id).setOnClickListener { it.context.openLinkOrCopy(url) }
+            }
+            link(R.id.project_ino_1, repository)
+            link(R.id.project_ino_2, "$repository/issues")
+            link(R.id.discussions, "$repository/discussions")
+            link(R.id.discussions_ru, "https://4pda.to/forum/index.php?showtopic=362925")
+            link(R.id.about_email, email)
+            link(R.id.missing_translator, email)
+
             view.findViewById<TextView>(R.id.translator_credits).text = resources.translatorCredits()
-            view.findViewById<View>(R.id.missing_translator).setOnClickListener {
-                it.context.openLinkOrCopy("mailto:mikhael.bogdanov+orion@gmail.com")
+            view.findViewById<LinearLayout>(R.id.artwork_credits).addArtworkCredits(collapsed)
+            section(view, R.id.project_heading, R.id.project_credits)
+            section(view, R.id.translator_heading, R.id.translation_section)
+            section(view, R.id.libraries_heading, R.id.about_libraries)
+            section(view, R.id.artwork_heading, R.id.artwork_section)
+        }
+
+        private fun section(view: View, headingId: Int, contentId: Int) {
+            val heading = view.findViewById<TextView>(headingId)
+            val content = view.findViewById<View>(contentId)
+            val key = resources.getResourceEntryName(contentId)
+            val icon = TextViewCompat.getCompoundDrawablesRelative(heading)[0]
+            fun update() {
+                val visible = key !in collapsed
+                content.isVisible = visible
+                val arrow = if (visible) R.drawable.about_chevron_up else R.drawable.outline_chevron_down
+                val chevron = AppCompatResources.getDrawable(heading.context, arrow)
+                TextViewCompat.setCompoundDrawablesRelativeWithIntrinsicBounds(heading, icon, null, chevron, null)
             }
-            /* The links are <a> tags in string resources; without autoLink they need the movement method. */
-            for (id in intArrayOf(R.id.project_ino_2, R.id.discussions, R.id.discussions_ru)) {
-                view.findViewById<TextView>(id).movementMethod = LinkMovementMethod.getInstance()
+            heading.setOnClickListener {
+                if (content.isVisible) collapsed.add(key) else collapsed.remove(key)
+                update()
             }
-            view.useSafeLinks()
+            update()
         }
     }
 
@@ -92,6 +132,7 @@ class OrionHelpActivity : OrionBaseActivity() {
     @SuppressLint("MissingSuperCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         onOrionCreate(savedInstanceState, R.layout.app_help_activity, displayHomeAsUpEnabled = true)
+        supportActionBar?.setDisplayShowTitleEnabled(false)
         initHelpScreen()
         chooseTab(intent)
     }
@@ -112,7 +153,7 @@ class OrionHelpActivity : OrionBaseActivity() {
         about?.setContentDescription(R.string.menu_about_text)
 
         tabLayout.getTabAt(2)?.let { tab ->
-            tab.setContentDescription(R.string.menu_about_text)
+            tab.setContentDescription(R.string.file_manager_contribution)
             globalOptions.OPENED_SURVEY.observe(this) { tab.setIcon(contributionTabIcon(this, it)) }
         }
     }

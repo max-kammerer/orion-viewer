@@ -5,6 +5,16 @@
     <string name="orientation_portrait">Portreta (Vertikāli)</string>
     <string name="saveFileNameTooltip">Datnes nosaukums.paplašinājums</string>
     <string name="save">Saglabāt</string>
+    <string name="about_title">Par lietotni</string>
+    <string name="about_description">Atvērtā pirmkoda lasītājs PDF, DjVu, XPS un komiksiem.</string>
+    <string name="about_project">Projekts vietnē GitHub</string>
+    <string name="about_report_bug">Ziņot par kļūdu</string>
+    <string name="about_discuss">Diskusijas vietnē GitHub</string>
+    <string name="about_forum">4PDA forums (krievu valodā)</string>
+    <string name="about_contact">Rakstīt autoram</string>
+    <string name="about_libraries">Bibliotēkas</string>
+    <string name="about_license">Licence</string>
+    <string name="orion_belt">Oriona josta</string>
     <string name="about_authors">Michael Bogdanov un citi projekta dalībnieki</string>
     <string name="about_contributors">Projekta dalībnieki</string>
     <string name="about_artwork">Ilustrācijas un ikonas</string>

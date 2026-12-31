@@ -43,6 +43,16 @@
     <string name="color_mode_grayscale_dark">Escala de grisos sobre fons gris fosc</string>
     <string name="color_mode_grayscale">Escala de grisos sobre fons gris</string>
     <string name="color_mode_normal">Colors normals (negre sobre blanc)</string>
+    <string name="about_title">Sobre l’aplicació</string>
+    <string name="about_description">Lector de codi obert per a PDF, DjVu, XPS i còmics.</string>
+    <string name="about_project">Projecte a GitHub</string>
+    <string name="about_report_bug">Informa d’un error</string>
+    <string name="about_discuss">Debats a GitHub</string>
+    <string name="about_forum">Fòrum 4PDA (en rus)</string>
+    <string name="about_contact">Escriu a l’autor</string>
+    <string name="about_libraries">Biblioteques</string>
+    <string name="about_license">Llicència</string>
+    <string name="orion_belt">Cinturó d’Orió</string>
     <string name="about_authors">Michael Bogdanov i col·laboradors</string>
     <string name="about_contributors">Col·laboradors</string>
     <string name="about_artwork">Il·lustracions i icones</string>

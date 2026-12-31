@@ -43,6 +43,16 @@
     <string name="crop_warning">Utiliza el recorte manual para un mejor rendimiento</string>
     <string name="color_mode_black_on_yellowish">Negro sobre fondo amarillento</string>
     <string name="saveFileNameTooltip">nombre de archivo.extensión</string>
+    <string name="about_title">Acerca de la aplicación</string>
+    <string name="about_description">Lector de código abierto para PDF, DjVu, XPS y cómics.</string>
+    <string name="about_project">Proyecto en GitHub</string>
+    <string name="about_report_bug">Informar de un error</string>
+    <string name="about_discuss">Debates en GitHub</string>
+    <string name="about_forum">Foro 4PDA (en ruso)</string>
+    <string name="about_contact">Escribir al autor</string>
+    <string name="about_libraries">Bibliotecas</string>
+    <string name="about_license">Licencia</string>
+    <string name="orion_belt">Cinturón de Orión</string>
     <string name="about_authors">Michael Bogdanov y colaboradores</string>
     <string name="about_contributors">Colaboradores</string>
     <string name="about_artwork">Ilustraciones e iconos</string>

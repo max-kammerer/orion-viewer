@@ -43,6 +43,16 @@
     <string name="select_color_mode">Velg fargemodus for å bytte</string>
     <string name="color_mode_grayscale_dark">Gråskala på grå bakgrunn</string>
     <string name="color_mode_white_on_blue">Hvit på blå bakgrunn</string>
+    <string name="about_title">Om appen</string>
+    <string name="about_description">En leser med åpen kildekode for PDF, DjVu, XPS og tegneserier.</string>
+    <string name="about_project">Prosjekt på GitHub</string>
+    <string name="about_report_bug">Rapporter en feil</string>
+    <string name="about_discuss">Diskusjoner på GitHub</string>
+    <string name="about_forum">4PDA-forum (på russisk)</string>
+    <string name="about_contact">Skriv til utvikleren</string>
+    <string name="about_libraries">Biblioteker</string>
+    <string name="about_license">Lisens</string>
+    <string name="orion_belt">Orions belte</string>
     <string name="about_authors">Michael Bogdanov og bidragsytere</string>
     <string name="about_contributors">Bidragsytere</string>
     <string name="about_artwork">Illustrasjoner og ikoner</string>

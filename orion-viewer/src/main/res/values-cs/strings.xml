@@ -53,6 +53,16 @@
 
     <string name="saveFileNameTooltip">Název_souboru.přípona</string>
     <string name="save">Uložit</string>
+    <string name="about_title">O aplikaci</string>
+    <string name="about_description">Čtečka PDF, DjVu, XPS a komiksů s otevřeným zdrojovým kódem.</string>
+    <string name="about_project">Projekt na GitHubu</string>
+    <string name="about_report_bug">Nahlásit chybu</string>
+    <string name="about_discuss">Diskuze na GitHubu</string>
+    <string name="about_forum">Fórum 4PDA (v ruštině)</string>
+    <string name="about_contact">Napsat autorovi</string>
+    <string name="about_libraries">Knihovny</string>
+    <string name="about_license">Licence</string>
+    <string name="orion_belt">Orionův pás</string>
     <string name="about_authors">Michael Bogdanov a další přispěvatelé</string>
     <string name="about_contributors">Přispěvatelé</string>
     <string name="about_artwork">Ilustrace a ikony</string>
