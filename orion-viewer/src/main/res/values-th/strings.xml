@@ -43,4 +43,21 @@
     <string name="select_color_mode">เลือกโหมดสีเพื่อสลับ</string>
     <string name="saveFileNameTooltip">ชื่อไฟล์.นามสกุล</string>
     <string name="save">บันทึก</string>
+    <string name="about_title">เกี่ยวกับแอป</string>
+    <string name="about_description">แอปโอเพนซอร์สสำหรับอ่าน PDF, DjVu, XPS และการ์ตูน</string>
+    <string name="about_project">โครงการบน GitHub</string>
+    <string name="about_report_bug">รายงานข้อผิดพลาด</string>
+    <string name="about_discuss">การสนทนาบน GitHub</string>
+    <string name="about_forum">ฟอรัม 4PDA (ภาษารัสเซีย)</string>
+    <string name="about_contact">ส่งอีเมลถึงผู้พัฒนา</string>
+    <string name="about_libraries">ไลบรารี</string>
+    <string name="about_license">สัญญาอนุญาต</string>
+    <string name="orion_belt">เข็มขัดนายพราน</string>
+    <string name="about_authors">Michael Bogdanov และผู้ร่วมพัฒนา</string>
+    <string name="about_contributors">ผู้มีส่วนร่วม</string>
+    <string name="about_artwork">ภาพประกอบและไอคอน</string>
+    <string name="about_show_artwork">แสดงผลงานของ %1$s</string>
+    <string name="about_hide_artwork">ซ่อนผลงานของ %1$s</string>
+    <string name="about_translators">ผู้แปล</string>
+    <string name="about_missing_translator">หากเราตกหล่นชื่อของคุณ โปรดแจ้งให้เราทราบ</string>
 </resources>

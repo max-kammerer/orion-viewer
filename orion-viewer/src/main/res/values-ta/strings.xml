@@ -43,4 +43,21 @@
     <string name="rotate_270">270 பட்டம்</string>
     <string name="long_click">நீண்ட கிளிக்கில்</string>
     <string name="fit_custom">வழக்கம்…</string>
+    <string name="about_title">செயலியைப் பற்றி</string>
+    <string name="about_description">PDF, DjVu, XPS மற்றும் படக்கதைகளுக்கான திறந்த மூல வாசிப்புச் செயலி.</string>
+    <string name="about_project">GitHub திட்டம்</string>
+    <string name="about_report_bug">பிழையைப் புகாரளி</string>
+    <string name="about_discuss">GitHub விவாதங்கள்</string>
+    <string name="about_forum">4PDA மன்றம் (ரஷ்ய மொழியில்)</string>
+    <string name="about_contact">ஆசிரியருக்கு மின்னஞ்சல் அனுப்பு</string>
+    <string name="about_libraries">நூலகங்கள்</string>
+    <string name="about_license">உரிமம்</string>
+    <string name="orion_belt">ஓரியனின் பட்டை</string>
+    <string name="about_authors">Michael Bogdanov மற்றும் பங்களிப்பாளர்கள்</string>
+    <string name="about_contributors">பங்களிப்பாளர்கள்</string>
+    <string name="about_artwork">படங்களும் சின்னங்களும்</string>
+    <string name="about_show_artwork">%1$s உருவாக்கிய படங்களைக் காட்டு</string>
+    <string name="about_hide_artwork">%1$s உருவாக்கிய படங்களை மறை</string>
+    <string name="about_translators">மொழிபெயர்ப்பாளர்கள்</string>
+    <string name="about_missing_translator">உங்கள் பெயரைச் சேர்க்க மறந்திருந்தால் எங்களுக்கு எழுதுங்கள்.</string>
 </resources>
