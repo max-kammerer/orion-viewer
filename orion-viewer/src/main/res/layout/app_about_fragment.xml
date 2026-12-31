@@ -77,6 +77,13 @@
             android:text="@string/about_contact"
             app:drawableStartCompat="@drawable/about_mail" />
 
+        <TextView
+            android:id="@+id/about_contribute"
+            style="@style/AboutRow.Link"
+            android:text="@string/file_manager_contribution"
+            app:drawableStartCompat="@drawable/about_contribute"
+            app:drawableEndCompat="@drawable/outline_chevron_right" />
+
         <View style="@style/AboutDivider" />
 
         <TextView

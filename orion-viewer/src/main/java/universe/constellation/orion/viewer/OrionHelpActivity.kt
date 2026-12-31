@@ -82,6 +82,9 @@ class OrionHelpActivity : OrionBaseActivity() {
             link(R.id.discussions, "$repository/discussions")
             link(R.id.discussions_ru, "https://4pda.to/forum/index.php?showtopic=362925")
             link(R.id.about_email, email)
+            view.findViewById<View>(R.id.about_contribute).setOnClickListener {
+                requireActivity().findViewById<ViewPager>(R.id.viewpager).currentItem = CONTRIBUTION_TAB
+            }
             link(R.id.missing_translator, email)
 
             view.findViewById<TextView>(R.id.translator_credits).text = resources.translatorCredits()
@@ -152,7 +155,7 @@ class OrionHelpActivity : OrionBaseActivity() {
         about?.setIcon(R.drawable.new_info)
         about?.setContentDescription(R.string.menu_about_text)
 
-        tabLayout.getTabAt(2)?.let { tab ->
+        tabLayout.getTabAt(CONTRIBUTION_TAB)?.let { tab ->
             tab.setContentDescription(R.string.file_manager_contribution)
             globalOptions.OPENED_SURVEY.observe(this) { tab.setIcon(contributionTabIcon(this, it)) }
         }
@@ -165,7 +168,7 @@ class OrionHelpActivity : OrionBaseActivity() {
 
     private fun chooseTab(intent: Intent?) {
         val index = when {
-            intent?.getBooleanExtra(OPEN_CONTRIBUTION_TAB, false) == true -> 2
+            intent?.getBooleanExtra(OPEN_CONTRIBUTION_TAB, false) == true -> CONTRIBUTION_TAB
             intent?.getBooleanExtra(OPEN_ABOUT_TAB, false) == true -> 1
             else -> 0
         }
@@ -173,6 +176,7 @@ class OrionHelpActivity : OrionBaseActivity() {
     }
 
     companion object {
+        private const val CONTRIBUTION_TAB = 2
         const val OPEN_CONTRIBUTION_TAB = "OPEN_CONTRIBUTION"
         const val OPEN_ABOUT_TAB = "OPEN_ABOUT"
 

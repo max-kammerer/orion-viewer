@@ -7,6 +7,7 @@ import android.view.View
 import androidx.test.core.app.ActivityScenario
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.viewpager.widget.ViewPager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -17,6 +18,18 @@ class AboutScreenTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val intent = Intent(instrumentation.targetContext, OrionHelpActivity::class.java)
         .putExtra(OrionHelpActivity.OPEN_ABOUT_TAB, true)
+
+    @Test
+    fun contributeOpensTheAdjacentTab() {
+        ActivityScenario.launch<OrionHelpActivity>(intent).use { scenario ->
+            scenario.onActivity { activity ->
+                val pager = activity.findViewById<ViewPager>(R.id.viewpager)
+                assertEquals(1, pager.currentItem)
+                activity.findViewById<View>(R.id.about_contribute).performClick()
+                assertEquals(2, pager.currentItem)
+            }
+        }
+    }
 
     @Test
     @SdkSuppress(minSdkVersion = 26)
