@@ -9,6 +9,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.SeekBar
+import android.widget.TextView
 import androidx.core.view.descendants
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
@@ -91,6 +93,30 @@ class ReaderThemeTest {
     }
 
     @Test
+    fun pagePositionSharesTheSliderRowInEveryTheme() {
+        forEachReaderMenu { menu ->
+            val slider = menu.findViewById<SeekBar>(R.id.page_picker_seeker)
+            val position = menu.findViewById<View>(R.id.page_position)
+            val next = menu.findViewById<View>(R.id.page_picker_plus)
+            assertEquals(slider.parent, position.parent)
+            for ((current, total) in listOf("49" to "77", "1234-1235" to "2400", "xviii" to "456")) {
+                menu.findViewById<TextView>(R.id.cur_page).text = current
+                menu.findViewById<TextView>(R.id.page_count).text = total
+                menu.measure(
+                    View.MeasureSpec.makeMeasureSpec(px(320), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(px(426), View.MeasureSpec.EXACTLY)
+                )
+                menu.layout(0, 0, px(320), px(426))
+                assertEquals(slider.right, position.left)
+                assertEquals(position.right, next.left)
+                assertEquals(px(48), position.height)
+                assertTrue(position.width >= px(48))
+                assertTrue(slider.width > slider.paddingLeft + slider.paddingRight)
+            }
+        }
+    }
+
+    @Test
     fun automaticThemesFollowOnlyTheirSelectedMode() {
         val day = Configuration.UI_MODE_TYPE_NORMAL or Configuration.UI_MODE_NIGHT_NO
         val night = Configuration.UI_MODE_TYPE_NORMAL or Configuration.UI_MODE_NIGHT_YES
@@ -106,7 +132,7 @@ class ReaderThemeTest {
     }
 
     @Test
-    fun defaultUsesGraphiteAndExplicitThemesKeepTheirReaderLayout() {
+    fun defaultUsesGraphiteAndExplicitThemesKeepTheirPanelColors() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val app = context.applicationContext as OrionApplication
         val legacy = setOf("DARK", "LIGHT", "ANDROID_DARK", "ANDROID_LIGHT")
@@ -116,8 +142,8 @@ class ReaderThemeTest {
             val resolved = app.resolveTheme(key)
             assertEquals(key, if (key == "DEFAULT") "GRAPHITE" else key, resolved)
             val themed = ContextThemeWrapper(context, applicationThemeId(resolved, Configuration.UI_MODE_NIGHT_NO, false))
-            val compact = themed.theme.resolveAttribute(R.attr.readerPanelBorder, TypedValue(), true)
-            assertEquals(key, key !in legacy, compact)
+            val hasPanelBorder = themed.theme.resolveAttribute(R.attr.readerPanelBorder, TypedValue(), true)
+            assertEquals(key, key !in legacy, hasPanelBorder)
         }
     }
 }

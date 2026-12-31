@@ -12,6 +12,13 @@
         <item name="android:thumb">@drawable/ink_page_thumb</item>
     </style>
 
+    <style name="ReaderPageLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">?attr/newMenuTint</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
     <style name="ReaderAction">
         <item name="android:layout_width">44dp</item>
         <item name="android:layout_height">48dp</item>

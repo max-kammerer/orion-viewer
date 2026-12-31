@@ -123,9 +123,7 @@
         android:layout_gravity="center_horizontal"
 
         android:background="?attr/newMenuBackground"
-        android:orientation="vertical"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp" >
+        android:orientation="vertical">
 
         <LinearLayout
             android:id="@+id/menu_botton_actions"
@@ -180,50 +178,13 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/page_position"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center">
-
-            <TextView
-                android:id="@+id/cur_page"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:textStyle="bold"
-                android:textColor="?attr/colorControlActivated"
-                />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:text="/"
-                android:layout_marginLeft="5dp"
-                android:layout_marginRight="5dp"
-                android:textColor="?attr/colorControlActivated"
-                />
-
-            <TextView
-                android:id="@+id/page_count"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:textStyle="bold"
-                android:textColor="?attr/colorControlActivated"
-                />
-
-        </LinearLayout>
-
-        <LinearLayout
             android:id="@+id/page_navigation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <ImageView
-                android:layout_margin="0dp"
                 android:id="@+id/page_picker_minus"
                 style="?attr/readerActionStyle"
                 android:contentDescription="@string/action_prev_page"
@@ -234,10 +195,37 @@
                 style="?attr/readerPageSliderStyle"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"/>
+                android:layout_weight="1"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp" />
+
+            <LinearLayout
+                android:id="@+id/page_position"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="48dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/cur_page"
+                    style="@style/ReaderPageLabel"
+                    android:gravity="right"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/ReaderPageLabel"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginRight="2dp"
+                    android:text="/" />
+
+                <TextView
+                    android:id="@+id/page_count"
+                    style="@style/ReaderPageLabel"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <ImageView
-                android:layout_margin="0dp"
                 android:id="@+id/page_picker_plus"
                 style="?attr/readerActionStyle"
                 android:contentDescription="@string/action_next_page"
