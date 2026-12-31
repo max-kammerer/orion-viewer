@@ -1,4 +1,5 @@
 name: "config"
+description: Set up Java, Gradle, KVM and native dependencies for Android builds
 
 runs:
   using: "composite"
