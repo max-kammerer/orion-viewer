@@ -16,6 +16,7 @@ import android.widget.SeekBar
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.children
+import androidx.core.view.descendants
 import androidx.core.view.updateLayoutParams
 import androidx.core.widget.ImageViewCompat
 import com.google.android.material.color.MaterialColors
@@ -91,7 +92,7 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
         val normal = intArrayOf()
         val accent = MaterialColors.getColor(mainMenu, R.attr.colorAccent)
         val highlight = GradientDrawable().apply {
-            if (!ink) shape = GradientDrawable.OVAL
+            if (!ink) cornerRadius = activity.dpToPixels(24f).toFloat()
             setColor(if (ink) iconColor else MaterialColors.layer(panelColor, accent, 0.12f))
         }
         ViewCompat.setBackground(more, StateListDrawable().apply {
@@ -130,13 +131,8 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
     }
 
     private fun initImageViewActions(panel: ViewGroup) {
-        for (i in 0 until panel.childCount) {
-            val child = panel.getChildAt(i)
-            if (child is ImageView) {
-                child.setOnClickListener {
-                    processClick(it.id)
-                }
-            }
+        for (child in panel.descendants.filterIsInstance<ImageView>()) {
+            child.setOnClickListener { processClick(it.id) }
         }
     }
 

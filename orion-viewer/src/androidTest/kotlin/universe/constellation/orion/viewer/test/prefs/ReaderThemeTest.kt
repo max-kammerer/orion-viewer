@@ -1,13 +1,16 @@
 package universe.constellation.orion.viewer.test.prefs
 
 import android.content.res.Configuration
+import android.graphics.Rect
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.prefs.OrionApplication
@@ -15,6 +18,42 @@ import universe.constellation.orion.viewer.prefs.applicationThemeId
 import kotlin.math.roundToInt
 
 class ReaderThemeTest {
+    @Test
+    fun topActionsLeaveSpaceAfterExitAndFitBesideCutouts() {
+        val inst = InstrumentationRegistry.getInstrumentation()
+        val context = ContextThemeWrapper(inst.targetContext, R.style.Theme_Orion_Graphite)
+        fun px(dp: Int) = (dp * context.resources.displayMetrics.density).roundToInt()
+        inst.runOnMainSync {
+            val menu = LayoutInflater.from(context).inflate(R.layout.new_menu, null)
+            val top = menu.findViewById<ViewGroup>(R.id.menu_top_actions)
+            val exit = top.findViewById<View>(R.id.exit_menu_item)
+            val group = top.findViewById<LinearLayout>(R.id.menu_top_group)
+            val extra = menu.findViewById<LinearLayout>(R.id.menu_top_extra)
+            assertEquals(R.id.day_night_menu_item, group.getChildAt(0).id)
+            assertEquals(R.id.more_menu_item, group.getChildAt(4).id)
+            extra.visibility = View.VISIBLE
+            for ((width, inset) in listOf(320 to 0, 360 to 40, 800 to 0)) {
+                top.setPadding(px(5), 0, px(5 + inset), 0)
+                menu.measure(
+                    View.MeasureSpec.makeMeasureSpec(px(width), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(px(640), View.MeasureSpec.EXACTLY)
+                )
+                menu.layout(0, 0, px(width), px(640))
+                val bounds = Rect(0, 0, group.width, group.height)
+                top.offsetDescendantRectToMyCoords(group, bounds)
+                assertTrue(bounds.left >= exit.right + px(16))
+                assertEquals(top.width - top.paddingRight, bounds.right)
+                val available = bounds.right - exit.right - px(16)
+                assertEquals(minOf(available, px(64) * 5), group.width)
+                for (i in 0 until group.childCount) {
+                    assertEquals(group.width / 5.0, group.getChildAt(i).width.toDouble(), 1.0)
+                }
+                assertEquals(px(width), extra.right)
+                for (i in 0 until extra.childCount) assertEquals(px(64), extra.getChildAt(i).width)
+            }
+        }
+    }
+
     @Test
     fun bottomActionsShrinkTogetherAndStayCenteredOnWideScreens() {
         val inst = InstrumentationRegistry.getInstrumentation()

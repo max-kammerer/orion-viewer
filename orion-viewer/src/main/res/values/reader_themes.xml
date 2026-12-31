@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <attr name="readerActionStyle" format="reference" />
-    <attr name="readerBottomActionStyle" format="reference" />
+    <attr name="readerGroupedActionStyle" format="reference" />
     <attr name="readerPanelBorder" format="color" />
     <attr name="readerPageSliderStyle" format="reference" />
 
@@ -22,7 +22,7 @@
     </style>
 
     <!-- The row wraps at 64dp per action. Equal weights share any shortage on narrow screens. -->
-    <style name="ReaderAction.Bottom">
+    <style name="ReaderAction.Grouped">
         <item name="android:layout_width">64dp</item>
         <item name="android:layout_weight">1</item>
         <item name="android:padding">10dp</item>
@@ -40,7 +40,7 @@
         <item name="newMenuTint">?attr/colorControlNormal</item>
         <item name="readerPanelBorder">#425163</item>
         <item name="readerActionStyle">@style/ReaderAction</item>
-        <item name="readerBottomActionStyle">@style/ReaderAction.Bottom</item>
+        <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped</item>
     </style>
 
     <style name="Theme.Orion.Paper" parent="Theme.Orion.Light.NoActionBar">
@@ -54,7 +54,7 @@
         <item name="navIconTint">?attr/colorControlNormal</item>
         <item name="readerPanelBorder">#CFDAE5</item>
         <item name="readerActionStyle">@style/ReaderAction</item>
-        <item name="readerBottomActionStyle">@style/ReaderAction.Bottom</item>
+        <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped</item>
     </style>
 
     <style name="Theme.Orion.EInk" parent="Theme.Orion.Paper">
