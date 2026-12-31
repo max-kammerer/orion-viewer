@@ -44,8 +44,7 @@ open class AndroidDevice @JvmOverloads constructor(
 
     lateinit var options: GlobalOptions
 
-    override val defaultTheme: String
-        get() = GlobalOptions.APPLICATION_THEME
+    override val defaultTheme: String = "GRAPHITE"
 
     override fun onKeyUp(keyCode: Int, isLongPress: Boolean, operation: OperationHolder): Boolean {
         //check mapped keys

@@ -10,6 +10,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import universe.constellation.orion.viewer.R
+import universe.constellation.orion.viewer.prefs.OrionApplication
 import universe.constellation.orion.viewer.prefs.applicationThemeId
 import kotlin.math.roundToInt
 
@@ -56,13 +57,16 @@ class ReaderThemeTest {
     }
 
     @Test
-    fun savedThemesKeepTheirReaderLayout() {
+    fun defaultUsesGraphiteAndExplicitThemesKeepTheirReaderLayout() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val legacy = setOf("DEFAULT", "DARK", "LIGHT", "ANDROID_DARK", "ANDROID_LIGHT")
+        val app = context.applicationContext as OrionApplication
+        val legacy = setOf("DARK", "LIGHT", "ANDROID_DARK", "ANDROID_LIGHT")
         val themes = context.resources.getStringArray(R.array.application_theme)
-        assertEquals(legacy + setOf("SYSTEM", "READING", "GRAPHITE", "PAPER", "E_INK"), themes.toSet())
+        assertEquals(legacy + setOf("DEFAULT", "SYSTEM", "READING", "GRAPHITE", "PAPER", "E_INK"), themes.toSet())
         for (key in themes) {
-            val themed = ContextThemeWrapper(context, applicationThemeId(key, Configuration.UI_MODE_NIGHT_NO, false))
+            val resolved = app.resolveTheme(key)
+            assertEquals(key, if (key == "DEFAULT") "GRAPHITE" else key, resolved)
+            val themed = ContextThemeWrapper(context, applicationThemeId(resolved, Configuration.UI_MODE_NIGHT_NO, false))
             val compact = themed.theme.resolveAttribute(R.attr.readerPanelBorder, TypedValue(), true)
             assertEquals(key, key !in legacy, compact)
         }

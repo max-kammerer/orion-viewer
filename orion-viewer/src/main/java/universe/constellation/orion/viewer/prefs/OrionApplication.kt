@@ -111,12 +111,6 @@ class OrionApplication : Application(), DefaultLifecycleObserver {
 
     private var currentLanguage: String = DEFAULT_LANGUAGE
 
-    private val appTheme: String
-        get() {
-            val theme = options.applicationTheme
-            return if ("DEFAULT" == theme) device.defaultTheme else theme
-        }
-
     val sdkVersion: Int
         get() = Build.VERSION.SDK_INT
 
@@ -249,8 +243,12 @@ class OrionApplication : Application(), DefaultLifecycleObserver {
 
 
     fun applyTheme(activity: Activity) {
-        activity.setTheme(applicationThemeId(appTheme, activity.resources.configuration.uiMode, options.nightReading))
+        val theme = resolveTheme(options.applicationTheme)
+        activity.setTheme(applicationThemeId(theme, activity.resources.configuration.uiMode, options.nightReading))
     }
+
+    internal fun resolveTheme(theme: String): String =
+        if (theme == GlobalOptions.APPLICATION_THEME_DEFAULT) device.defaultTheme else theme
 
     fun getBookmarkAccessor(): BookmarkAccessor {
         if (bookmarkAccessor == null) {
