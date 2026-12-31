@@ -3,13 +3,43 @@ package universe.constellation.orion.viewer.test.prefs
 import android.content.res.Configuration
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.LinearLayout
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.prefs.applicationThemeId
+import kotlin.math.roundToInt
 
 class ReaderThemeTest {
+    @Test
+    fun bottomActionsShrinkTogetherAndStayCenteredOnWideScreens() {
+        val inst = InstrumentationRegistry.getInstrumentation()
+        val context = ContextThemeWrapper(inst.targetContext, R.style.Theme_Orion_Paper)
+        fun px(dp: Int) = (dp * context.resources.displayMetrics.density).roundToInt()
+        inst.runOnMainSync {
+            val menu = LayoutInflater.from(context).inflate(R.layout.new_menu, null)
+            val panel = menu.findViewById<LinearLayout>(R.id.menu_botton_actions_all)
+            val row = menu.findViewById<LinearLayout>(R.id.menu_botton_actions)
+            assertEquals(7, row.childCount)
+            for ((width, height) in listOf(320 to 640, 800 to 360, 400 to 800)) {
+                menu.measure(
+                    View.MeasureSpec.makeMeasureSpec(px(width), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(px(height), View.MeasureSpec.EXACTLY)
+                )
+                menu.layout(0, 0, px(width), px(height))
+                assertEquals(px(width), panel.width)
+                assertEquals(minOf(panel.width, px(64) * row.childCount), row.width)
+                assertEquals((panel.width - row.width) / 2, row.left)
+                for (i in 0 until row.childCount) {
+                    assertEquals(row.width.toDouble() / row.childCount, row.getChildAt(i).width.toDouble(), 1.0)
+                }
+            }
+        }
+    }
+
     @Test
     fun automaticThemesFollowOnlyTheirSelectedMode() {
         val day = Configuration.UI_MODE_TYPE_NORMAL or Configuration.UI_MODE_NIGHT_NO

@@ -21,9 +21,9 @@
         <item name="tint">?attr/newMenuTint</item>
     </style>
 
-    <!-- Share the available width so the seven actions also fit a narrow screen. -->
+    <!-- The row wraps at 64dp per action. Equal weights share any shortage on narrow screens. -->
     <style name="ReaderAction.Bottom">
-        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_width">64dp</item>
         <item name="android:layout_weight">1</item>
         <item name="android:padding">10dp</item>
     </style>
