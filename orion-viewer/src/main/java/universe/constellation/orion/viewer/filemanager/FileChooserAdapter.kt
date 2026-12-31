@@ -45,10 +45,11 @@ import java.text.NumberFormat
 import java.util.Date
 import java.util.Locale
 
-class FileChooserAdapter(
+internal class FileChooserAdapter(
     private val context: Context,
     startFolder: File,
-    private val filter: FilenameFilter
+    private val filter: FilenameFilter,
+    private val icons: FileIcons
 ) : BaseAdapter() {
 
     private data class Entry(val file: File, val size: Long? = null, val modified: Long = 0)
@@ -94,9 +95,7 @@ class FileChooserAdapter(
         val name = entry.file.name
         val directory = entry.size == null
         val progress = if (directory) null else history[entry.file.absolutePath]?.progress
-        row.findViewById<ImageView>(R.id.fileImage).setImageResource(
-            if (directory) R.drawable.new_folder else R.drawable.folder_document
-        )
+        icons.bind(row.findViewById(R.id.fileImage), name, directory)
         row.findViewById<View>(R.id.folder_chevron).isVisible = directory
         row.findViewById<TextView>(R.id.fileName).apply {
             maxLines = if (directory) 1 else 2
@@ -136,7 +135,7 @@ class FileChooserAdapter(
                 return@FilenameFilter false
             }
 
-            val extension = filename.fileExtension.lowercase(Locale.getDefault())
+            val extension = filename.fileExtensionLC
             extension.isSupportedFileExt ||
                     extension.isArchiveFileExt && OrionApplication.instance.options.OPEN_ARCHIVES_AS_COMICS.value
         }
