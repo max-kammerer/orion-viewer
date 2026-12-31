@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_authors">Michael Bogdanov a ďalší prispievatelia</string>
+    <string name="about_translators">Prekladatelia</string>
+    <string name="about_translation_and_code">preklad a kód</string>
+    <string name="about_missing_translator">Ak sme zabudli uviesť vaše meno, napíšte nám.</string>
 </resources>

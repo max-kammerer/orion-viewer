@@ -73,59 +73,35 @@
                   android:gravity="center" android:linksClickable="true"/>
 
 
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="Contributors:"
-                  android:gravity="center" android:layout_marginTop="20dp"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="Alberto Pettarin - Italian translation"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:textSize="@dimen/text_size_medium"
-                          android:text="Alexander Goldberg - Hebrew translation"
-                          android:gravity="center"/>
-
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:textSize="@dimen/text_size_medium"
-                          android:text="Bruce Li - Chinese translation &amp; code"
-                          android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:textSize="@dimen/text_size_medium"
-                          android:text="Marc Armengol - Spanish translation"
-                          android:gravity="center"/>
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
             android:gravity="center"
-            android:text="Ali Beyaz - Turkish translation"
+            android:text="@string/about_translators"
+            android:textSize="@dimen/text_size_large" />
+
+        <TextView
+            android:id="@+id/translator_credits"
+            android:breakStrategy="balanced"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
             android:textSize="@dimen/text_size_medium" />
 
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="Yuriy Chorniy - Ukrainian translation"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="Johannes Römer - German translation"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_medium"
-            android:text="Claude Dellacherie, J. Lavoie - French translation"
-            android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_medium"
-            android:text="Amerey - Czech translation"
-            android:gravity="center"/>
-
+        <TextView
+            android:id="@+id/missing_translator"
+            android:breakStrategy="balanced"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:background="?attr/selectableItemBackground"
+            android:text="@string/about_missing_translator"
+            android:textColor="?android:attr/textColorLink"
+            android:textSize="@dimen/text_size_medium" />
 
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                   android:textSize="@dimen/text_size_large"

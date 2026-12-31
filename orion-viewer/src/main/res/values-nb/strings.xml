@@ -44,4 +44,7 @@
     <string name="color_mode_grayscale_dark">Gråskala på grå bakgrunn</string>
     <string name="color_mode_white_on_blue">Hvit på blå bakgrunn</string>
     <string name="about_authors">Michael Bogdanov og bidragsytere</string>
+    <string name="about_translators">Oversettere</string>
+    <string name="about_translation_and_code">oversettelse og kode</string>
+    <string name="about_missing_translator">Hvis vi har glemt navnet ditt, kan du skrive til oss.</string>
 </resources>

@@ -50,6 +50,10 @@ class OrionHelpActivity : OrionBaseActivity() {
     class AboutFragment : Fragment(R.layout.app_about_fragment) {
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
             super.onViewCreated(view, savedInstanceState)
+            view.findViewById<TextView>(R.id.translator_credits).text = resources.translatorCredits()
+            view.findViewById<View>(R.id.missing_translator).setOnClickListener {
+                it.context.openLinkOrCopy("mailto:mikhael.bogdanov+orion@gmail.com")
+            }
             /* The links are <a> tags in string resources; without autoLink they need the movement method. */
             for (id in intArrayOf(R.id.project_ino_2, R.id.discussions, R.id.discussions_ru)) {
                 view.findViewById<TextView>(id).movementMethod = LinkMovementMethod.getInstance()

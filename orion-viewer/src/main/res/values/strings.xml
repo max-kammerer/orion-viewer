@@ -99,6 +99,9 @@
     <string name="saveFileNameTooltip">FileName.extension</string>
     <string name="save">Save</string>
     <string name="about_authors">Michael Bogdanov and contributors</string>
+    <string name="about_translators">Translators</string>
+    <string name="about_translation_and_code">translation and code</string>
+    <string name="about_missing_translator">If we missed your name, please let us know.</string>
     <string name="about_bug_reporting" translatable="false">Bug reporting: <a href="https://github.com/max-kammerer/orion-viewer/issues">GitHub Issues</a></string>
     <string name="about_discussions" translatable="false">Discussions: <a href="https://github.com/max-kammerer/orion-viewer/discussions">GitHub Discussions</a></string>
     <string name="about_discussions_ru" translatable="false">Discussions (RU): <a href="https://4pda.to/forum/index.php?showtopic=362925">4pda Forum</a></string>

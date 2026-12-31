@@ -59,4 +59,7 @@
     <string name="option_dialog_close">Schließen</string>
     <string name="option_dialog_apply">Anwenden und schließen</string>
     <string name="about_authors">Michael Bogdanov und Mitwirkende</string>
+    <string name="about_translators">Übersetzerinnen und Übersetzer</string>
+    <string name="about_translation_and_code">Übersetzung und Code</string>
+    <string name="about_missing_translator">Falls wir deinen Namen vergessen haben, schreib uns bitte.</string>
 </resources>

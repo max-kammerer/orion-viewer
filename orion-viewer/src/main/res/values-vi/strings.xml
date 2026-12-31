@@ -47,4 +47,7 @@
     <string name="option_dialog_close">Đóng</string>
     <string name="option_dialog_apply">Áp dụng và đóng</string>
     <string name="about_authors">Michael Bogdanov và các cộng tác viên</string>
+    <string name="about_translators">Người dịch</string>
+    <string name="about_translation_and_code">dịch thuật và lập trình</string>
+    <string name="about_missing_translator">Nếu chúng tôi bỏ sót tên bạn, vui lòng liên hệ với chúng tôi.</string>
 </resources>

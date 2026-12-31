@@ -55,4 +55,7 @@
     <string name="link_no_handler">Немає додатка, щоб відкрити посилання</string>
     <string name="page_cannot_be_displayed">Не вдалося показати сторінку %1$d</string>
     <string name="about_authors">Michael Bogdanov та контриб’ютори</string>
+    <string name="about_translators">Перекладачі</string>
+    <string name="about_translation_and_code">переклад і код</string>
+    <string name="about_missing_translator">Якщо ми випадково забули вказати ваше ім’я, напишіть нам.</string>
 </resources>

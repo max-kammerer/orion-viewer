@@ -44,4 +44,7 @@
     <string name="saveFileNameTooltip">ชื่อไฟล์.นามสกุล</string>
     <string name="save">บันทึก</string>
     <string name="about_authors">Michael Bogdanov และผู้ร่วมพัฒนา</string>
+    <string name="about_translators">ผู้แปล</string>
+    <string name="about_translation_and_code">แปลและเขียนโค้ด</string>
+    <string name="about_missing_translator">หากเราตกหล่นชื่อของคุณ โปรดแจ้งให้เราทราบ</string>
 </resources>
