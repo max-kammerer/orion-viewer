@@ -1,11 +1,10 @@
 package universe.constellation.orion.viewer
 
 import android.content.res.ColorStateList
-import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.StateListDrawable
 import android.util.TypedValue
-import android.view.Gravity
 import android.view.View
 import android.view.View.INVISIBLE
 import android.view.View.VISIBLE
@@ -15,11 +14,11 @@ import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.core.view.ViewCompat
-import androidx.core.view.children
-import androidx.core.view.updateLayoutParams
+import androidx.core.view.descendants
 import androidx.core.widget.ImageViewCompat
 import com.google.android.material.color.MaterialColors
 import universe.constellation.orion.viewer.view.CutoutPadding
+import kotlin.math.ceil
 
 internal fun readingModeActionIcon(nightReading: Boolean) =
     if (nightReading) R.drawable.reading_day else R.drawable.reading_night
@@ -49,18 +48,10 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
         mainMenu.findViewById<View>(R.id.menu_top_actions).setOnClickListener {}
         mainMenu.findViewById<View>(R.id.menu_botton_actions_all).setOnClickListener {}
 
-        val border = TypedValue()
-        val compact = activity.theme.resolveAttribute(R.attr.readerPanelBorder, border, true)
-        if (compact) setupCompactMenu(border.data)
-
-        //plain click listeners: a ClickableSpan needs LinkMovementMethod, which makes the view
-        //focusable, and on Android 7 taking focus before the first layout crashes in the method
-        for (pageLink in listOf(curPage, pageCount)) {
-            if (!compact) pageLink.paintFlags = pageLink.paintFlags or Paint.UNDERLINE_TEXT_FLAG
-            pageLink.setOnClickListener {
-                hideMenu()
-                activity.doMenuAction(R.id.goto_menu_item)
-            }
+        setupPanels()
+        mainMenu.findViewById<View>(R.id.page_position).setOnClickListener {
+            hideMenu()
+            activity.doMenuAction(R.id.goto_menu_item)
         }
 
         val minus = mainMenu.findViewById<ImageView>(R.id.page_picker_minus)
@@ -68,30 +59,27 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
         initPageNavControls(activity, pageSeeker, minus, plus, curPage, PageNumbering::sheetLabel)
     }
 
-    private fun setupCompactMenu(border: Int) {
+    private fun setupPanels() {
+        val iconColor = MaterialColors.getColor(mainMenu, R.attr.newMenuTint)
         val ink = activity.globalOptions.applicationTheme == "E_INK"
         val panelColor = MaterialColors.getColor(mainMenu, R.attr.newMenuBackground)
-        val iconColor = MaterialColors.getColor(mainMenu, R.attr.newMenuTint)
-        val gap = activity.dpToPixels(4f)
+        val border = TypedValue()
+        val themed = activity.theme.resolveAttribute(R.attr.readerPanelBorder, border, true)
+        val lineColor = if (themed) border.data else MaterialColors.layer(panelColor, iconColor, 0.22f)
         val stroke = activity.dpToPixels(1f)
-        topExtraPanel.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-            topMargin = gap
-            rightMargin = gap
-        }
         ViewCompat.setBackground(topExtraPanel, GradientDrawable().apply {
             setColor(panelColor)
-            setStroke(stroke, border)
+            setStroke(stroke, lineColor)
             if (!ink) cornerRadius = activity.dpToPixels(12f).toFloat()
         })
-        topExtraPanel.setPadding(gap, 0, gap, 0)
         if (!ink) ViewCompat.setElevation(topExtraPanel, activity.dpToPixels(4f).toFloat())
 
         val more = mainMenu.findViewById<ImageView>(R.id.more_menu_item)
         val selected = intArrayOf(android.R.attr.state_selected)
         val normal = intArrayOf()
-        val accent = MaterialColors.getColor(mainMenu, R.attr.colorAccent)
+        val accent = if (themed) MaterialColors.getColor(mainMenu, R.attr.colorAccent) else iconColor
         val highlight = GradientDrawable().apply {
-            if (!ink) shape = GradientDrawable.OVAL
+            if (!ink) cornerRadius = activity.dpToPixels(24f).toFloat()
             setColor(if (ink) iconColor else MaterialColors.layer(panelColor, accent, 0.12f))
         }
         ViewCompat.setBackground(more, StateListDrawable().apply {
@@ -102,26 +90,30 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
             arrayOf(selected, normal), intArrayOf(if (ink) panelColor else accent, iconColor)
         ))
 
+        // Extend just the outline into the gaps, keeping the slider and hit targets unchanged.
+        val side = activity.dpToPixels(3f)
+        val vertical = activity.dpToPixels(8f)
+        val outline = if (ink) iconColor else MaterialColors.layer(panelColor, iconColor, 0.48f)
+        fun pageFrame(active: Boolean) = GradientDrawable().apply {
+            setStroke(stroke, outline)
+            if (!ink) cornerRadius = activity.dpToPixels(9f).toFloat()
+            if (active) setColor(MaterialColors.layer(panelColor, iconColor, 0.16f))
+        }
+        val frame = StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), pageFrame(true))
+            addState(intArrayOf(android.R.attr.state_focused), pageFrame(true))
+            addState(normal, pageFrame(false))
+        }
+        val position = mainMenu.findViewById<View>(R.id.page_position)
+        ViewCompat.setBackground(position, InsetDrawable(frame, -side, vertical, -side, vertical))
+        position.setPadding(0, 0, 0, 0)
+
         val bottom = mainMenu.findViewById<LinearLayout>(R.id.menu_botton_actions_all)
-        bottom.setPadding(0, 0, 0, 0)
         bottom.dividerDrawable = GradientDrawable().apply {
-            setColor(border)
+            setColor(lineColor)
             setSize(-1, stroke)
         }
         bottom.showDividers = LinearLayout.SHOW_DIVIDER_MIDDLE
-        val navigation = mainMenu.findViewById<LinearLayout>(R.id.page_navigation)
-        navigation.gravity = Gravity.CENTER_VERTICAL
-        // Keep the same page labels and handlers as the two-row layout.
-        val position = mainMenu.findViewById<LinearLayout>(R.id.page_position)
-        bottom.removeView(position)
-        position.children.filterIsInstance<TextView>().forEach {
-            it.setTextColor(iconColor)
-            it.textSize = 15f
-        }
-        position.minimumWidth = activity.dpToPixels(76f)
-        navigation.addView(position, navigation.indexOfChild(pageSeeker) + 1,
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        position.setOnClickListener { curPage.performClick() }
     }
 
     private fun initImageViewActions(view: View, id: Int) {
@@ -130,13 +122,8 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
     }
 
     private fun initImageViewActions(panel: ViewGroup) {
-        for (i in 0 until panel.childCount) {
-            val child = panel.getChildAt(i)
-            if (child is ImageView) {
-                child.setOnClickListener {
-                    processClick(it.id)
-                }
-            }
+        for (child in panel.descendants.filterIsInstance<ImageView>()) {
+            child.setOnClickListener { processClick(it.id) }
         }
     }
 
@@ -170,6 +157,12 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
         dayNight.isEnabled = controller != null
         updateReadingMode()
         initPageNavigationValues(controller, pageSeeker, pageCount)
+        if (controller != null) {
+            val numbering = controller.pageNumbering
+            curPage.text = numbering.sheetLabel(controller.currentPage)
+            // Reserve the last sheet's digits so dragging past 9 or 99 keeps the slider steady.
+            curPage.minWidth = ceil(curPage.paint.measureText(numbering.sheetLabel(pageSeeker.max))).toInt()
+        }
         mainMenu.visibility = VISIBLE
     }
 }

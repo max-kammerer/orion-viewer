@@ -1,13 +1,20 @@
 package universe.constellation.orion.viewer.test.prefs
 
 import android.content.res.Configuration
+import android.graphics.Rect
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.SeekBar
+import android.widget.TextView
+import androidx.core.view.descendants
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.prefs.OrionApplication
@@ -15,28 +22,96 @@ import universe.constellation.orion.viewer.prefs.applicationThemeId
 import kotlin.math.roundToInt
 
 class ReaderThemeTest {
+    private val inst = InstrumentationRegistry.getInstrumentation()
+    private fun px(dp: Int) = (dp * inst.targetContext.resources.displayMetrics.density).roundToInt()
+
+    private fun forEachReaderMenu(check: (ViewGroup) -> Unit) {
+        inst.runOnMainSync {
+            for (theme in listOf("GRAPHITE", "PAPER", "E_INK", "DARK", "LIGHT", "ANDROID_DARK", "ANDROID_LIGHT")) {
+                val context = ContextThemeWrapper(inst.targetContext, applicationThemeId(theme, Configuration.UI_MODE_NIGHT_NO, false))
+                check(LayoutInflater.from(context).inflate(R.layout.new_menu, null) as ViewGroup)
+            }
+        }
+    }
+
+    @Test
+    fun topActionsLeaveSpaceAfterExitAndFitBesideCutouts() {
+        forEachReaderMenu { menu ->
+            val top = menu.findViewById<ViewGroup>(R.id.menu_top_actions)
+            val exit = top.findViewById<View>(R.id.exit_menu_item)
+            val group = top.findViewById<LinearLayout>(R.id.menu_top_group)
+            val extra = menu.findViewById<LinearLayout>(R.id.menu_top_extra)
+            assertEquals(R.id.day_night_menu_item, group.getChildAt(0).id)
+            assertEquals(R.id.more_menu_item, group.getChildAt(4).id)
+            extra.visibility = View.VISIBLE
+            for ((width, inset) in listOf(320 to 0, 360 to 40, 800 to 0)) {
+                top.setPadding(px(5), 0, px(5 + inset), 0)
+                menu.measure(
+                    View.MeasureSpec.makeMeasureSpec(px(width), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(px(640), View.MeasureSpec.EXACTLY)
+                )
+                menu.layout(0, 0, px(width), px(640))
+                val bounds = Rect(0, 0, group.width, group.height)
+                top.offsetDescendantRectToMyCoords(group, bounds)
+                assertTrue(bounds.left >= exit.right + px(16))
+                assertEquals(top.width - top.paddingRight, bounds.right)
+                val available = bounds.right - exit.right - px(16)
+                assertEquals(minOf(available, px(64) * 5), group.width)
+                for (i in 0 until group.childCount) {
+                    assertEquals(group.width / 5.0, group.getChildAt(i).width.toDouble(), 1.0)
+                }
+                assertEquals(px(width) - px(4), extra.right)
+                assertEquals(top.bottom + px(4), extra.top)
+                for (i in 0 until extra.childCount) assertEquals(px(64), extra.getChildAt(i).width)
+            }
+        }
+    }
+
     @Test
     fun bottomActionsShrinkTogetherAndStayCenteredOnWideScreens() {
-        val inst = InstrumentationRegistry.getInstrumentation()
-        val context = ContextThemeWrapper(inst.targetContext, R.style.Theme_Orion_Paper)
-        fun px(dp: Int) = (dp * context.resources.displayMetrics.density).roundToInt()
-        inst.runOnMainSync {
-            val menu = LayoutInflater.from(context).inflate(R.layout.new_menu, null)
+        forEachReaderMenu { menu ->
             val panel = menu.findViewById<LinearLayout>(R.id.menu_botton_actions_all)
             val row = menu.findViewById<LinearLayout>(R.id.menu_botton_actions)
             assertEquals(7, row.childCount)
-            for ((width, height) in listOf(320 to 640, 800 to 360, 400 to 800)) {
+            for ((width, height) in listOf(320 to 426, 320 to 480, 800 to 360, 400 to 800)) {
                 menu.measure(
                     View.MeasureSpec.makeMeasureSpec(px(width), View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(px(height), View.MeasureSpec.EXACTLY)
                 )
                 menu.layout(0, 0, px(width), px(height))
+                for (button in menu.descendants.filterIsInstance<ImageView>()) {
+                    assertEquals(menu.resources.getResourceEntryName(button.id), px(48), button.height)
+                }
                 assertEquals(px(width), panel.width)
                 assertEquals(minOf(panel.width, px(64) * row.childCount), row.width)
                 assertEquals((panel.width - row.width) / 2, row.left)
                 for (i in 0 until row.childCount) {
                     assertEquals(row.width.toDouble() / row.childCount, row.getChildAt(i).width.toDouble(), 1.0)
                 }
+            }
+        }
+    }
+
+    @Test
+    fun pagePositionSharesTheSliderRowInEveryTheme() {
+        forEachReaderMenu { menu ->
+            val slider = menu.findViewById<SeekBar>(R.id.page_picker_seeker)
+            val position = menu.findViewById<View>(R.id.page_position)
+            val next = menu.findViewById<View>(R.id.page_picker_plus)
+            assertEquals(slider.parent, position.parent)
+            for ((current, total) in listOf("49" to "77", "1234-1235" to "2400", "xviii" to "456")) {
+                menu.findViewById<TextView>(R.id.cur_page).text = current
+                menu.findViewById<TextView>(R.id.page_count).text = total
+                menu.measure(
+                    View.MeasureSpec.makeMeasureSpec(px(320), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(px(426), View.MeasureSpec.EXACTLY)
+                )
+                menu.layout(0, 0, px(320), px(426))
+                assertEquals(slider.right, position.left)
+                assertEquals(position.right, next.left)
+                assertEquals(px(48), position.height)
+                assertTrue(position.width >= px(48))
+                assertTrue(slider.width > slider.paddingLeft + slider.paddingRight)
             }
         }
     }
@@ -57,7 +132,7 @@ class ReaderThemeTest {
     }
 
     @Test
-    fun defaultUsesGraphiteAndExplicitThemesKeepTheirReaderLayout() {
+    fun defaultUsesGraphiteAndExplicitThemesKeepTheirPanelColors() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val app = context.applicationContext as OrionApplication
         val legacy = setOf("DARK", "LIGHT", "ANDROID_DARK", "ANDROID_LIGHT")
@@ -67,8 +142,8 @@ class ReaderThemeTest {
             val resolved = app.resolveTheme(key)
             assertEquals(key, if (key == "DEFAULT") "GRAPHITE" else key, resolved)
             val themed = ContextThemeWrapper(context, applicationThemeId(resolved, Configuration.UI_MODE_NIGHT_NO, false))
-            val compact = themed.theme.resolveAttribute(R.attr.readerPanelBorder, TypedValue(), true)
-            assertEquals(key, key !in legacy, compact)
+            val hasPanelBorder = themed.theme.resolveAttribute(R.attr.readerPanelBorder, TypedValue(), true)
+            assertEquals(key, key !in legacy, hasPanelBorder)
         }
     }
 }

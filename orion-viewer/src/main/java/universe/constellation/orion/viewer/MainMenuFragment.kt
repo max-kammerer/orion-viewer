@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
+import androidx.core.view.descendants
 import androidx.fragment.app.Fragment
 
 class MainMenuFragment : Fragment(R.layout.new_menu) {
@@ -20,13 +21,8 @@ class MainMenuFragment : Fragment(R.layout.new_menu) {
 
     private fun initChildActions(view: View, id: Int) {
         val panel = view.findViewById<LinearLayout>(id)
-        for (i in 0 until panel.childCount) {
-            val child = panel.getChildAt(i)
-            if (child is ImageView) {
-                child.setOnClickListener {
-                    doClick(it.id)
-                }
-            }
+        for (child in panel.descendants.filterIsInstance<ImageView>()) {
+            child.setOnClickListener { doClick(it.id) }
         }
     }
 
