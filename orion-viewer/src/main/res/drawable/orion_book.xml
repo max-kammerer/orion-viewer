@@ -84,6 +84,6 @@
         </group>
         <path
             android:fillColor="?attr/orionGold"
-            android:pathData="M39,-17L52,-19L58,13L50,9L43,17Z" />
+            android:pathData="M44,-58Q50,-59 57,-59L63,-32L55,-36L50,-30Z" />
     </group>
 </vector>
