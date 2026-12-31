@@ -15,7 +15,7 @@
     <string name="recent_copy_path">Скопировать путь</string>
     <string name="recent_folder_unavailable">Папка недоступна</string>
     <string name="recent_remove">Убрать из истории</string>
-    <string name="file_manager_contribution">Участие</string>
+    <string name="file_manager_contribution">Участие в проекте</string>
     <string name="file_manager_select_tip">Выберите файл для открытия в Orion Viewer</string>
     <string name="file_manager_up">На уровень выше</string>
     <string name="file_manager_opened">Открыта %1$s</string>
@@ -26,6 +26,8 @@
     <string name="file_manager_sdcard">SD-карта</string>
     <string name="file_manager_grant_read_permissions">Дать права на чтение</string>
     <string name="file_manager_nav_locations">Места</string>
+    <string name="file_manager_expand_locations">Развернуть места</string>
+    <string name="file_manager_collapse_locations">Свернуть места</string>
     <string name="file_manager_nav_settings">Настройки</string>
     <string name="file_manager_nav_other">Прочее</string>
     <string name="file_manager_nav_system_select">Выбрать файл в системе</string>

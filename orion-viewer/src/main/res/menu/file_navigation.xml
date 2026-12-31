@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item android:title="@string/file_manager_nav_open">
+    <item
+        android:id="@+id/nav_open"
+        android:title="@string/file_manager_nav_open">
         <menu>
             <item
                 android:id="@+id/nav_system_select"
                 android:icon="@drawable/new_folder_open"
                 android:title="@string/file_manager_nav_system_select" />
-        </menu>
-    </item>
 
-    <item
-        android:id="@+id/nav_locations"
-        android:title="@string/file_manager_nav_locations">
-        <menu>
-
+            <item
+                android:id="@+id/nav_locations"
+                android:icon="@drawable/new_folder"
+                android:title="@string/file_manager_nav_locations"
+                app:actionLayout="@layout/folder_disclosure" />
         </menu>
     </item>
 
@@ -45,23 +45,24 @@
     <item android:title="@string/file_manager_nav_other">
         <menu>
             <item
+                android:id="@+id/nav_contribution"
+                android:title="@string/file_manager_contribution" />
+
+            <item
                 android:id="@+id/help_menu_item"
                 android:icon="@drawable/new_help"
                 android:title="@string/menu_help_text" />
             <item
                 android:id="@+id/about_menu_item"
                 android:icon="@drawable/new_info"
-                android:title="@string/menu_about_text"
-                />
-
-            <item
-                android:id="@+id/nav_contribution"
-                android:title="@string/file_manager_contribution" />
-
-            <item
-                android:id="@+id/nav_exit"
-                android:icon="@drawable/new_exit"
-                android:title="@string/file_manager_nav_exit" />
+                android:title="@string/menu_about_text" />
         </menu>
     </item>
+
+    <group android:id="@+id/nav_exit_group">
+        <item
+            android:id="@+id/nav_exit"
+            android:icon="@drawable/new_exit"
+            android:title="@string/file_manager_nav_exit" />
+    </group>
 </menu>

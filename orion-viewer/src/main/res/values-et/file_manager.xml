@@ -2,7 +2,7 @@
 <resources>
     <string name="file_manager_fodlers">Kaustad</string>
     <string name="file_manager_history">Ajalugu</string>
-    <string name="file_manager_contribution">Kaastöö</string>
+    <string name="file_manager_contribution">Osale projektis</string>
     <string name="file_manager_select_tip">Palun vali fail, mida soovid Orion Vieweriga avada</string>
     <string name="file_manager_path">Asukoht:</string>
     <string name="file_manager_nav_system_select">Vali fail nutiseadmest</string>

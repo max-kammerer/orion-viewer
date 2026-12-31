@@ -3,7 +3,7 @@
     <string name="file_manager_title">Správce souborů</string>
     <string name="file_manager_fodlers">Složky</string>
     <string name="file_manager_history">Historie</string>
-    <string name="file_manager_contribution">Přispějte</string>
+    <string name="file_manager_contribution">Zapojte se do projektu</string>
 
     <string name="file_manager_select_tip">Vyberte soubor, který chcete otevřít v prohlížeči Orion</string>
     <string name="file_manager_path">Cesta:</string>

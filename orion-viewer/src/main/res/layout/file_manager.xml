@@ -99,10 +99,13 @@
 <!--    app:headerLayout="@layout/file_navigation"-->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"
+        android:theme="@style/FileDrawerTheme"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
         app:menu="@menu/file_navigation"
+        app:itemHorizontalPadding="16dp"
+        app:subheaderInsetStart="16dp"
         app:itemIconPadding="10dp"
         app:itemIconTint="?attr/navIconTint"/>
 
