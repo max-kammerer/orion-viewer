@@ -47,6 +47,23 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:title="@string/file_manager_title"
+        app:iconSpaceReserved="false">
+
+        <universe.constellation.orion.viewer.prefs.OrionEditTextPreference
+            android:key="HISTORY_LIMIT"
+            android:title="@string/pref_history_limit"
+            android:dialogMessage="@string/pref_history_limit_message"
+            android:defaultValue="50"
+            android:inputType="number"
+            app:minValue="1"
+            app:maxValue="1000"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:title="@string/pref_category_device_parameters"
         app:iconSpaceReserved="false">
 
