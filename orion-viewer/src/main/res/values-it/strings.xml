@@ -55,6 +55,7 @@
     <string name="saveFileNameTooltip">NomeFile.estensione</string>
     <string name="save">Salva</string>
     <string name="about_authors">Michael Bogdanov e i collaboratori</string>
+    <string name="about_contributors">Collaboratori</string>
     <string name="about_translators">Traduttori</string>
     <string name="about_translation_and_code">traduzione e codice</string>
     <string name="about_missing_translator">Se abbiamo dimenticato il tuo nome, scrivici.</string>

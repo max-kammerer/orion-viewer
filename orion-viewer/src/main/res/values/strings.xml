@@ -99,6 +99,8 @@
     <string name="saveFileNameTooltip">FileName.extension</string>
     <string name="save">Save</string>
     <string name="about_authors">Michael Bogdanov and contributors</string>
+    <string name="about_contributors">Contributors</string>
+    <string name="project_credits" translatable="false">Adam Gashlin\nBruce Li\ndlmv\nEvgeniy (@evsinev)\nKristoffer Grundström\nnrovinskiy\nPoussinou\nRoman Artiukhin (@bahusoid)\nSean Jensen-Grey\nTai Lam\nvldm</string>
     <string name="about_translators">Translators</string>
     <string name="about_translation_and_code">translation and code</string>
     <string name="about_missing_translator">If we missed your name, please let us know.</string>

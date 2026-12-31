@@ -78,6 +78,23 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:gravity="center"
+            android:text="@string/about_contributors"
+            android:textSize="@dimen/text_size_large" />
+
+        <TextView
+            android:id="@+id/project_credits"
+            android:text="@string/project_credits"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textSize="@dimen/text_size_medium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
             android:text="@string/about_translators"
             android:textSize="@dimen/text_size_large" />
 

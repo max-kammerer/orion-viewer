@@ -44,6 +44,7 @@
     <string name="color_mode_black_on_yellowish">Negro sobre fondo amarillento</string>
     <string name="saveFileNameTooltip">nombre de archivo.extensión</string>
     <string name="about_authors">Michael Bogdanov y colaboradores</string>
+    <string name="about_contributors">Colaboradores</string>
     <string name="about_translators">Traductores</string>
     <string name="about_translation_and_code">traducción y código</string>
     <string name="about_missing_translator">Si hemos olvidado incluir tu nombre, escríbenos.</string>

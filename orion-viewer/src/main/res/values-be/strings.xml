@@ -43,6 +43,7 @@
     <string name="orientation_portrait_inverse">Вертыкальна (180)</string>
     <string name="fit_page">Падагнаць старонку</string>
     <string name="about_authors">Michael Bogdanov і ўдзельнікі праекта</string>
+    <string name="about_contributors">Удзельнікі праекта</string>
     <string name="about_translators">Перакладчыкі</string>
     <string name="about_translation_and_code">пераклад і код</string>
     <string name="about_missing_translator">Калі мы забыліся пазначыць ваша імя, напішыце нам.</string>
