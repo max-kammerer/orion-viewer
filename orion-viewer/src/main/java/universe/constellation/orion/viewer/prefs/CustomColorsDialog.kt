@@ -15,6 +15,7 @@ import android.widget.RadioGroup
 import android.widget.Spinner
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.ViewCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
@@ -79,11 +80,11 @@ internal class ColorModePreference(
         val colors = source.read(period).resolve(period, source.options).colors(period)
         val sample = holder.findViewById(R.id.color_sample) as TextView
         sample.setTextColor(colors.text)
-        sample.background = GradientDrawable().apply {
+        ViewCompat.setBackground(sample, GradientDrawable().apply {
             setColor(colors.background)
             cornerRadius = 6 * context.resources.displayMetrics.density
             setStroke(1, 0x80808080.toInt())
-        }
+        })
     }
 
     override fun onClick() {
@@ -131,7 +132,7 @@ class CustomColorsDialog : DialogFragment() {
             GradientDrawable.Orientation.LEFT_RIGHT,
             intArrayOf(Color.RED, Color.YELLOW, Color.GREEN, Color.CYAN, Color.BLUE, Color.MAGENTA)
         )
-        view.findViewById<View>(R.id.color_preview_strip).background = strip
+        ViewCompat.setBackground(view.findViewById(R.id.color_preview_strip), strip)
         val desaturate = view.findViewById<CheckBox>(R.id.desaturate)
         val hint = view.findViewById<TextView>(R.id.color_hint)
         val target = view.findViewById<RadioGroup>(R.id.color_target)

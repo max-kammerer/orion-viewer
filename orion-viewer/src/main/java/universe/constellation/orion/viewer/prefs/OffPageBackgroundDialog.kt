@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.DialogFragment
@@ -88,7 +89,7 @@ class OffPageBackgroundDialog : DialogFragment() {
             root.findViewById<TextView>(R.id.background_title).setText(title)
             slider.contentDescription = root.resources.getString(title)
             input.contentDescription = root.resources.getString(title)
-            swatch.background = sample
+            ViewCompat.setBackground(swatch, sample)
             slider.progress = state?.getInt("percent") ?: initial.percent
             auto.isChecked = state?.getBoolean("auto") ?: (initial.custom == null)
             input.setText(state?.getString("hex") ?: initial.custom?.let(CustomColors::hex))

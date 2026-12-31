@@ -32,6 +32,7 @@ import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.view.ViewCompat
 import androidx.core.view.forEach
 import universe.constellation.orion.viewer.android.openLinkOrCopy
 import universe.constellation.orion.viewer.android.useSafeLinks
@@ -139,7 +140,7 @@ private fun OrionHelpActivity.ContributionFragment.showSurveyCard(view: View) {
     val activity = requireActivity() as OrionBaseActivity
     val key = getString(R.string.survey_key)
     val card = view.findViewById<View>(R.id.survey_card)
-    card.background = surveyCardBackground(card)
+    ViewCompat.setBackground(card, surveyCardBackground(card))
     card.visibility = View.VISIBLE
 
     val open = View.OnClickListener {
