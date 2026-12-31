@@ -6,71 +6,64 @@
     android:orientation="vertical"
     android:padding="@dimen/root_padding">
 
-    <TextView
-        android:id="@+id/file_manager_tip"
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/file_manager_grant"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/file_manager_select_tip"
-        android:textStyle="bold"
+        android:text="@string/file_manager_grant_read_permissions"
         android:visibility="gone" />
 
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <LinearLayout
-            android:id="@+id/file_manager_goto_panel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/file_manager_grant"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/file_manager_grant_read_permissions"
-                android:visibility="gone" />
-
-        </LinearLayout>
-    </HorizontalScrollView>
-
-
     <LinearLayout
+        android:id="@+id/folder_navigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:background="?attr/colorPrimary"
         android:orientation="horizontal">
 
         <ImageButton
             android:id="@+id/folder_up"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackground"
+            style="@style/FileManagerButton"
             android:contentDescription="@string/file_manager_up"
-            app:srcCompat="@drawable/folder_up"
-            app:tint="?attr/navIconTint" />
+            app:srcCompat="@drawable/folder_up" />
 
-        <TextView
-            android:id="@+id/path"
+        <HorizontalScrollView
+            android:id="@+id/path_scroll"
             android:layout_width="0dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:paddingRight="10dp"
-            android:ellipsize="start"
-            android:maxLines="1"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textSize="15sp" />
+            android:requiresFadingEdge="horizontal"
+            android:fadingEdgeLength="18dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/path"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
 
         <ProgressBar
             android:id="@+id/folder_loading_progress"
             android:layout_width="18dp"
             android:layout_height="18dp"
-            android:layout_marginLeft="8dp"
-            android:layout_gravity="center"
             android:visibility="gone" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="22dp"
+            android:background="?android:attr/listDivider" />
+
+        <ImageButton
+            android:id="@+id/folder_places"
+            style="@style/FileManagerButton"
+            android:layout_width="52dp"
+            android:padding="8dp"
+            android:contentDescription="@string/file_manager_nav_locations"
+            app:srcCompat="@drawable/folder_places" />
     </LinearLayout>
 
+    <include layout="@layout/file_search_status" />
 
     <ListView
         android:id="@+id/folderList"

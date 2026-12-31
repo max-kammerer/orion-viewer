@@ -11,6 +11,19 @@
     <dimen name="text_size_medium">16sp</dimen>
     <dimen name="text_size_large">18sp</dimen>
 
+    <style name="FileManagerPopup" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">?attr/colorBackgroundFloating</item>
+    </style>
+
+    <style name="FileManagerButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="tint">?attr/navIconTint</item>
+    </style>
+
     <style name="TabNoAllCaps" parent="TextAppearance.Design.Tab">
         <item name="textAllCaps">false</item>
         <item name="android:textAllCaps">false</item>

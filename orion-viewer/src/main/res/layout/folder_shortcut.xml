@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.appcompat.widget.AppCompatButton xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/Widget.AppCompat.Button.Borderless"
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:minHeight="48dp"
-    android:paddingLeft="12dp"
-    android:paddingRight="12dp"
-    android:textAllCaps="false"
-    android:textColor="?attr/colorAccent" />
+    android:layout_height="match_parent"
+    android:minWidth="48dp"
+    android:gravity="center"
+    android:paddingLeft="5dp"
+    android:paddingRight="5dp"
+    android:background="?attr/selectableItemBackground"
+    android:focusable="true"
+    android:singleLine="true"
+    android:textSize="14sp"
+    android:textColor="?android:attr/textColorPrimary" />

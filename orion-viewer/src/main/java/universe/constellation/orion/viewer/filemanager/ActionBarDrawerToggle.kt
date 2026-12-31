@@ -31,7 +31,7 @@ class ActionBarDrawerToggle(
                 activity.requestPermissions(PERMISSION_FROM_MENU)
                 return true
             }
-            R.id.help_menu_item, R.id.about_menu_item -> {
+            R.id.help_menu_item, R.id.about_menu_item, R.id.nav_contribution -> {
                 activity.openHelpActivity(itemId)
                 return true
             }

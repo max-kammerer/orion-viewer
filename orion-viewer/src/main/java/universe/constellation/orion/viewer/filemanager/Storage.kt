@@ -18,7 +18,15 @@ import universe.constellation.orion.viewer.android.isAtLeastLollipop
 import java.io.File
 import java.io.IOException
 
-open class Folder(val description: String, val file: File)
+open class Folder(val description: String, val file: File) {
+    val icon: Int
+        get() = when {
+            this is Storage -> if (isPrimary) R.drawable.file_storage else R.drawable.sd_card
+            file.name == DIRECTORY_DOWNLOADS -> R.drawable.file_downloads
+            file.name == DIRECTORY_DOCUMENTS -> R.drawable.file_documents
+            else -> R.drawable.new_folder
+        }
+}
 
 class Storage(desc: String, path: File, val isPrimary: Boolean) : Folder(desc, path) {
     var folders = mutableListOf<Folder>()
@@ -27,7 +35,8 @@ class Storage(desc: String, path: File, val isPrimary: Boolean) : Folder(desc, p
 fun Context.describeStorages(
     folders: List<Pair<String, String>> = listOf(
         DIRECTORY_DOWNLOADS to resources.getString(R.string.file_manager_downloads),
-        DIRECTORY_DOCUMENTS to resources.getString(R.string.file_manager_documents)
+        DIRECTORY_DOCUMENTS to resources.getString(R.string.file_manager_documents),
+        "Books" to resources.getString(R.string.file_manager_books)
     )
 ): List<Storage> {
     var storages = if (isAtLeastAndroidN()) {

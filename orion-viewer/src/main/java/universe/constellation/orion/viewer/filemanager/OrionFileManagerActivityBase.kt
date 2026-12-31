@@ -57,6 +57,9 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
 
     private lateinit var navView: NavigationView
 
+    internal lateinit var controls: FileListControls
+        private set
+
     internal val fileIcons = FileIcons()
 
     var prefs: SharedPreferences? = null
@@ -86,6 +89,7 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
         permissionSource = savedInstanceState?.getString(PERMISSION_SOURCE)
         initFileManager()
         initDrawer()
+        controls = FileListControls(this, drawerLayoutListener, savedInstanceState)
         //a recreation shows the dialog again, but it's the same sight of it
         showPermissionRequestDialog(isNewSight = savedInstanceState == null)
 
@@ -111,6 +115,17 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
         navView.padWithSystemBars()
 
         val menu = navView.menu
+        val contribution = menu.findItem(R.id.nav_contribution)
+        contribution.isVisible = showRecentsAndSavePath
+        if (contribution.isVisible) {
+            // Keep an explicit Observer to avoid the Function1 adapter that failed DEX
+            // verification on an Oppo PGW110 running Android 16 (0.97.8, build 2523).
+            globalOptions.OPENED_SURVEY.observe(this, object : Observer<String> {
+                override fun onChanged(value: String) {
+                    contribution.setIcon(OrionHelpActivity.contributionTabIcon(this@OrionFileManagerActivityBase, value))
+                }
+            })
+        }
         val locations = menu.findItem(R.id.nav_locations)
         for (storage in this.describeStorages()) {
             val folder = storage.file
@@ -119,7 +134,7 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
                 subMenu,
                 storage.description,
                 folder,
-                R.drawable.sd_card
+                storage.icon
             )
             for (subFolder in storage.folders) {
                 if (!subFolder.file.exists()) continue
@@ -127,7 +142,7 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
                     subMenu,
                     subFolder.description,
                     subFolder.file,
-                    R.drawable.new_folder
+                    subFolder.icon
                 )
             }
         }
@@ -190,6 +205,7 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        controls.save(outState)
         outState.putString(PERMISSION_SOURCE, permissionSource)
     }
 
@@ -293,46 +309,15 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
     }
 
     private fun initFileManager() {
+        supportActionBar?.title = null
         val viewPager = findViewById<ViewPager>(R.id.viewpager)
-        val addSupportTab = this@OrionFileManagerActivityBase is OrionFileManagerActivity
         viewPager.adapter = SimplePagerAdapter(supportFragmentManager).apply {
-            if (showRecentsAndSavePath) {
-                addFragment(RecentListFragment())
-            }
-
-            if (addSupportTab) {
-                addFragment(OrionHelpActivity.ContributionFragment())
-            }
+            if (showRecentsAndSavePath) addFragment(RecentListFragment())
         }
-
-        val tabLayout = findViewById<TabLayout>(R.id.sliding_tabs)
-        tabLayout.setupWithViewPager(viewPager)
-
-        tabLayout.getTabAt(0)?.apply {
-            icon = getVectorDrawable(R.drawable.new_folder)
-            setText(R.string.file_manager_fodlers)
-        }
-
-        if (showRecentsAndSavePath) {
-            tabLayout.getTabAt(1)?.apply {
-                icon = getVectorDrawable(R.drawable.new_history)
-                setText(R.string.file_manager_history)
-            }
-        }
-
-        if (addSupportTab) {
-            tabLayout.getTabAt(2)?.let { tab ->
-                tab.setText(R.string.file_manager_contribution)
-                // Keep an explicit Observer to avoid the Function1 adapter that failed DEX
-                // verification on an Oppo PGW110 running Android 16 (0.97.8, build 2523).
-                globalOptions.OPENED_SURVEY.observe(this, object : Observer<String> {
-                    override fun onChanged(value: String) {
-                        val icon = OrionHelpActivity.contributionTabIcon(this@OrionFileManagerActivityBase, value)
-                        tab.icon = getVectorDrawable(icon)
-                    }
-                })
-            }
-        }
+        val tabs = findViewById<TabLayout>(R.id.sliding_tabs)
+        tabs.setupWithViewPager(viewPager)
+        tabs.getTabAt(0)?.setText(R.string.file_manager_fodlers)
+        tabs.getTabAt(1)?.setText(R.string.file_manager_history)
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {

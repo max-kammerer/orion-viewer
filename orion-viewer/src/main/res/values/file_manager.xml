@@ -36,4 +36,24 @@
     <string name="file_manager_internal_storage">Internal storage</string>
     <string name="file_manager_primary_storage">Primary storage</string>
     <string name="file_manager_nav_open">Open</string>
+    <string name="file_manager_books">Books</string>
+    <string name="file_search_folder">Search this folder</string>
+    <string name="file_search_history">Search history</string>
+    <string name="file_search_clear">Clear search</string>
+    <string name="file_search_count">%1$s · Results: %2$d</string>
+    <string name="file_sort">Sort</string>
+    <string name="file_sort_name">Name</string>
+    <string name="file_sort_size">Size</string>
+    <string name="file_sort_modified">Date modified</string>
+    <string name="file_sort_format">Format</string>
+    <string name="file_sort_opened">Last opened</string>
+    <string name="file_sort_progress">Reading progress</string>
+    <string name="file_sort_az">A to Z</string>
+    <string name="file_sort_za">Z to A</string>
+    <string name="file_sort_newest">Newest first</string>
+    <string name="file_sort_oldest">Oldest first</string>
+    <string name="file_sort_small">Smallest first</string>
+    <string name="file_sort_large">Largest first</string>
+    <string name="file_sort_less">Least read first</string>
+    <string name="file_sort_more">Most read first</string>
 </resources>

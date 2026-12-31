@@ -42,6 +42,7 @@ import universe.constellation.orion.viewer.prefs.RecentBook
 import java.io.File
 import java.io.FilenameFilter
 import java.text.NumberFormat
+import java.util.Collections
 import java.util.Date
 import java.util.Locale
 
@@ -52,10 +53,15 @@ internal class FileChooserAdapter(
     private val icons: FileIcons
 ) : BaseAdapter() {
 
-    private data class Entry(val file: File, val size: Long? = null, val modified: Long = 0)
+    private class Entry(val file: File, val size: Long? = null, val modified: Long = 0) {
+        val name = file.name
+        val format = name.fileExtensionLC
+    }
 
     private val dateFormat = DateFormat.getDateFormat(context)
     private val percentFormat = NumberFormat.getPercentInstance()
+    private var state = FileListState(SortField.NAME)
+    private var sorted = emptyList<Entry>()
     private var entries = emptyList<Entry>()
     private var history = emptyMap<String, RecentBook>()
 
@@ -67,16 +73,43 @@ internal class FileChooserAdapter(
         notifyDataSetChanged()
     }
 
+    private fun FileListState.comparator(): Comparator<Entry> {
+        val byName = compareBy<Entry, String>(String.CASE_INSENSITIVE_ORDER) { it.name }
+        val byField = when (field) {
+            SortField.NAME -> byName
+            SortField.MODIFIED -> compareBy { entry: Entry -> entry.modified }
+            SortField.SIZE -> compareBy { entry: Entry -> entry.size }
+            SortField.FORMAT -> compareBy { entry: Entry -> entry.format }
+            else -> error("Invalid folder sort: $field")
+        }
+        val byDirection = if (descending) Collections.reverseOrder(byField) else byField
+        return compareBy<Entry> { it.size != null }.then(byDirection).then(byName)
+    }
+
+    fun display(options: FileListState) {
+        if (state.field != options.field || state.descending != options.descending) {
+            sorted = sorted.sortedWith(options.comparator())
+        }
+        state = options
+        val query = options.query
+        entries = if (query.isNullOrEmpty()) sorted else sorted.filter { it.name.contains(query, ignoreCase = true) }
+        notifyDataSetChanged()
+    }
+
     suspend fun changeFolderAsync(file: File) {
         try {
             // Read file attributes once per listing, never while binding or sorting rows.
-            entries = withContext(Dispatchers.IO) {
+            val initial = state
+            sorted = withContext(Dispatchers.IO) {
                 file.listFiles(filter).orEmpty().map {
                     if (it.isDirectory) Entry(it) else Entry(it, it.length(), it.lastModified())
-                }.sortedWith(compareBy({ it.size != null }, { it.file.name }))
+                }.sortedWith(initial.comparator())
             }
             currentFolder = file
-            notifyDataSetChanged()
+            // The user can change the sort order or search while the folder is loading.
+            val latest = state
+            state = initial
+            display(latest)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -105,7 +138,7 @@ internal class FileChooserAdapter(
             isVisible = !directory
             if (entry.size != null) {
                 val date = when {
-                    progress != null -> context.getString(R.string.file_manager_opened, dateFormat.format(Date(progress.openedAt)))
+                    progress != null && state.field != SortField.MODIFIED -> context.getString(R.string.file_manager_opened, dateFormat.format(Date(progress.openedAt)))
                     entry.modified > 0 -> context.getString(R.string.file_manager_modified, dateFormat.format(Date(entry.modified)))
                     else -> null
                 }
