@@ -1,1 +1,7 @@
 include ':orion-viewer', ':common', /*':native',*/ ':nativeLibs:djvuModule', ':nativeLibs:mupdfModule'
+
+// CI saves task outputs separately from Gradle's dependency cache.
+def ciCache = System.getenv('ORION_BUILD_CACHE_DIR')
+if (ciCache) {
+    buildCache.local.directory = new File(ciCache)
+}

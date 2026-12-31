@@ -68,8 +68,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/workflows/config
 
-      # Same cache as in the test jobs, for the tree with all four ABIs this job builds.
+      # Keep the tree with all four ABIs separate from the single-ABI emulator jobs.
       - name: Restore native build outputs
+        id: native-build
         uses: actions/cache@v6
         with:
           path: |
@@ -82,7 +83,9 @@ jobs:
             ${{ runner.os }}-native-build-all-
 
       - name: Build debug APK
-        run: bash ./gradlew assembleDebug --stacktrace -Porion.CIBuild=true
+        env:
+          NATIVE_BUILD_HIT: ${{ steps.native-build.outputs.cache-hit }}
+        run: python3 utils/ci_gradle.py bash ./gradlew --console=plain --build-cache assembleDebug --stacktrace -Porion.CIBuild=true
 
       - name: Read value from Properties-file
         id: read_version_property
@@ -139,6 +142,7 @@ jobs:
       # a no-op apart from the few JNI files the checkout touched. Keyed by everything that goes
       # into the native build; the Android 4.0 build (API 15) has its own configuration.
       - name: Restore native build outputs
+        id: native-build
         uses: actions/cache@v6
         with:
           path: |
@@ -154,6 +158,7 @@ jobs:
         id: tests
         uses: reactivecircus/android-emulator-runner@v2
         env:
+          NATIVE_BUILD_HIT: ${{ steps.native-build.outputs.cache-hit }}
           CHECKS_TOKEN: ${{ env.PUBLISH_PROGRESS == 'true' && github.token || '' }}
           CHECKS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         with:
@@ -165,7 +170,7 @@ jobs:
           sdcard-path-or-size: 500M
           # the manual screen tour (src/androidTestTour) is compiled only for the tour build type, see screenshots.yml
           # injected.build.abi: build and install the native libraries for the emulator's ABI only, not all four
-          script: python3 utils/ci_test_progress.py ./gradlew --console=plain forwardLogcat connectedDebugAndroidTest -Porion.CIBuild=true -Pandroid.injected.build.abi=${{ matrix.arch }} -Porion.build.android40=${{ matrix.api == 15 }}
+          script: python3 utils/ci_test_progress.py ./gradlew --console=plain --build-cache forwardLogcat connectedDebugAndroidTest -Porion.CIBuild=true -Pandroid.injected.build.abi=${{ matrix.arch }} -Porion.build.android40=${{ matrix.api == 15 }}
 
       - name: Finish test progress
         if: always() && env.PUBLISH_PROGRESS == 'true' && steps.tests.outcome != 'skipped'

@@ -3,7 +3,6 @@
 import json
 import os
 import re
-import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -11,6 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
+
+from ci_gradle import run_gradle
 
 
 START = re.compile(r"Starting (\d+) tests? on ")
@@ -63,35 +64,35 @@ class Check:
     def run(self, command):
         check_id = self.send("Preparing tests", head_sha=os.environ["CHECKS_SHA"], status="in_progress")
         if not check_id:
-            os.execvp(command[0], command)
+            return run_gradle(command)
         try:
             self.id_file.write_text(str(check_id))
         except OSError:
             self.send("Progress tracking unavailable", check_id, conclusion="neutral")
-            os.execvp(command[0], command)
+            return run_gradle(command)
 
         # A slow request must not block Gradle or the live log.
         with ThreadPoolExecutor(max_workers=1) as pool:
             pending = None
             last_update = -30
             last_done = None
-            process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-            for raw in process.stdout:
-                sys.stdout.buffer.write(raw)
-                sys.stdout.buffer.flush()
+
+            def report(raw):
+                nonlocal pending, last_update, last_done
                 if time.monotonic() - last_update < 30:
-                    continue
+                    return
                 counts = progress_line(raw.decode(errors="replace"))
                 if not counts or (pending and not pending.done()):
-                    continue
+                    return
                 done, total, _, _ = counts
                 # All ten API jobs share GitHub's write quota. Cap each at ~34 updates.
                 if last_done is not None and (done - last_done) * 100 < 3 * total:
-                    continue
+                    return
                 pending = pool.submit(self.send, describe(*counts), check_id)
                 last_update = time.monotonic()
                 last_done = done
-            return process.wait()
+
+            return run_gradle(command, report)
 
     def finish(self, result):
         if not self.id_file.exists():
@@ -118,6 +119,6 @@ if __name__ == "__main__":
         if token:
             Check(token).finish(os.environ["RESULT"])
     elif not token:
-        os.execvp(sys.argv[1], sys.argv[1:])
+        sys.exit(run_gradle(sys.argv[1:]))
     else:
         sys.exit(Check(token).run(sys.argv[1:]))
