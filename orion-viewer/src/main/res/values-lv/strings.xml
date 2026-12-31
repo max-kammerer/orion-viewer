@@ -8,6 +8,5 @@
     <string name="about_authors">Michael Bogdanov un citi projekta dalībnieki</string>
     <string name="about_contributors">Projekta dalībnieki</string>
     <string name="about_translators">Tulkotāji</string>
-    <string name="about_translation_and_code">tulkojums un kods</string>
     <string name="about_missing_translator">Ja esam aizmirsuši norādīt jūsu vārdu, rakstiet mums.</string>
 </resources>

@@ -46,6 +46,5 @@
     <string name="about_authors">Michael Bogdanov e colaboradores</string>
     <string name="about_contributors">Colaboradores</string>
     <string name="about_translators">Tradutores</string>
-    <string name="about_translation_and_code">tradução e código</string>
     <string name="about_missing_translator">Se nos esquecemos de incluir o seu nome, escreva-nos.</string>
 </resources>

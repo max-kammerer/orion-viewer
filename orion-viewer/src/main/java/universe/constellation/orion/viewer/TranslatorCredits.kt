@@ -11,7 +11,6 @@ internal fun Resources.translatorCredits(): CharSequence {
     val appLocale = ConfigurationCompat.getLocales(configuration)[0] ?: Locale.getDefault()
     // Orion uses "ua" for its Ukrainian resources. Android's language data uses "uk".
     val displayLocale = if (appLocale.language == "ua") Locale("uk") else appLocale
-    val code = getString(R.string.about_translation_and_code)
 
     // Keep names as credited in the project and the original Weblate commits.
     val translators = listOf(
@@ -36,7 +35,7 @@ internal fun Resources.translatorCredits(): CharSequence {
         Locale("tr") to "Ali Beyaz, Oğuz Ersen",
         Locale("uk") to "Yuriy Chorniy, Nazar, ShulhaCorporation",
         Locale("vi") to "Ngo Lam Bao An",
-        Locale("zh") to "Bruce Li ($code), poi, ZenKappaMoon, 大王叫我来巡山",
+        Locale("zh") to "Bruce Li, poi, ZenKappaMoon, 大王叫我来巡山",
         Locale("zh", "TW") to "hugoalh"
     )
 

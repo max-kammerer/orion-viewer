@@ -33,6 +33,5 @@
     <string name="about_authors">Michael Bogdanov ושאר התורמים למיזם</string>
     <string name="about_contributors">תורמים למיזם</string>
     <string name="about_translators">מתרגמים</string>
-    <string name="about_translation_and_code">תרגום וקוד</string>
     <string name="about_missing_translator">אם שכחנו לציין את שמכם, כתבו לנו.</string>
 </resources>

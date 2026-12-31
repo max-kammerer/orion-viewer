@@ -102,7 +102,6 @@
     <string name="about_contributors">Contributors</string>
     <string name="project_credits" translatable="false">Adam Gashlin\nBruce Li\ndlmv\nEvgeniy (@evsinev)\nKristoffer Grundström\nnrovinskiy\nPoussinou\nRoman Artiukhin (@bahusoid)\nSean Jensen-Grey\nTai Lam\nvldm</string>
     <string name="about_translators">Translators</string>
-    <string name="about_translation_and_code">translation and code</string>
     <string name="about_missing_translator">If we missed your name, please let us know.</string>
     <string name="about_bug_reporting" translatable="false">Bug reporting: <a href="https://github.com/max-kammerer/orion-viewer/issues">GitHub Issues</a></string>
     <string name="about_discussions" translatable="false">Discussions: <a href="https://github.com/max-kammerer/orion-viewer/discussions">GitHub Discussions</a></string>
