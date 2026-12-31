@@ -38,9 +38,15 @@ class RecentBooksTest {
     private val prefs = context.getSharedPreferences("recent_books_test", Context.MODE_PRIVATE)
         .also { it.edit().clear().commit() }
 
+    private val history = context.getSharedPreferences("reading_history_test", Context.MODE_PRIVATE)
+        .also { it.edit().clear().commit() }
+
+    private fun recentBooks() = RecentBooks(history, prefs)
+
     @After
     fun cleanUp() {
         prefs.edit().clear().commit()
+        history.edit().clear().commit()
     }
 
     private fun book(path: String, page: Int = 0, count: Int = 100) = LastPageInfo().apply {
@@ -53,19 +59,57 @@ class RecentBooksTest {
     fun legacyPathsAndUnreadableDetailsStillOpen() {
         val path = "/books/test.pdf"
         prefs.edit().putString("recent_0", path).apply()
-        assertNull(RecentBooks(prefs).entries.single().progress)
         prefs.edit().putString("recent_details", "{").apply()
-        val books = RecentBooks(prefs)
+        val books = recentBooks()
+        assertNull(books.entries.single().progress)
         assertEquals(path, books.entries.single().path)
         books.opened(book(path, 8))
-        assertEquals(9, RecentBooks(prefs).entries.single().progress!!.percent)
-        assertEquals(path, prefs.getString("recent_0", null))
+        assertEquals(9, recentBooks().entries.single().progress!!.percent)
+        assertEquals(path, history.getString("recent_0", null))
         assertFalse(SettingsTransfer.export(prefs, prefs).contains("recent_"))
     }
 
     @Test
+    fun migratesLegacyProgressAndUpdatesOnlyOneEntry() {
+        val path = "/books/test.pdf"
+        val details = JSONObject().put(path, JSONObject()
+            .put("openedAt", 123L).put("page", 4).put("total", 20)
+            .put("offset", -2).put("perSheet", 2))
+        prefs.edit().putString("recent_0", path).putString("recent_1", "other.pdf")
+            .putString("recent_details", details.toString()).apply()
+        val books = recentBooks()
+        assertFalse(prefs.all.keys.any { it.startsWith("recent_") })
+        assertFalse(history.contains("recent_details"))
+        val restored = recentBooks().entries
+        assertEquals(books.entries, restored)
+        val progress = restored.first().progress!!
+        assertEquals(123L, progress.openedAt)
+        assertEquals(25, progress.percent)
+        assertEquals("7-8", progress.pageLabel)
+        assertNull(restored.last().progress)
+
+        val before = history.all
+        books.updatePosition(book(path, 9, 20))
+        val after = history.all
+        assertEquals(setOf("recent_progress_$path"), (before.keys + after.keys).filter { before[it] != after[it] }.toSet())
+        assertEquals(50, recentBooks().entries.first().progress!!.percent)
+        assertFalse(SettingsTransfer.export(prefs, prefs).contains(path))
+    }
+
+    @Test
+    fun interruptedMigrationDoesNotRestoreRemovedBooks() {
+        prefs.edit().putString("recent_0", "old.pdf").putString("LANGUAGE", "en").apply()
+        val books = recentBooks()
+        books.remove(books.entries.single())
+        prefs.edit().putString("recent_0", "old.pdf").apply()
+        assertTrue(recentBooks().entries.isEmpty())
+        assertFalse(prefs.contains("recent_0"))
+        assertEquals("en", prefs.getString("LANGUAGE", null))
+    }
+
+    @Test
     fun progressFollowsThePathAndSurvivesReopening() {
-        val books = RecentBooks(prefs)
+        val books = recentBooks()
         val a = book("/a/book.pdf")
         val b = book("/b/book.pdf", 11)
         books.opened(a)
@@ -75,7 +119,7 @@ class RecentBooksTest {
         a.logicalPageOffset = -4
         a.pagesPerSheet = 2
         books.updatePosition(a)
-        val restored = RecentBooks(prefs)
+        val restored = recentBooks()
         val progress = restored.entries.last().progress!!
         assertEquals(time, progress.openedAt)
         assertEquals(25, progress.percent)
@@ -86,29 +130,57 @@ class RecentBooksTest {
         assertEquals(12, restored.entries.last().progress!!.percent)
         restored.remove(restored.entries.first())
         restored.updatePosition(a)
-        assertEquals(b.openingFileName, RecentBooks(prefs).entries.single().path)
-        assertFalse(prefs.contains("recent_1"))
-        val details = JSONObject(prefs.getString("recent_details", null)!!)
-        assertFalse(details.has(a.openingFileName!!))
-        assertTrue(details.has(b.openingFileName!!))
+        assertEquals(b.openingFileName, recentBooks().entries.single().path)
+        assertFalse(history.contains("recent_1"))
+        assertFalse(history.contains("recent_progress_${a.openingFileName}"))
+        assertTrue(history.contains("recent_progress_${b.openingFileName}"))
     }
 
     @Test
     fun evictsOldestAndBoundsProgress() {
-        val books = RecentBooks(prefs)
-        for (i in 0..GlobalOptions.MAX_RECENT_ENTRIES) books.opened(book("file-$i.pdf", 100, 1))
-        val entries = RecentBooks(prefs).entries
-        assertEquals(GlobalOptions.MAX_RECENT_ENTRIES, entries.size)
+        val books = recentBooks()
+        for (i in 0..50) books.opened(book("file-$i.pdf", 100, 1))
+        val entries = recentBooks().entries
+        assertEquals(50, entries.size)
         assertEquals(100, entries.first().progress!!.percent)
-        assertFalse(prefs.getString("recent_details", "")!!.contains("file-0.pdf"))
+        assertFalse(history.contains("recent_progress_file-0.pdf"))
         books.opened(book("unknown.pdf", count = 0))
         assertNull(books.entries.first().progress)
     }
 
     @Test
+    fun loweringLimitKeepsNewestBooksAndRemovesOldPathsAndProgress() {
+        val books = recentBooks()
+        repeat(5) { books.opened(book("$it.pdf", it)) }
+        prefs.edit().putString(GlobalOptions.HISTORY_LIMIT, "2").apply()
+        books.applyLimit()
+        assertEquals(listOf("4.pdf", "3.pdf"), books.entries.map { it.path })
+        for (i in 2..4) assertFalse(history.contains("recent_$i"))
+        assertEquals(2, history.all.keys.count { it.startsWith("recent_progress_") })
+        assertTrue(SettingsTransfer.export(prefs, prefs).contains(GlobalOptions.HISTORY_LIMIT))
+
+        prefs.edit().putString(GlobalOptions.HISTORY_LIMIT, "100").apply()
+        books.opened(book("new.pdf"))
+        val restored = recentBooks().entries
+        assertEquals(listOf("new.pdf", "4.pdf", "3.pdf"), restored.map { it.path })
+        assertEquals(3, restored.last().progress!!.page)
+    }
+
+    @Test
+    fun limitAppliesOnRestartAndWhenOpeningAnotherBook() {
+        prefs.edit().putString("recent_0", "a.pdf").putString("recent_1", "b.pdf")
+            .putString(GlobalOptions.HISTORY_LIMIT, "1").apply()
+        val books = recentBooks()
+        assertEquals("a.pdf", books.entries.single().path)
+        assertFalse(history.contains("recent_1"))
+        books.opened(book("c.pdf"))
+        assertEquals("c.pdf", recentBooks().entries.single().path)
+    }
+
+    @Test
     fun recycledRowsHideUnknownProgressAndTargetTheRightBook() {
         prefs.edit().putString("recent_0", "older.pdf").apply()
-        val books = RecentBooks(prefs)
+        val books = recentBooks()
         books.opened(book("latest.pdf", 49))
         inst.runOnMainSync {
             val themedContext = ContextThemeWrapper(context, R.style.Theme_Orion_Dark_NoActionBar)
@@ -153,7 +225,7 @@ class RecentBooksTest {
 
     @Test
     fun longPressOpensMenuForThePressedBook() {
-        val books = RecentBooks(prefs)
+        val books = recentBooks()
         books.opened(book("/books/older.pdf"))
         books.opened(book("/books/latest.pdf"))
         withHistory(books) {
@@ -164,7 +236,7 @@ class RecentBooksTest {
             val remove = By.text(context.getString(R.string.recent_remove))
             requireNotNull(device.wait(Until.findObject(remove), 5000)).click()
             assertTrue(device.wait(Until.gone(older), 5000))
-            assertEquals("/books/latest.pdf", RecentBooks(prefs).entries.single().path)
+            assertEquals("/books/latest.pdf", recentBooks().entries.single().path)
         }
     }
 
@@ -179,7 +251,7 @@ class RecentBooksTest {
     }
 
     private fun checkUnavailableBook(file: File, isCopy: Boolean) {
-        val books = RecentBooks(prefs)
+        val books = recentBooks()
         books.opened(book(file.path))
         val message = By.res("android", "message")
         fun readDialog(): String {
@@ -211,7 +283,7 @@ class RecentBooksTest {
             requireNotNull(device.wait(Until.findObject(more), 5000)).click()
             tap(R.string.recent_remove)
             assertTrue(device.wait(Until.gone(more), 5000))
-            assertTrue(RecentBooks(prefs).entries.isEmpty())
+            assertTrue(recentBooks().entries.isEmpty())
         }
     }
 }

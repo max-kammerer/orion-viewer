@@ -18,6 +18,7 @@
  */
 package universe.constellation.orion.viewer.prefs
 
+import android.content.Context
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import universe.constellation.orion.viewer.OptionActions
@@ -35,7 +36,9 @@ class GlobalOptions(
     context: OrionApplication,
     prefs: SharedPreferences
 ) : PreferenceWrapper(prefs), Serializable, PageOptions {
-    internal val recentBooks by lazy { RecentBooks(prefs) }
+    internal val recentBooks by lazy {
+        RecentBooks(context.getSharedPreferences("reading_history", Context.MODE_PRIVATE), prefs)
+    }
 
     private val registeredPreferences = mutableMapOf<String, Preference<*>>()
 
@@ -49,6 +52,8 @@ class GlobalOptions(
         onSharedPreferenceChangeListener =
             OnSharedPreferenceChangeListener { preferences1: SharedPreferences, name: String? ->
                 log("onSharedPreferenceChanged $name")
+
+                if (name == HISTORY_LIMIT) recentBooks.applyLimit()
 
                 registeredPreferences[name]?.update()?.also {
                     return@OnSharedPreferenceChangeListener
@@ -257,7 +262,9 @@ class GlobalOptions(
     }
 
     companion object {
-        const val MAX_RECENT_ENTRIES: Int = 20
+        internal const val HISTORY_LIMIT = "HISTORY_LIMIT"
+        internal const val DEFAULT_HISTORY_LIMIT = 50
+        internal const val MAX_RECENT_ENTRIES = 1000
 
         internal const val RECENT_PREFIX = "recent_"
 
