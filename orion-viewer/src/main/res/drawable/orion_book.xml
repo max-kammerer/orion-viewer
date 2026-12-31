@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="226dp"
+    android:viewportWidth="288"
+    android:viewportHeight="226">
+    <path
+        android:strokeColor="?attr/orionStar"
+        android:strokeAlpha="0.52"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8"
+        android:pathData="M24,81h0.1 M44,117h0.1 M37,54h0.1 M60,30h0.1 M83,51h0.1 M86,87h0.1 M95,71h0.1 M105,105h0.1
+            M135,29h0.1 M156,17h0.1 M180,35h0.1 M196,83h0.1 M217,116h0.1 M233,33h0.1 M251,58h0.1 M265,100h0.1 M225,76h0.1
+            M51,62h0.1 M49,69h0.1 M50,76h0.1 M54,82h0.1 M60,86h0.1 M67,89h0.1 M74,92h0.1 M81,94h0.1 M88,96h0.1
+            M95,99h0.1 M101,102h0.1 M107,106h0.1 M113,110h0.1 M119,115h0.1 M124,120h0.1 M129,126h0.1 M134,132h0.1 M138,138h0.1
+            M153,144h0.1 M159,139h0.1 M165,134h0.1 M171,130h0.1 M177,126h0.1 M184,122h0.1 M191,119h0.1 M198,117h0.1 M205,115h0.1
+            M212,113h0.1 M219,110h0.1 M226,107h0.1 M232,103h0.1 M237,98h0.1 M241,92h0.1 M244,85h0.1 M246,78h0.1" />
+    <path
+        android:fillColor="?attr/orionStar"
+        android:pathData="M58,60Q59,67 65,68Q59,69 58,76Q57,69 51,68Q57,67 58,60Z
+            M215,48Q216,52 220,53Q216,54 215,58Q214,54 210,53Q214,52 215,48Z" />
+    <path
+        android:fillColor="?attr/orionGold"
+        android:pathData="M228,88Q229,96 236,97Q229,98 228,106Q227,98 220,97Q227,96 228,88Z
+            M86,107Q87,112 91,113Q87,114 86,119Q85,114 81,113Q85,112 86,107Z" />
+
+    <group android:translateX="144" android:translateY="189" android:scaleX="1.07" android:scaleY="1.07">
+        <path
+            android:fillColor="?attr/orionCover"
+            android:strokeColor="?attr/orionStar"
+            android:strokeWidth="2"
+            android:pathData="M-110,8L-91,-48Q-39,-59 0,-34Q39,-59 91,-48L110,8Q53,3 13,22Q0,31 -13,22Q-53,3 -110,8Z" />
+        <group android:scaleX="-1">
+            <path
+                android:fillColor="?attr/orionPage"
+                android:strokeColor="?attr/orionCover"
+                android:strokeWidth="1.5"
+                android:pathData="M0,15Q42,-2 103,2L88,-51Q28,-58 0,-33Z" />
+            <path
+                android:fillColor="?attr/orionPage"
+                android:strokeColor="?attr/orionCover"
+                android:strokeWidth="1.4"
+                android:pathData="M0,12Q54,-10 101,-3L84,-54Q36,-61 0,-33Z" />
+            <path
+                android:fillColor="?attr/orionPage"
+                android:strokeColor="?attr/orionCover"
+                android:strokeWidth="1.7"
+                android:pathData="M0,11Q43,-14 95,-8L80,-57Q27,-65 0,-33Z" />
+            <path
+                android:fillColor="?attr/orionCover"
+                android:fillAlpha="0.14"
+                android:pathData="M0,10Q3,-12 23,-48Q12,-44 0,-33Z" />
+            <path
+                android:strokeColor="?attr/orionCover"
+                android:strokeAlpha="0.42"
+                android:strokeWidth="1.2"
+                android:pathData="M13,-29Q40,-47 73,-45 M14,-22Q40,-41 75,-38 M15,-15Q40,-35 77,-31 M16,-8Q40,-29 79,-24" />
+        </group>
+        <group android:scaleX="1">
+            <path
+                android:fillColor="?attr/orionPage"
+                android:strokeColor="?attr/orionCover"
+                android:strokeWidth="1.5"
+                android:pathData="M0,15Q42,-2 103,2L88,-51Q28,-58 0,-33Z" />
+            <path
+                android:fillColor="?attr/orionPage"
+                android:strokeColor="?attr/orionCover"
+                android:strokeWidth="1.4"
+                android:pathData="M0,12Q54,-10 101,-3L84,-54Q36,-61 0,-33Z" />
+            <path
+                android:fillColor="?attr/orionPage"
+                android:strokeColor="?attr/orionCover"
+                android:strokeWidth="1.7"
+                android:pathData="M0,11Q43,-14 95,-8L80,-57Q27,-65 0,-33Z" />
+            <path
+                android:fillColor="?attr/orionCover"
+                android:fillAlpha="0.14"
+                android:pathData="M0,10Q3,-12 23,-48Q12,-44 0,-33Z" />
+            <path
+                android:strokeColor="?attr/orionCover"
+                android:strokeAlpha="0.42"
+                android:strokeWidth="1.2"
+                android:pathData="M13,-29Q40,-47 73,-45 M14,-22Q40,-41 75,-38 M15,-15Q40,-35 77,-31 M16,-8Q40,-29 79,-24" />
+        </group>
+        <path
+            android:fillColor="?attr/orionGold"
+            android:pathData="M44,-58Q50,-59 57,-59L63,-32L55,-36L50,-30Z" />
+    </group>
+</vector>

@@ -7,6 +7,13 @@
 
     <include layout="@layout/file_search_status" />
 
+    <ViewStub
+        android:id="@+id/history_empty"
+        android:inflatedId="@id/history_empty"
+        android:layout="@layout/history_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
     <ListView
         android:id="@+id/list"
         android:layout_width="match_parent"

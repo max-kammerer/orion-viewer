@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <attr name="orionSkyBackground" format="reference" />
+    <attr name="orionStar" format="color" />
+    <attr name="orionGold" format="color" />
+    <attr name="orionPage" format="color" />
+    <attr name="orionCover" format="color" />
     <attr name="readerActionStyle" format="reference" />
     <attr name="readerGroupedActionStyle" format="reference" />
     <attr name="readerPanelBorder" format="color" />
@@ -83,6 +88,11 @@
     </style>
 
     <style name="Theme.Orion.EInk" parent="Theme.Orion.BasePaper">
+        <item name="orionSkyBackground">@color/white</item>
+        <item name="orionStar">@color/black</item>
+        <item name="orionGold">@color/black</item>
+        <item name="orionPage">@color/white</item>
+        <item name="orionCover">@color/black</item>
         <item name="android:windowBackground">@color/white</item>
         <item name="android:colorBackground">@color/white</item>
         <item name="android:textColorPrimary">@color/black</item>

@@ -149,6 +149,11 @@
     </style>
 
     <style name="Theme.Orion.BaseDark" parent="Theme.AppCompat.NoActionBar">
+        <item name="orionSkyBackground">@drawable/orion_sky_dark</item>
+        <item name="orionStar">#CFEBFF</item>
+        <item name="orionGold">#FFCC88</item>
+        <item name="orionPage">#CFE9FF</item>
+        <item name="orionCover">#162F52</item>
         <item name="readerPageSliderStyle">?attr/seekBarStyle</item>
         <item name="readerActionStyle">@style/ReaderAction.Legacy</item>
         <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped.Legacy</item>
@@ -187,6 +192,11 @@
     <bool name="legacy_light_system_bars">false</bool>
 
     <style name="Theme.Orion.BaseLight" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="orionSkyBackground">@drawable/orion_sky_light</item>
+        <item name="orionStar">#225D99</item>
+        <item name="orionGold">#B16B26</item>
+        <item name="orionPage">#FFFFFF</item>
+        <item name="orionCover">#234E80</item>
         <item name="android:windowLightStatusBar">@bool/legacy_light_system_bars</item>
         <item name="android:windowLightNavigationBar">@bool/legacy_light_system_bars</item>
         <item name="readerPageSliderStyle">?attr/seekBarStyle</item>

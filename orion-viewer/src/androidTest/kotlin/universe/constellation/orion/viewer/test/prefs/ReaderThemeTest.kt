@@ -134,6 +134,27 @@ class ReaderThemeTest {
     }
 
     @Test
+    fun legacyThemesShareOrionArtworkWithPaperAndGraphite() {
+        val attributes = intArrayOf(R.attr.orionSkyBackground, R.attr.orionStar, R.attr.orionGold, R.attr.orionPage, R.attr.orionCover)
+        fun palette(name: String): List<Int> {
+            val theme = applicationThemeId(name, Configuration.UI_MODE_NIGHT_NO, false)
+            val context = ContextThemeWrapper(inst.targetContext, theme)
+            return attributes.map { attr ->
+                val value = TypedValue()
+                assertTrue(name, context.theme.resolveAttribute(attr, value, true))
+                if (attr == R.attr.orionSkyBackground) value.resourceId else value.data
+            }
+        }
+        val light = palette("PAPER")
+        val dark = palette("GRAPHITE")
+        assertTrue(light != dark)
+        assertEquals(light, palette("LIGHT"))
+        assertEquals(light, palette("ANDROID_LIGHT"))
+        assertEquals(dark, palette("DARK"))
+        assertEquals(dark, palette("ANDROID_DARK"))
+    }
+
+    @Test
     fun automaticThemesFollowOnlyTheirSelectedMode() {
         val day = Configuration.UI_MODE_TYPE_NORMAL or Configuration.UI_MODE_NIGHT_NO
         val night = Configuration.UI_MODE_TYPE_NORMAL or Configuration.UI_MODE_NIGHT_YES
