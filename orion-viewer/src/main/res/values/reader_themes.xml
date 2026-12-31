@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <attr name="readerActionStyle" format="reference" />
-    <attr name="readerBottomActionStyle" format="reference" />
+    <attr name="readerGroupedActionStyle" format="reference" />
     <attr name="readerPanelBorder" format="color" />
     <attr name="readerPageSliderStyle" format="reference" />
 
@@ -10,6 +10,13 @@
         <item name="android:maxHeight">6dp</item>
         <item name="android:progressDrawable">@drawable/ink_page_track</item>
         <item name="android:thumb">@drawable/ink_page_thumb</item>
+    </style>
+
+    <style name="ReaderPageLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">?attr/newMenuTint</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
     <style name="ReaderAction">
@@ -22,15 +29,28 @@
     </style>
 
     <!-- The row wraps at 64dp per action. Equal weights share any shortage on narrow screens. -->
-    <style name="ReaderAction.Bottom">
+    <style name="ReaderAction.Grouped">
         <item name="android:layout_width">64dp</item>
         <item name="android:layout_weight">1</item>
         <item name="android:padding">10dp</item>
     </style>
 
-    <style name="Theme.Orion.Graphite" parent="Theme.Orion.Dark.NoActionBar">
+    <!-- Preserve the legacy 32dp icons inside the same 48dp touch targets. -->
+    <style name="ReaderAction.Legacy">
+        <item name="android:padding">6dp</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <style name="ReaderAction.Grouped.Legacy">
+        <item name="android:padding">6dp</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <style name="Theme.Orion.Graphite" parent="Theme.Orion.BaseDark">
         <item name="android:windowBackground">#171D24</item>
         <item name="android:colorBackground">#171D24</item>
+        <item name="colorBackgroundFloating">#25313E</item>
+        <item name="colorButtonNormal">#354557</item>
         <item name="colorPrimary">#202A35</item>
         <item name="colorPrimaryDark">#202A35</item>
         <item name="colorAccent">#9ACCFF</item>
@@ -40,10 +60,10 @@
         <item name="newMenuTint">?attr/colorControlNormal</item>
         <item name="readerPanelBorder">#425163</item>
         <item name="readerActionStyle">@style/ReaderAction</item>
-        <item name="readerBottomActionStyle">@style/ReaderAction.Bottom</item>
+        <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped</item>
     </style>
 
-    <style name="Theme.Orion.Paper" parent="Theme.Orion.Light.NoActionBar">
+    <style name="Theme.Orion.BasePaper" parent="Theme.Orion.BaseLight">
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowBackground">#FCFCFC</item>
@@ -54,10 +74,15 @@
         <item name="navIconTint">?attr/colorControlNormal</item>
         <item name="readerPanelBorder">#CFDAE5</item>
         <item name="readerActionStyle">@style/ReaderAction</item>
-        <item name="readerBottomActionStyle">@style/ReaderAction.Bottom</item>
+        <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped</item>
     </style>
 
-    <style name="Theme.Orion.EInk" parent="Theme.Orion.Paper">
+    <style name="Theme.Orion.Paper" parent="Theme.Orion.BasePaper">
+        <item name="colorBackgroundFloating">#F7F9FC</item>
+        <item name="colorButtonNormal">#DFE8F1</item>
+    </style>
+
+    <style name="Theme.Orion.EInk" parent="Theme.Orion.BasePaper">
         <item name="android:windowBackground">@color/white</item>
         <item name="android:colorBackground">@color/white</item>
         <item name="android:textColorPrimary">@color/black</item>

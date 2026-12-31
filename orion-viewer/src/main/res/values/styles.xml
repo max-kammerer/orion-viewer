@@ -21,7 +21,11 @@
         <item name="drawableTint">?attr/navIconTint</item>
     </style>
 
-    <!-- The buttons of the option dialog panel: borderless, unlike the dialog's own controls. -->
+    <style name="SearchDialog" parent="ThemeOverlay.AppCompat.Dialog">
+        <item name="android:windowBackground">?attr/colorBackgroundFloating</item>
+    </style>
+
+    <!-- Borderless buttons in the search bar and option dialog panel. -->
     <style name="Viewer_Dialog_Panel_Icon">
         <item name="android:layout_width">48dp</item>
         <item name="android:layout_height">48dp</item>
@@ -126,17 +130,17 @@
         <item name="navigationViewStyle">@style/OrionNavigation</item>
     </style>
 
-    <style name="Theme.Orion.Dark.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+    <style name="Theme.Orion.BaseDark" parent="Theme.AppCompat.NoActionBar">
         <item name="readerPageSliderStyle">?attr/seekBarStyle</item>
-        <item name="readerActionStyle">@style/New_Viewer_Menu_Item</item>
-        <item name="readerBottomActionStyle">@style/New_Viewer_Menu_Item</item>
+        <item name="readerActionStyle">@style/ReaderAction.Legacy</item>
+        <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped.Legacy</item>
         <item name="android:fitsSystemWindows">true</item>
-        <item name="navIconTint">@color/toolbar_icon_tint_ligth</item>
+        <item name="navIconTint">?attr/colorAccent</item>
         <item name="appIconTint">?attr/navIconTint</item>
         <item name="menuIconTint">?attr/navIconTint</item>
 
-        <item name="newMenuTint">@color/white</item>
-        <item name="newMenuBackground">@color/orion_blue</item>
+        <item name="newMenuTint">?attr/navIconTint</item>
+        <item name="newMenuBackground">?attr/colorPrimary</item>
 
         <item name="folderFace">#263545</item>
         <item name="folderEdge">#C2D3E5</item>
@@ -161,10 +165,15 @@
         <item name="comicRed">#EF525C</item>
     </style>
 
-    <style name="Theme.Orion.Light.NoActionBar" parent="Theme.AppCompat.Light.NoActionBar">
+    <!-- Older Android versions draw their own dark system bars over the legacy light theme. -->
+    <bool name="legacy_light_system_bars">false</bool>
+
+    <style name="Theme.Orion.BaseLight" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">@bool/legacy_light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/legacy_light_system_bars</item>
         <item name="readerPageSliderStyle">?attr/seekBarStyle</item>
-        <item name="readerActionStyle">@style/New_Viewer_Menu_Item</item>
-        <item name="readerBottomActionStyle">@style/New_Viewer_Menu_Item</item>
+        <item name="readerActionStyle">@style/ReaderAction.Legacy</item>
+        <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped.Legacy</item>
         <item name="android:fitsSystemWindows">true</item>
         <item name="navIconTint">@color/toolbar_icon_tint</item>
         <item name="appIconTint">?attr/navIconTint</item>
@@ -196,20 +205,24 @@
         <item name="comicRed">#EF525C</item>
     </style>
 
-    <style name="Theme.Orion.Android.Dark.NoActionBar" parent="Theme.Orion.Dark.NoActionBar">
-        <item name="android:fitsSystemWindows">true</item>
-        <item name="navIconTint">?attr/colorControlNormal</item>
-
-        <item name="newMenuTint">?attr/navIconTint</item>
-        <item name="newMenuBackground">?attr/colorPrimary</item>
+    <style name="Theme.Orion.Dark.NoActionBar" parent="Theme.Orion.BaseDark">
+        <item name="newMenuBackground">#375979</item>
+        <item name="newMenuTint">#F8FBFF</item>
+        <item name="colorAccent">#96D8FF</item>
     </style>
 
-    <style name="Theme.Orion.Android.Light.NoActionBar" parent="Theme.Orion.Light.NoActionBar">
-        <item name="android:fitsSystemWindows">true</item>
-        <item name="navIconTint">?attr/colorControlNormal</item>
+    <style name="Theme.Orion.Light.NoActionBar" parent="Theme.Orion.BaseLight">
+        <item name="newMenuBackground">#EAF1F9</item>
+        <item name="newMenuTint">#26496F</item>
+        <item name="colorAccent">#2168A7</item>
+    </style>
 
-        <item name="newMenuTint">?attr/navIconTint</item>
-        <item name="newMenuBackground">?attr/colorPrimary</item>
+    <style name="Theme.Orion.Android.Dark.NoActionBar" parent="Theme.Orion.BaseDark">
+        <item name="navIconTint">?attr/colorControlNormal</item>
+    </style>
+
+    <style name="Theme.Orion.Android.Light.NoActionBar" parent="Theme.Orion.BaseLight">
+        <item name="navIconTint">?attr/colorControlNormal</item>
     </style>
 
 </resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- With edge-to-edge the light window background shows through the system bars. -->
+    <bool name="legacy_light_system_bars">true</bool>
+</resources>
