@@ -75,7 +75,7 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
             }
         val storages = requireContext().describeStorages()
         val startFolder = getStartFolder(storages)
-        adapter = FileChooserAdapter(requireActivity(), startFolder, myActivity.fileNameFilter)
+        adapter = FileChooserAdapter(myActivity, startFolder, myActivity.fileNameFilter, myActivity.fileIcons)
         listView.adapter = adapter
         view.findViewById<View>(R.id.folder_up).setOnClickListener {
             adapter.currentFolder.parentFile?.let { changeFolder(it) }

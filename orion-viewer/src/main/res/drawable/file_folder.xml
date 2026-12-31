@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:fillColor="?attr/folderFace"
+        android:strokeColor="?attr/folderEdge"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M2.5 8 Q2.5 5.5 5 5.5 H12 L15.5 9 H27 Q29.5 9 29.5 11.5 V24 Q29.5 26.5 27 26.5 H5 Q2.5 26.5 2.5 24 Z" />
+    <path
+        android:strokeColor="?attr/folderBookBlue"
+        android:strokeWidth="3.1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M8.8 14.5 V21.5" />
+    <path
+        android:strokeColor="?attr/folderBookGold"
+        android:strokeWidth="3.1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14.4 12.9 V21.5" />
+    <path
+        android:strokeColor="?attr/folderBookPurple"
+        android:strokeWidth="3.1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20 14 L23 21.5" />
+</vector>

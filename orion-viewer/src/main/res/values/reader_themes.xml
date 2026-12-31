@@ -68,5 +68,27 @@
         <item name="colorControlNormal">@color/black</item>
         <item name="readerPanelBorder">@color/black</item>
         <item name="readerPageSliderStyle">@style/InkPageSlider</item>
+
+        <item name="folderFace">#FFFFFF</item>
+        <item name="folderEdge">#000000</item>
+        <item name="folderBookBlue">#000000</item>
+        <item name="folderBookGold">#000000</item>
+        <item name="folderBookPurple">#000000</item>
+        <item name="filePaper">#FFFFFF</item>
+        <item name="filePaperEdge">#000000</item>
+        <item name="filePaperFold">#000000</item>
+        <item name="fileRed">#000000</item>
+        <item name="fileBlue">#000000</item>
+        <item name="fileBlueFold">#FFFFFF</item>
+        <item name="filePurple">#000000</item>
+        <item name="filePurpleFold">#FFFFFF</item>
+        <item name="fileLabel">#FFFFFF</item>
+        <item name="fileLabelEdge">#000000</item>
+        <item name="comicEdge">#000000</item>
+        <item name="comicYellow">#FFFFFF</item>
+        <item name="comicOrange">#FFFFFF</item>
+        <item name="comicBlue">#FFFFFF</item>
+        <item name="comicGreen">#FFFFFF</item>
+        <item name="comicRed">#FFFFFF</item>
     </style>
 </resources>

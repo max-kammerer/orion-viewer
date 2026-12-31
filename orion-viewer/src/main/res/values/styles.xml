@@ -137,6 +137,28 @@
 
         <item name="newMenuTint">@color/white</item>
         <item name="newMenuBackground">@color/orion_blue</item>
+
+        <item name="folderFace">#263545</item>
+        <item name="folderEdge">#C2D3E5</item>
+        <item name="folderBookBlue">#92C6FF</item>
+        <item name="folderBookGold">#F4BD64</item>
+        <item name="folderBookPurple">#BAA3F2</item>
+        <item name="filePaper">#FFF7F5</item>
+        <item name="filePaperEdge">#FFFFFF</item>
+        <item name="filePaperFold">#F8B5B6</item>
+        <item name="fileRed">#D12D37</item>
+        <item name="fileBlue">#417DBF</item>
+        <item name="fileBlueFold">#A2D2FF</item>
+        <item name="filePurple">#9971E7</item>
+        <item name="filePurpleFold">#4D3288</item>
+        <item name="fileLabel">#FFCA55</item>
+        <item name="fileLabelEdge">#00000000</item>
+        <item name="comicEdge">#172331</item>
+        <item name="comicYellow">#FFD25D</item>
+        <item name="comicOrange">#F18746</item>
+        <item name="comicBlue">#4D96E6</item>
+        <item name="comicGreen">#51C991</item>
+        <item name="comicRed">#EF525C</item>
     </style>
 
     <style name="Theme.Orion.Light.NoActionBar" parent="Theme.AppCompat.Light.NoActionBar">
@@ -150,6 +172,28 @@
 
         <item name="newMenuTint">?attr/navIconTint</item>
         <item name="newMenuBackground">?attr/colorPrimary</item>
+
+        <item name="folderFace">#F0F6FF</item>
+        <item name="folderEdge">#37536E</item>
+        <item name="folderBookBlue">#3A7ABC</item>
+        <item name="folderBookGold">#D18922</item>
+        <item name="folderBookPurple">#8559BD</item>
+        <item name="filePaper">#FFF7F5</item>
+        <item name="filePaperEdge">#D12D37</item>
+        <item name="filePaperFold">#F8B5B6</item>
+        <item name="fileRed">#D12D37</item>
+        <item name="fileBlue">#306CB5</item>
+        <item name="fileBlueFold">#A2D2FF</item>
+        <item name="filePurple">#784AC5</item>
+        <item name="filePurpleFold">#4D3288</item>
+        <item name="fileLabel">#FFCA55</item>
+        <item name="fileLabelEdge">#00000000</item>
+        <item name="comicEdge">#263747</item>
+        <item name="comicYellow">#FFD25D</item>
+        <item name="comicOrange">#F18746</item>
+        <item name="comicBlue">#4D96E6</item>
+        <item name="comicGreen">#51C991</item>
+        <item name="comicRed">#EF525C</item>
     </style>
 
     <style name="Theme.Orion.Android.Dark.NoActionBar" parent="Theme.Orion.Dark.NoActionBar">
