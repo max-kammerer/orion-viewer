@@ -56,6 +56,37 @@ class RecentBooksTest {
     }
 
     @Test
+    fun emptyHistoryStaysEmptyAfterRemovingTheLastBookAndReloading() {
+        val books = recentBooks()
+        assertTrue(books.entries.isEmpty())
+
+        val info = book("only.pdf")
+        books.opened(info)
+        books.remove(books.entries.single())
+        info.pageNumber = 1
+        books.updatePosition(info)
+
+        assertTrue(books.entries.isEmpty())
+        assertFalse(history.contains("recent_0"))
+        assertFalse(history.contains("recent_progress_only.pdf"))
+        assertTrue(recentBooks().entries.isEmpty())
+    }
+
+    @Test
+    fun zeroLimitFallsBackToDefaultWithoutClearingHistory() {
+        val books = recentBooks()
+        books.opened(book("oldest.pdf"))
+        prefs.edit().putString(GlobalOptions.HISTORY_LIMIT, "0").apply()
+        books.applyLimit()
+        assertEquals("oldest.pdf", books.entries.single().path)
+
+        repeat(GlobalOptions.DEFAULT_HISTORY_LIMIT) { books.opened(book("$it.pdf")) }
+        val restored = recentBooks().entries
+        assertEquals(GlobalOptions.DEFAULT_HISTORY_LIMIT, restored.size)
+        assertEquals("0.pdf", restored.last().path)
+    }
+
+    @Test
     fun legacyPathsAndUnreadableDetailsStillOpen() {
         val path = "/books/test.pdf"
         prefs.edit().putString("recent_0", path).apply()
