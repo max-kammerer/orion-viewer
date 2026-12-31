@@ -11,6 +11,11 @@
     <dimen name="text_size_medium">16sp</dimen>
     <dimen name="text_size_large">18sp</dimen>
 
+    <!-- The drawer handles the bars itself. Its rows must keep their own padding. -->
+    <style name="FileDrawerTheme" parent="">
+        <item name="android:fitsSystemWindows">false</item>
+    </style>
+
     <style name="FileManagerPopup" parent="Widget.AppCompat.PopupMenu">
         <item name="android:popupBackground">?attr/colorBackgroundFloating</item>
     </style>

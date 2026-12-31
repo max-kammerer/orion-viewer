@@ -16,6 +16,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.GravityCompat
+import androidx.core.view.MenuItemCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
@@ -56,6 +57,7 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
     private lateinit var drawerLayoutListener: ActionBarDrawerToggle
 
     private lateinit var navView: NavigationView
+    private var locationsExpanded = false
 
     internal lateinit var controls: FileListControls
         private set
@@ -88,7 +90,7 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
 
         permissionSource = savedInstanceState?.getString(PERMISSION_SOURCE)
         initFileManager()
-        initDrawer()
+        initDrawer(savedInstanceState?.getBoolean(LOCATIONS_EXPANDED) == true)
         controls = FileListControls(this, drawerLayoutListener, savedInstanceState)
         //a recreation shows the dialog again, but it's the same sight of it
         showPermissionRequestDialog(isNewSight = savedInstanceState == null)
@@ -96,7 +98,7 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
         onNewIntent(intent)
     }
 
-    private fun initDrawer() {
+    private fun initDrawer(expandLocations: Boolean) {
         supportActionBar?.setHomeButtonEnabled(true)
 
         drawerLayout = findViewById(R.id.drawer_layout)
@@ -126,26 +128,13 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
                 }
             })
         }
-        val locations = menu.findItem(R.id.nav_locations)
-        for (storage in this.describeStorages()) {
-            val folder = storage.file
-            val subMenu = locations.subMenu!!//.addSubMenu(storage.description)
-            addFolderItem(
-                subMenu,
-                storage.description,
-                folder,
-                storage.icon
-            )
-            for (subFolder in storage.folders) {
-                if (!subFolder.file.exists()) continue
-                addFolderItem(
-                    subMenu,
-                    subFolder.description,
-                    subFolder.file,
-                    subFolder.icon
-                )
-            }
+        val open = menu.findItem(R.id.nav_open).subMenu!!
+        open.findItem(R.id.nav_locations).setOnMenuItemClickListener {
+            // NavigationView suspends menu updates while dispatching a click.
+            navView.post { setLocationsExpanded(open, !locationsExpanded) }
+            true
         }
+        setLocationsExpanded(open, expandLocations)
         menu.findItem(R.id.nav_system_select)?.setVisible(enableSystemOptionAction && isAtLeastKitkat())
         menu.findItem(R.id.nav_permissions)?.setVisible(!hasReadStoragePermission(this))
         menu.findItem(R.id.nav_export_settings)?.setVisible(settingsTransfer.isAvailable)
@@ -154,21 +143,34 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
         drawerLayoutListener.syncState()
     }
 
-    private fun addFolderItem(
-        menu: SubMenu,
-        name: String,
-        folder: File,
-        icon: Int
-    ): MenuItem {
-        val item = menu.add(0, R.id.nav_locations, Menu.NONE, name)
-        item.setIcon(getVectorDrawable(icon))
+    private fun setLocationsExpanded(open: SubMenu, expanded: Boolean) {
+        locationsExpanded = expanded
+        val toggle = open.findItem(R.id.nav_locations)
+        toggle.actionView?.rotation = if (expanded) 180f else 0f
+        val action = if (expanded) R.string.file_manager_collapse_locations else R.string.file_manager_expand_locations
+        MenuItemCompat.setContentDescription(toggle, getString(action))
+        if (!expanded) {
+            open.removeGroup(R.id.nav_locations)
+            return
+        }
+
+        for (storage in describeStorages()) {
+            addFolderItem(open, storage)
+            for (folder in storage.folders) {
+                if (folder.file.isDirectory) addFolderItem(open, folder)
+            }
+        }
+    }
+
+    private fun addFolderItem(menu: SubMenu, folder: Folder) {
+        val item = menu.add(R.id.nav_locations, Menu.NONE, Menu.NONE, folder.description)
+        item.setIcon(getVectorDrawable(folder.icon))
         item.setOnMenuItemClickListener {
             analytics.action("folderNavMenu")
             drawerLayout.closeDrawer(GravityCompat.START)
-            showFolder(folder)
+            showFolder(folder.file)
             true
         }
-        return item
     }
 
     internal fun showFolder(folder: File, scrollTo: File? = null) {
@@ -206,6 +208,7 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         controls.save(outState)
+        outState.putBoolean(LOCATIONS_EXPANDED, locationsExpanded)
         outState.putString(PERMISSION_SOURCE, permissionSource)
     }
 
@@ -331,6 +334,7 @@ abstract class OrionFileManagerActivityBase @JvmOverloads constructor(
     companion object {
         const val DONT_OPEN_RECENT_FILE = "DONT_OPEN_RECENT_FILE"
         const val SYSTEM_FILE_MANAGER = "SYSTEM_FILE_MANAGER"
+        private const val LOCATIONS_EXPANDED = "locations_expanded"
         private const val PERMISSION_SOURCE = "PERMISSION_SOURCE"
     }
 }
