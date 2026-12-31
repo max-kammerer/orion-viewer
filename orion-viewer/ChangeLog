@@ -1,7 +1,15 @@
-===== 0.98.0 (Dec 31, 2026) =====
-* Tap the sun or moon in the reading menu to switch between day and night modes
+===== Unreleased =====
+* Added Dark, Light and high-contrast E-Ink themes. Dark is the new default, and existing theme choices are preserved
+* The app theme can follow the system or switch with the day and night reading modes
+* The reading menu has larger touch targets and a wider page slider. Tap the outlined page number to jump to a page
+* Tap the sun to switch to day mode or the moon to switch to night mode
 * Choose text and page colors for each mode. New books inherit both palettes, and you can customize either one in book settings
 * Set a background color around pages for each mode or let it follow the book colors
+* History and Folders now show reading progress and the date you last opened each book. The Folders tab also lists file formats and sizes
+* Search by name in History and Folders. Each tab remembers its own sort order (issue #79)
+* Long-press a book in History or tap ⋮ to show it in its folder, view file details or remove it from History
+* File details explain when a book is missing, access is denied or a temporary copy is no longer available
+* Updated file and folder icons, classic reading menus and dialog colors
 * Book settings now preview how taps move through a zoomed page and what happens at the edges
 * Full-screen reading uses the space around camera cutouts while keeping menu controls and status bar text visible
 * Fixed a crash when the page map was too small to show the position marker
