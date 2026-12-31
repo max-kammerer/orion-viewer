@@ -129,7 +129,7 @@
     <style name="Theme.Orion.Dark.NoActionBar" parent="Theme.AppCompat.NoActionBar">
         <item name="readerPageSliderStyle">?attr/seekBarStyle</item>
         <item name="readerActionStyle">@style/New_Viewer_Menu_Item</item>
-        <item name="readerGroupedActionStyle">@style/New_Viewer_Menu_Item</item>
+        <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped.Legacy</item>
         <item name="android:fitsSystemWindows">true</item>
         <item name="navIconTint">@color/toolbar_icon_tint_ligth</item>
         <item name="appIconTint">?attr/navIconTint</item>
@@ -164,7 +164,7 @@
     <style name="Theme.Orion.Light.NoActionBar" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="readerPageSliderStyle">?attr/seekBarStyle</item>
         <item name="readerActionStyle">@style/New_Viewer_Menu_Item</item>
-        <item name="readerGroupedActionStyle">@style/New_Viewer_Menu_Item</item>
+        <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped.Legacy</item>
         <item name="android:fitsSystemWindows">true</item>
         <item name="navIconTint">@color/toolbar_icon_tint</item>
         <item name="appIconTint">?attr/navIconTint</item>

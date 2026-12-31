@@ -18,13 +18,21 @@ import universe.constellation.orion.viewer.prefs.applicationThemeId
 import kotlin.math.roundToInt
 
 class ReaderThemeTest {
+    private val inst = InstrumentationRegistry.getInstrumentation()
+    private fun px(dp: Int) = (dp * inst.targetContext.resources.displayMetrics.density).roundToInt()
+
+    private fun forEachReaderMenu(check: (View) -> Unit) {
+        inst.runOnMainSync {
+            for (theme in listOf("GRAPHITE", "PAPER", "E_INK", "DARK", "LIGHT", "ANDROID_DARK", "ANDROID_LIGHT")) {
+                val context = ContextThemeWrapper(inst.targetContext, applicationThemeId(theme, Configuration.UI_MODE_NIGHT_NO, false))
+                check(LayoutInflater.from(context).inflate(R.layout.new_menu, null))
+            }
+        }
+    }
+
     @Test
     fun topActionsLeaveSpaceAfterExitAndFitBesideCutouts() {
-        val inst = InstrumentationRegistry.getInstrumentation()
-        val context = ContextThemeWrapper(inst.targetContext, R.style.Theme_Orion_Graphite)
-        fun px(dp: Int) = (dp * context.resources.displayMetrics.density).roundToInt()
-        inst.runOnMainSync {
-            val menu = LayoutInflater.from(context).inflate(R.layout.new_menu, null)
+        forEachReaderMenu { menu ->
             val top = menu.findViewById<ViewGroup>(R.id.menu_top_actions)
             val exit = top.findViewById<View>(R.id.exit_menu_item)
             val group = top.findViewById<LinearLayout>(R.id.menu_top_group)
@@ -43,7 +51,8 @@ class ReaderThemeTest {
                 top.offsetDescendantRectToMyCoords(group, bounds)
                 assertTrue(bounds.left >= exit.right + px(16))
                 assertEquals(top.width - top.paddingRight, bounds.right)
-                val available = bounds.right - exit.right - px(16)
+                val exitMargin = (exit.layoutParams as ViewGroup.MarginLayoutParams).rightMargin
+                val available = bounds.right - exit.right - exitMargin - px(16)
                 assertEquals(minOf(available, px(64) * 5), group.width)
                 for (i in 0 until group.childCount) {
                     assertEquals(group.width / 5.0, group.getChildAt(i).width.toDouble(), 1.0)
@@ -56,11 +65,7 @@ class ReaderThemeTest {
 
     @Test
     fun bottomActionsShrinkTogetherAndStayCenteredOnWideScreens() {
-        val inst = InstrumentationRegistry.getInstrumentation()
-        val context = ContextThemeWrapper(inst.targetContext, R.style.Theme_Orion_Paper)
-        fun px(dp: Int) = (dp * context.resources.displayMetrics.density).roundToInt()
-        inst.runOnMainSync {
-            val menu = LayoutInflater.from(context).inflate(R.layout.new_menu, null)
+        forEachReaderMenu { menu ->
             val panel = menu.findViewById<LinearLayout>(R.id.menu_botton_actions_all)
             val row = menu.findViewById<LinearLayout>(R.id.menu_botton_actions)
             assertEquals(7, row.childCount)
