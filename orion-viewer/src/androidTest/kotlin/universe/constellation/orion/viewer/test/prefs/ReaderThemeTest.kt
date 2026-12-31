@@ -7,7 +7,9 @@ import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
+import androidx.core.view.descendants
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -21,11 +23,11 @@ class ReaderThemeTest {
     private val inst = InstrumentationRegistry.getInstrumentation()
     private fun px(dp: Int) = (dp * inst.targetContext.resources.displayMetrics.density).roundToInt()
 
-    private fun forEachReaderMenu(check: (View) -> Unit) {
+    private fun forEachReaderMenu(check: (ViewGroup) -> Unit) {
         inst.runOnMainSync {
             for (theme in listOf("GRAPHITE", "PAPER", "E_INK", "DARK", "LIGHT", "ANDROID_DARK", "ANDROID_LIGHT")) {
                 val context = ContextThemeWrapper(inst.targetContext, applicationThemeId(theme, Configuration.UI_MODE_NIGHT_NO, false))
-                check(LayoutInflater.from(context).inflate(R.layout.new_menu, null))
+                check(LayoutInflater.from(context).inflate(R.layout.new_menu, null) as ViewGroup)
             }
         }
     }
@@ -51,13 +53,13 @@ class ReaderThemeTest {
                 top.offsetDescendantRectToMyCoords(group, bounds)
                 assertTrue(bounds.left >= exit.right + px(16))
                 assertEquals(top.width - top.paddingRight, bounds.right)
-                val exitMargin = (exit.layoutParams as ViewGroup.MarginLayoutParams).rightMargin
-                val available = bounds.right - exit.right - exitMargin - px(16)
+                val available = bounds.right - exit.right - px(16)
                 assertEquals(minOf(available, px(64) * 5), group.width)
                 for (i in 0 until group.childCount) {
                     assertEquals(group.width / 5.0, group.getChildAt(i).width.toDouble(), 1.0)
                 }
-                assertEquals(px(width), extra.right)
+                assertEquals(px(width) - px(4), extra.right)
+                assertEquals(top.bottom + px(4), extra.top)
                 for (i in 0 until extra.childCount) assertEquals(px(64), extra.getChildAt(i).width)
             }
         }
@@ -69,12 +71,15 @@ class ReaderThemeTest {
             val panel = menu.findViewById<LinearLayout>(R.id.menu_botton_actions_all)
             val row = menu.findViewById<LinearLayout>(R.id.menu_botton_actions)
             assertEquals(7, row.childCount)
-            for ((width, height) in listOf(320 to 640, 800 to 360, 400 to 800)) {
+            for ((width, height) in listOf(320 to 426, 320 to 480, 800 to 360, 400 to 800)) {
                 menu.measure(
                     View.MeasureSpec.makeMeasureSpec(px(width), View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(px(height), View.MeasureSpec.EXACTLY)
                 )
                 menu.layout(0, 0, px(width), px(height))
+                for (button in menu.descendants.filterIsInstance<ImageView>()) {
+                    assertEquals(menu.resources.getResourceEntryName(button.id), px(48), button.height)
+                }
                 assertEquals(px(width), panel.width)
                 assertEquals(minOf(panel.width, px(64) * row.childCount), row.width)
                 assertEquals((panel.width - row.width) / 2, row.left)

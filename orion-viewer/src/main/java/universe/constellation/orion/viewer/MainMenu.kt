@@ -17,7 +17,6 @@ import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.children
 import androidx.core.view.descendants
-import androidx.core.view.updateLayoutParams
 import androidx.core.widget.ImageViewCompat
 import com.google.android.material.color.MaterialColors
 import universe.constellation.orion.viewer.view.CutoutPadding
@@ -52,7 +51,9 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
 
         val border = TypedValue()
         val compact = activity.theme.resolveAttribute(R.attr.readerPanelBorder, border, true)
-        if (compact) setupCompactMenu(border.data)
+        val iconColor = MaterialColors.getColor(mainMenu, R.attr.newMenuTint)
+        setupOverflowMenu(if (compact) border.data else null, iconColor)
+        if (compact) setupCompactNavigation(border.data, iconColor)
 
         //plain click listeners: a ClickableSpan needs LinkMovementMethod, which makes the view
         //focusable, and on Android 7 taking focus before the first layout crashes in the method
@@ -69,28 +70,20 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
         initPageNavControls(activity, pageSeeker, minus, plus, curPage, PageNumbering::sheetLabel)
     }
 
-    private fun setupCompactMenu(border: Int) {
+    private fun setupOverflowMenu(border: Int?, iconColor: Int) {
         val ink = activity.globalOptions.applicationTheme == "E_INK"
         val panelColor = MaterialColors.getColor(mainMenu, R.attr.newMenuBackground)
-        val iconColor = MaterialColors.getColor(mainMenu, R.attr.newMenuTint)
-        val gap = activity.dpToPixels(4f)
-        val stroke = activity.dpToPixels(1f)
-        topExtraPanel.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-            topMargin = gap
-            rightMargin = gap
-        }
         ViewCompat.setBackground(topExtraPanel, GradientDrawable().apply {
             setColor(panelColor)
-            setStroke(stroke, border)
+            setStroke(activity.dpToPixels(1f), border ?: MaterialColors.layer(panelColor, iconColor, 0.22f))
             if (!ink) cornerRadius = activity.dpToPixels(12f).toFloat()
         })
-        topExtraPanel.setPadding(gap, 0, gap, 0)
         if (!ink) ViewCompat.setElevation(topExtraPanel, activity.dpToPixels(4f).toFloat())
 
         val more = mainMenu.findViewById<ImageView>(R.id.more_menu_item)
         val selected = intArrayOf(android.R.attr.state_selected)
         val normal = intArrayOf()
-        val accent = MaterialColors.getColor(mainMenu, R.attr.colorAccent)
+        val accent = if (border == null) iconColor else MaterialColors.getColor(mainMenu, R.attr.colorAccent)
         val highlight = GradientDrawable().apply {
             if (!ink) cornerRadius = activity.dpToPixels(24f).toFloat()
             setColor(if (ink) iconColor else MaterialColors.layer(panelColor, accent, 0.12f))
@@ -102,12 +95,14 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
         ImageViewCompat.setImageTintList(more, ColorStateList(
             arrayOf(selected, normal), intArrayOf(if (ink) panelColor else accent, iconColor)
         ))
+    }
 
+    private fun setupCompactNavigation(border: Int, iconColor: Int) {
         val bottom = mainMenu.findViewById<LinearLayout>(R.id.menu_botton_actions_all)
         bottom.setPadding(0, 0, 0, 0)
         bottom.dividerDrawable = GradientDrawable().apply {
             setColor(border)
-            setSize(-1, stroke)
+            setSize(-1, activity.dpToPixels(1f))
         }
         bottom.showDividers = LinearLayout.SHOW_DIVIDER_MIDDLE
         val navigation = mainMenu.findViewById<LinearLayout>(R.id.page_navigation)

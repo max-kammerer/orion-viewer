@@ -28,11 +28,15 @@
         <item name="android:padding">10dp</item>
     </style>
 
-    <!-- Keep the original icon height and move the 3dp margins inside the touch target. -->
+    <!-- Preserve the legacy 32dp icons inside the same 48dp touch targets. -->
+    <style name="ReaderAction.Legacy">
+        <item name="android:padding">6dp</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
     <style name="ReaderAction.Grouped.Legacy">
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:padding">3dp</item>
-        <item name="android:background">@null</item>
+        <item name="android:padding">6dp</item>
+        <item name="android:scaleType">centerInside</item>
     </style>
 
     <style name="Theme.Orion.Graphite" parent="Theme.Orion.Dark.NoActionBar">
