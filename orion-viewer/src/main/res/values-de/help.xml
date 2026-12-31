@@ -3,10 +3,10 @@
     <string name="general_usage">Hinweise zur Benutzung:</string>
     <string name="general_usage_step1">
         1. Dokument öffnen (die Ansicht wird standardmäßig auf die Breite der Seite angepasst)</string>
-    <string name="general_usage_step2">
-        2. Gewünschte Ausrichtung auswählen: Hoch- oder Querformat</string>
-    <string name="general_usage_step3">3. Ränder zuschneiden, die Größe des Textes wird automatisch an die geänderten Seitenränder angepasst (wenn Zoom auf Breite gewählt ist)</string>
-    <string name="general_usage_step4">4. Viel Spaß beim Lesen!</string>
+    <string name="general_usage_step2">2. Unten rechts tippen, um vorwärts zu blättern, oben links, um zurückzublättern. Große Seiten werden abschnittsweise angezeigt.</string>
+    <string name="help_default_tap_zones">Standardbelegung der Tippzonen. Sie lässt sich in den Einstellungen ändern.</string>
+    <string name="general_usage_step3">3. In die Bildschirmmitte tippen, um das Menü zu öffnen.</string>
+    <string name="general_usage_step4">4. Mit zwei Fingern zoomen oder leere Ränder über das Menü abschneiden.</string>
     <string name="zoom">
         Öffnet das Einstellungsfenster zum Zoomen. Ein Zoom-Wert von 0 passt die Ansicht auf die Breite der Seite an.</string>
     <string name="crop">Öffnet das Einstellungsfenster zum Zuschneiden der Ränder. Die Angabe der Werte erfolgt relativ zur Seitengröße. Langes Tippen auf plus oder minus ändert den Zuschnittswert um 10%. Negative Werte vergrößern die Ränder.</string>
@@ -25,5 +25,5 @@
     <string name="apply">Aktuelle Einstellungen anwenden.</string>
     <string name="escape">Zurück/Abbruch.</string>
     <string name="rotation">Dreht das Dokument um 90 Grad im Uhrzeigersinn. Ein langer Klick dreht das Dokument gegen den Uhrzeigersinn.</string>
-    <string name="menu_help">"Menü: auf die Mitte des Bildschirms tippen (durch langes Drücken werden die Einstellungen geöffnet).\n\nIn der oberen Leiste befinden sich:\n Beenden\n    Wörterbuch\n    Bucheinstellungen\n    Einstellungen\n\nÜber das Symbol ⋮ werden weitere Optionen angezeigt:\n    Datei teilen\n    Öffnen\n    Hilfe\n    Info\n\nIm unteren Bereich befinden sich:\n    Seitenschieberegler\n    Zoom\n    Zuschneiden\n    Lesezeichen\n    Inhaltsverzeichnis\n    Suche\n    Textauswahl\n\nDie Funktion für das Tippen in die Bildschirmmitte kann in den Einstellungen für die Tippzonen geändert werden."</string>
+    <string name="menu_help">"Menü: auf die Mitte des Bildschirms tippen.\n\nIn der oberen Leiste befinden sich:\n Beenden\n    Wörterbuch\n    Bucheinstellungen\n    Einstellungen\n\nÜber das Symbol ⋮ werden weitere Optionen angezeigt:\n    Datei teilen\n    Öffnen\n    Hilfe\n    Info\n\nIm unteren Bereich befinden sich:\n    Seitenschieberegler\n    Zoom\n    Zuschneiden\n    Lesezeichen\n    Inhaltsverzeichnis\n    Suche\n    Textauswahl\n\nDie Funktion für das Tippen in die Bildschirmmitte kann in den Einstellungen für die Tippzonen geändert werden."</string>
 </resources>

@@ -8,12 +8,10 @@
     <string name="general_usage">Nasıl kullanılır:</string>
     <string name="general_usage_step1">1. Belgeyi aç (varsayılan olarak genişliğe göre yakınlaştır)
         </string>
-    <string name="general_usage_step2">
-        2. Uygun yönü seçin: dikey veya yatay
-        </string>
-    <string name="general_usage_step3">3. Kenarlıkları kırp, metin boyutu kenarlıklara göre değişecektir (genişliğe göre yakınlaştırma belirtilmişse)</string>
-    <string name="general_usage_step4">
-        4. Okumanın tadını çıkarın!</string>
+    <string name="general_usage_step2">2. İleri gitmek için sağ alta, geri gitmek için sol üste dokunun. Büyük sayfalar bölüm bölüm gösterilir.</string>
+    <string name="help_default_tap_zones">Varsayılan dokunma bölgelerini ayarlardan değiştirebilirsiniz.</string>
+    <string name="general_usage_step3">3. Menüyü açmak için ekranın ortasına dokunun.</string>
+    <string name="general_usage_step4">4. İki parmağınızla yakınlaştırıp uzaklaştırın veya menüden boş kenarları kırpın.</string>
     <!--<string name="help_taps">-->
         <!--Click on screen - go to next page, long click - go to prev page.</string>-->
 

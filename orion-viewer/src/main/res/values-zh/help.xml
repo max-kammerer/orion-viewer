@@ -8,12 +8,10 @@
     <string name="general_usage">使用方法:</string>
     <string name="general_usage_step1">1. 打开文件 (默认适应宽度)
         </string>
-    <string name="general_usage_step2">
-        2. 选择适当的方向: 竖屏 或 横屏
-        </string>
-    <string name="general_usage_step3">3. 切边，文字大小将相应变化 (如果设定为按照宽度缩放)</string>
-    <string name="general_usage_step4">
-        4. 享受阅读!</string>
+    <string name="general_usage_step2">2. 点按右下方前进，点按左上方后退。超过屏幕大小的页面会分段显示。</string>
+    <string name="help_default_tap_zones">默认点按区域，可在设置中更改。</string>
+    <string name="general_usage_step3">3. 点按屏幕中央打开菜单。</string>
+    <string name="general_usage_step4">4. 双指捏合或张开可缩放页面，也可通过菜单裁剪空白边距。</string>
     <!--<string name="help_taps">-->
         <!--Click on screen - go to next page, long click - go to prev page.</string>-->
 

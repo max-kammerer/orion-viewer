@@ -8,12 +8,10 @@
     <string name="general_usage">Utilizzo:</string>
     <string name="general_usage_step1">1. Aprire il documento (adatta lo zoom alla larghezza di pagina)
         </string>
-    <string name="general_usage_step2">
-        2. Selezionare il layout di pagina appropriato: orizzontale o verticale
-        </string>
-    <string name="general_usage_step3">3. Impostare il ritaglio dei margini. La dimensione del testo sarà modificata automaticamente (in modalità adatta alla larghezza di pagina)</string>
-    <string name="general_usage_step4">
-        4. Buona lettura!</string>
+    <string name="general_usage_step2">2. Tocca in basso a destra per avanzare o in alto a sinistra per tornare indietro. Le pagine grandi vengono mostrate a sezioni.</string>
+    <string name="help_default_tap_zones">Zone di tocco predefinite. Puoi modificarle nelle impostazioni.</string>
+    <string name="general_usage_step3">3. Tocca il centro dello schermo per aprire il menu.</string>
+    <string name="general_usage_step4">4. Regola lo zoom con due dita o ritaglia i margini vuoti dal menu.</string>
     <!--<string name="help_taps">-->
         <!--Click on screen - go to next page, long click - go to prev page.</string>-->
 

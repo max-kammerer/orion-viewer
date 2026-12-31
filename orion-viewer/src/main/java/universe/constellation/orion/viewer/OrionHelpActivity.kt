@@ -30,18 +30,23 @@ import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
 import android.util.TypedValue
 import android.view.View
-import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TableLayout
+import android.widget.TableRow
 import android.widget.TextView
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.appcompat.widget.AppCompatImageView
+import androidx.core.graphics.ColorUtils
 import androidx.core.os.bundleOf
-import androidx.core.view.forEach
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.TextViewCompat
 import universe.constellation.orion.viewer.android.openLinkOrCopy
 import universe.constellation.orion.viewer.android.useSafeLinks
+import universe.constellation.orion.viewer.prefs.OrionTapActivity
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentStatePagerAdapter
@@ -53,7 +58,23 @@ import java.util.GregorianCalendar
 
 class OrionHelpActivity : OrionBaseActivity() {
 
-    class InfoFragment : Fragment(R.layout.general_help)
+    class InfoFragment : SectionsFragment(R.layout.general_help) {
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            view.bindHeader(R.string.menu_help_text, R.drawable.orion_book)
+            view.findViewById<TableLayout>(R.id.help_tap_map).showDefaultTapZones()
+            section(view, R.id.help_start_heading, R.id.help_start)
+            section(view, R.id.help_menu_heading, R.id.help_menu)
+            val firstVisit = savedInstanceState == null
+            section(view, R.id.help_zoom_heading, R.id.help_zoom, firstVisit)
+            section(view, R.id.help_crop_heading, R.id.help_crop, firstVisit)
+            section(view, R.id.help_navigation_heading, R.id.help_navigation, firstVisit)
+            section(view, R.id.help_taps_heading, R.id.help_taps, firstVisit)
+            section(view, R.id.help_dictionary_heading, R.id.help_dictionary, firstVisit)
+            section(view, R.id.help_bookmarks_heading, R.id.help_bookmarks, firstVisit)
+            section(view, R.id.help_settings_heading, R.id.help_settings, firstVisit)
+        }
+    }
 
     class StarDialog : DialogFragment() {
         override fun onCreateDialog(savedInstanceState: Bundle?): AlertDialog {
@@ -69,8 +90,8 @@ class OrionHelpActivity : OrionBaseActivity() {
         }
     }
 
-    class AboutFragment : Fragment(R.layout.app_about_fragment) {
-        private val collapsed = mutableSetOf<String>()
+    abstract class SectionsFragment(layout: Int) : Fragment(layout) {
+        protected val collapsed = mutableSetOf<String>()
 
         override fun onSaveInstanceState(outState: Bundle) {
             super.onSaveInstanceState(outState)
@@ -80,6 +101,35 @@ class OrionHelpActivity : OrionBaseActivity() {
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
             super.onViewCreated(view, savedInstanceState)
             savedInstanceState?.getStringArrayList("collapsed")?.let { collapsed.addAll(it) }
+        }
+
+        protected fun section(view: View, headingId: Int, contentId: Int, collapse: Boolean = false) {
+            val heading = view.findViewById<TextView>(headingId)
+            val content = view.findViewById<View>(contentId)
+            val key = resources.getResourceEntryName(contentId)
+            if (collapse) collapsed.add(key)
+            val icon = TextViewCompat.getCompoundDrawablesRelative(heading)[0]
+            val size = heading.context.dpToPixels(24f)
+            icon?.setBounds(0, 0, size, size)
+            fun update() {
+                val visible = key !in collapsed
+                content.isVisible = visible
+                val arrow = if (visible) R.drawable.about_chevron_up else R.drawable.outline_chevron_down
+                val chevron = AppCompatResources.getDrawable(heading.context, arrow)
+                chevron?.apply { setBounds(0, 0, intrinsicWidth, intrinsicHeight) }
+                TextViewCompat.setCompoundDrawablesRelative(heading, icon, null, chevron, null)
+            }
+            heading.setOnClickListener {
+                if (content.isVisible) collapsed.add(key) else collapsed.remove(key)
+                update()
+            }
+            update()
+        }
+    }
+
+    class AboutFragment : SectionsFragment(R.layout.app_about_fragment) {
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
             val header = view.findViewById<FrameLayout>(R.id.about_header)
             if (header.context.theme.resolveAttribute(R.attr.orionSkyBackground, TypedValue(), true)) {
                 header.removeAllViews()
@@ -92,21 +142,16 @@ class OrionHelpActivity : OrionBaseActivity() {
                     getString(R.string.app_name) + " " + getString(R.string.versionName)
             }
 
-            val repository = "https://github.com/max-kammerer/orion-viewer"
-            val email = "mailto:mikhael.bogdanov+orion@gmail.com"
-            fun link(id: Int, url: String) {
-                view.findViewById<View>(id).setOnClickListener { it.context.openLinkOrCopy(url) }
-            }
-            link(R.id.project_ino_1, repository)
-            link(R.id.project_ino_2, "$repository/issues")
-            link(R.id.discussions, "$repository/discussions")
-            link(R.id.discussions_ru, "https://4pda.to/forum/index.php?showtopic=362925")
-            link(R.id.about_email, email)
+            view.link(R.id.project_ino_1, repository)
+            view.link(R.id.project_ino_2, "$repository/issues")
+            view.link(R.id.discussions, "$repository/discussions")
+            view.link(R.id.discussions_ru, "https://4pda.to/forum/index.php?showtopic=362925")
+            view.link(R.id.about_email, email)
             view.findViewById<View>(R.id.about_contribute).setOnClickListener {
                 requireActivity().findViewById<ViewPager>(R.id.viewpager).currentItem = CONTRIBUTION_TAB
             }
-            link(R.id.missing_contributor, email)
-            link(R.id.missing_translator, email)
+            view.link(R.id.missing_contributor, email)
+            view.link(R.id.missing_translator, email)
 
             view.findViewById<TextView>(R.id.translator_credits).text = resources.translatorCredits()
             view.findViewById<LinearLayout>(R.id.artwork_credits).addArtworkCredits(collapsed)
@@ -115,36 +160,23 @@ class OrionHelpActivity : OrionBaseActivity() {
             section(view, R.id.libraries_heading, R.id.about_libraries)
             section(view, R.id.artwork_heading, R.id.artwork_section)
         }
-
-        private fun section(view: View, headingId: Int, contentId: Int) {
-            val heading = view.findViewById<TextView>(headingId)
-            val content = view.findViewById<View>(contentId)
-            val key = resources.getResourceEntryName(contentId)
-            val icon = TextViewCompat.getCompoundDrawablesRelative(heading)[0]
-            fun update() {
-                val visible = key !in collapsed
-                content.isVisible = visible
-                val arrow = if (visible) R.drawable.about_chevron_up else R.drawable.outline_chevron_down
-                val chevron = AppCompatResources.getDrawable(heading.context, arrow)
-                TextViewCompat.setCompoundDrawablesRelativeWithIntrinsicBounds(heading, icon, null, chevron, null)
-            }
-            heading.setOnClickListener {
-                if (content.isVisible) collapsed.add(key) else collapsed.remove(key)
-                update()
-            }
-            update()
-        }
     }
 
     class ContributionFragment : Fragment(R.layout.app_contribution_fragment) {
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
             super.onViewCreated(view, savedInstanceState)
-            val conent = view.findViewById<ViewGroup>(R.id.content)
-            conent.forEach { view ->
-                if (view is TextView) {
-                    view.movementMethod = LinkMovementMethod.getInstance()
-                }
-            }
+            view.bindHeader(R.string.file_manager_contribution, R.drawable.orion_constellation)
+            val issues = "$repository/issues"
+            val byVotes = android.net.Uri.encode("is:issue is:open sort:reactions-+1-desc")
+            view.link(R.id.contribution_vote, "$issues?q=$byVotes")
+            view.link(R.id.contribution_feature, "$issues/new?template=feature_request.md")
+            view.link(R.id.contribution_report_bug, issues)
+            view.link(R.id.contribution_discuss, "$repository/discussions")
+            view.link(R.id.contribution_do_translation, "$repository/wiki/Translations")
+            view.link(R.id.contribution_design, "$repository/discussions/categories/ideas")
+            view.link(R.id.contribution_code, "$repository#setting-up-build-and-working-environment")
+            view.link(R.id.contribution_star, repository)
+            view.link(R.id.contribution_review, "https://play.google.com/store/apps/details?id=universe.constellation.orion.viewer")
 
             if (isSurveyActive()) {
                 showSurveyCard(view)
@@ -197,6 +229,9 @@ class OrionHelpActivity : OrionBaseActivity() {
     }
 
     companion object {
+        private const val repository = "https://github.com/max-kammerer/orion-viewer"
+        private const val email = "mailto:mikhael.bogdanov+orion@gmail.com"
+
         private const val CONTRIBUTION_TAB = 2
         const val OPEN_CONTRIBUTION_TAB = "OPEN_CONTRIBUTION"
         const val OPEN_ABOUT_TAB = "OPEN_ABOUT"
@@ -214,6 +249,64 @@ class OrionHelpActivity : OrionBaseActivity() {
             else R.drawable.contribution
     }
 
+}
+
+private fun TableLayout.showDefaultTapZones() {
+    val palette = context.obtainStyledAttributes(
+        intArrayOf(android.R.attr.textColorPrimary, androidx.appcompat.R.attr.colorAccent)
+    )
+    val ink = palette.getColor(0, 0)
+    val accent = palette.getColor(1, ink)
+    palette.recycle()
+
+    val gap = context.dpToPixels(2f)
+    repeat(3) { row ->
+        val line = TableRow(context)
+        repeat(3) { column ->
+            val action = Action.getAction(OrionTapActivity.getDefaultAction(row, column, false))
+            val icon = when (action) {
+                Action.PREV -> R.drawable.new_back
+                Action.NEXT -> R.drawable.new_forward
+                else -> R.drawable.about_menu
+            }
+            val color = if (action == Action.PREV) ink else accent
+            val tile = GradientDrawable().apply {
+                cornerRadius = context.dpToPixels(5f).toFloat()
+                setColor(ColorUtils.setAlphaComponent(color, if (action == Action.PREV) 16 else 36))
+                if (action == Action.MENU) setStroke(context.dpToPixels(1f).coerceAtLeast(1), accent)
+            }
+            val cell = AppCompatImageView(context).apply {
+                contentDescription = context.getString(action.nameRes)
+                setImageResource(icon)
+                setColorFilter(color)
+                scaleType = ImageView.ScaleType.CENTER_INSIDE
+                val inset = context.dpToPixels(6f)
+                setPadding(0, inset, 0, inset)
+                ViewCompat.setBackground(this, tile)
+            }
+            line.addView(cell, TableRow.LayoutParams(context.dpToPixels(78f), context.dpToPixels(34f)).apply {
+                setMargins(gap, gap, gap, gap)
+            })
+        }
+        addView(line)
+    }
+}
+
+private fun View.link(id: Int, url: String) {
+    findViewById<View>(id).setOnClickListener { it.context.openLinkOrCopy(url) }
+}
+
+private fun View.bindHeader(title: Int, illustration: Int) {
+    findViewById<TextView>(R.id.help_title).setText(title)
+    val image = findViewById<ImageView>(R.id.help_illustration)
+    val sky = TypedValue()
+    if (context.theme.resolveAttribute(R.attr.orionSkyBackground, sky, true)) {
+        findViewById<View>(R.id.help_header).setBackgroundResource(sky.resourceId)
+        findViewById<ImageView>(R.id.help_sky).setImageResource(R.drawable.orion_sky_grid)
+        image.setImageResource(illustration)
+    } else {
+        image.isVisible = false
+    }
 }
 
 /**

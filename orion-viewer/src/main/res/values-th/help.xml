@@ -7,9 +7,10 @@
     <string name="escape">ย้อนกลับ/ยกเลิก</string>
     <string name="general_usage">วิธีใช้:</string>
     <string name="general_usage_step1">1. เปิดเอกสาร (ซูมตามความกว้างตามค่าเริ่มต้น)</string>
-    <string name="general_usage_step2">2. เลือกการวางแนวที่เหมาะสม: แนวตั้งหรือแนวนอน</string>
-    <string name="general_usage_step3">3. ครอบตัดขอบ ขนาดตัวอักษรจะเปลี่ยนตามการเปลี่ยนแปลงของขอบ (หากซูมตามความกว้างที่กำหนด)</string>
-    <string name="general_usage_step4">4. ขอให้สนุกกับการอ่าน!</string>
+    <string name="general_usage_step2">2. แตะด้านขวาล่างเพื่อไปข้างหน้า หรือด้านซ้ายบนเพื่อย้อนกลับ หน้าที่ใหญ่กว่าหน้าจอจะแสดงทีละส่วน</string>
+    <string name="help_default_tap_zones">พื้นที่แตะเริ่มต้น เปลี่ยนได้ในการตั้งค่า</string>
+    <string name="general_usage_step3">3. แตะกลางหน้าจอเพื่อเปิดเมนู</string>
+    <string name="general_usage_step4">4. ใช้สองนิ้วเพื่อซูม หรือตัดขอบว่างออกผ่านเมนู</string>
     <string name="option_help">พารามิเตอร์แอปพลิเคชัน</string>
     <string name="navigation_help">เปิดกล่องโต้ตอบเค้าโครงหน้ากระดาษ เมื่ออ่านการ์ตูนหรือดูหนังสือที่มีรูปภาพ คุณสามารถเลือกเค้าโครงหน้ากระดาษที่เหมาะสมได้</string>
     <string name="dictionary_help">เปิดพจนานุกรมภายนอก เลือกแอปพจนานุกรมที่เหมาะสมที่การตั้งค่า</string>

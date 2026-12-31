@@ -6,6 +6,7 @@ import android.content.Intent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.annotation.RequiresApi
 import androidx.core.view.children
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ActivityScenario
@@ -76,6 +77,53 @@ class AboutScreenTest {
     }
 
     @Test
+    fun firstStepsShowDefaultTapZonesInScreenOrder() {
+        val help = Intent(instrumentation.targetContext, OrionHelpActivity::class.java)
+        ActivityScenario.launch<OrionHelpActivity>(help).use { scenario ->
+            scenario.onActivity { activity ->
+                val map = activity.findViewById<ViewGroup>(R.id.help_tap_map)
+                val back = activity.getString(R.string.action_prev_page)
+                val next = activity.getString(R.string.action_next_page)
+                val menu = activity.getString(R.string.action_menu)
+                val rows = map.children.map { row ->
+                    (row as ViewGroup).children.sortedBy { it.left }.map { it.contentDescription }.toList()
+                }.toList()
+                assertEquals(listOf(
+                    listOf(back, back, back),
+                    listOf(back, menu, next),
+                    listOf(back, next, next)
+                ), rows)
+                assertTrue(map.isShown)
+                activity.findViewById<View>(R.id.help_start_heading).performClick()
+                assertFalse(map.isShown)
+            }
+        }
+    }
+
+    @Test
+    fun helpRestoresExpandedTopicsWhenSwitchingTabsAndRecreating() {
+        val help = Intent(instrumentation.targetContext, OrionHelpActivity::class.java)
+        ActivityScenario.launch<OrionHelpActivity>(help).use { scenario ->
+            scenario.onActivity { activity ->
+                assertTrue(activity.findViewById<View>(R.id.help_start).isShown)
+                assertTrue(activity.findViewById<View>(R.id.help_menu).isShown)
+                assertFalse(activity.findViewById<View>(R.id.help_zoom).isShown)
+                activity.findViewById<View>(R.id.help_start_heading).performClick()
+                activity.findViewById<View>(R.id.help_zoom_heading).performClick()
+                activity.findViewById<ViewPager>(R.id.viewpager).setCurrentItem(2, false)
+            }
+            instrumentation.waitForIdleSync()
+            scenario.onActivity { it.findViewById<ViewPager>(R.id.viewpager).setCurrentItem(0, false) }
+            scenario.recreate()
+            scenario.onActivity { activity ->
+                assertFalse(activity.findViewById<View>(R.id.help_start).isShown)
+                assertTrue(activity.findViewById<View>(R.id.help_zoom).isShown)
+                assertTrue(activity.findViewById<View>(R.id.help_menu).isShown)
+            }
+        }
+    }
+
+    @Test
     @SdkSuppress(minSdkVersion = 26)
     fun projectLinksOpenTheirDestinations() {
         val project = "https://github.com/max-kammerer/orion-viewer"
@@ -89,7 +137,31 @@ class AboutScreenTest {
             R.id.missing_contributor to email,
             R.id.missing_translator to email
         )
-        ActivityScenario.launch<OrionHelpActivity>(intent).use { scenario ->
+        checkLinks(intent, destinations)
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 26)
+    fun contributionRowsOpenTheirDestinations() {
+        val project = "https://github.com/max-kammerer/orion-viewer"
+        val contribute = Intent(instrumentation.targetContext, OrionHelpActivity::class.java)
+            .putExtra(OrionHelpActivity.OPEN_CONTRIBUTION_TAB, true)
+        checkLinks(contribute, mapOf(
+            R.id.contribution_vote to "$project/issues?q=is%3Aissue%20is%3Aopen%20sort%3Areactions-%2B1-desc",
+            R.id.contribution_feature to "$project/issues/new?template=feature_request.md",
+            R.id.contribution_report_bug to "$project/issues",
+            R.id.contribution_discuss to "$project/discussions",
+            R.id.contribution_do_translation to "$project/wiki/Translations",
+            R.id.contribution_design to "$project/discussions/categories/ideas",
+            R.id.contribution_code to "$project#setting-up-build-and-working-environment",
+            R.id.contribution_star to project,
+            R.id.contribution_review to "https://play.google.com/store/apps/details?id=universe.constellation.orion.viewer"
+        ))
+    }
+
+    @RequiresApi(26)
+    private fun checkLinks(launchIntent: Intent, destinations: Map<Int, String>) {
+        ActivityScenario.launch<OrionHelpActivity>(launchIntent).use { scenario ->
             val opened = mutableListOf<String?>()
             val monitor = object : Instrumentation.ActivityMonitor() {
                 override fun onStartActivity(intent: Intent): Instrumentation.ActivityResult {

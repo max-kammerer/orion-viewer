@@ -8,12 +8,10 @@
     <string name="general_usage">Jak používat:</string>
     <string name="general_usage_step1">1. Otevřete dokument
         </string>
-    <string name="general_usage_step2">
-        2. Vyberte vhodnou orientaci: na výšku nebo na šířku
-        </string>
-    <string name="general_usage_step3">3. Ořízněte okraje, velikost textu se změní podle měnících se okrajů (pokud je zadáno přiblížení na šířku)</string>
-    <string name="general_usage_step4">
-        4. Příjemnou zábavu při čtení!</string>
+    <string name="general_usage_step2">2. Klepnutím vpravo dole se posunete vpřed, vlevo nahoře zpět. Velké stránky se zobrazují po částech.</string>
+    <string name="help_default_tap_zones">Výchozí dotykové zóny můžete změnit v nastavení.</string>
+    <string name="general_usage_step3">3. Klepnutím doprostřed obrazovky otevřete nabídku.</string>
+    <string name="general_usage_step4">4. Upravte přiblížení dvěma prsty nebo v nabídce ořízněte prázdné okraje.</string>
     <!--<string name="help_taps">-->
         <!--Click on screen - go to next page, long click - go to prev page.</string>-->
 

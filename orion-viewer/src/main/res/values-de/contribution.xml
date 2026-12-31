@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="contribution_intro">Orion Viewer ist ein Open-Source-Projekt und du kannst mithelfen, es besser zu machen!</string>
-    <string name="contribution_ways">Es gibt viele Dinge, die du in das Projekt einbringen kannst:</string>
-    <string name="contribution_report_bug">• im <a href="https://github.com/max-kammerer/orion-viewer/issues">issue tracker</a> neue Funktionen vorschlagen oder Probleme erfassen</string>
-    <string name="contribution_do_translation">• die <a href="https://github.com/max-kammerer/orion-viewer/wiki/Translations">Anwendung in andere Sprachen übersetzen</a> oder vorhandene Übersetzungen verbessern</string>
-    <string name="contribution_code">• eine <a href="https://github.com/max-kammerer/orion-viewer/?tab=readme-ov-file#how-to-build-project">neue Funktion umsetzen</a> oder <a href="https://github.com/max-kammerer/orion-viewer/issues"> einen Fehler beheben</a></string>
-    <string name="contribution_design">• eine neues Theme und/oder eine neue UI/UX für die App entwerfen</string>
-    <string name="contribution_review">• eine <a href="https://play.google.com/store/apps/details?id=universe.constellation.orion.viewer">Bewertung der App auf Google Play</a> oder einer anderen Plattform abgeben</string>
+    <string name="contribution_vote">Unterstütze ein Anliegen auf GitHub mit einem 👍 unter dem ersten Beitrag.</string>
+    <string name="contribution_discuss">Teile eine Idee oder hilf anderen Lesern in GitHub Discussions.</string>
+    <string name="contribution_feature">Schlage eine neue Funktion in GitHub Issues vor.</string>
+    <string name="contribution_report_bug">Melde einen Fehler und beschreibe, wie er sich reproduzieren lässt.</string>
+    <string name="contribution_do_translation">Die Anwendung in andere Sprachen übersetzen oder vorhandene Übersetzungen verbessern</string>
+    <string name="contribution_code">Eine neue Funktion umsetzen oder  einen Fehler beheben</string>
+    <string name="contribution_design">Eine neues Theme und/oder eine neue UI/UX für die App entwerfen</string>
+    <string name="contribution_star">Gib Orion Viewer auf GitHub einen Stern.</string>
+    <string name="contribution_review">Eine Bewertung der App auf Google Play oder einer anderen Plattform abgeben</string>
     <string name="contribution_survey">Helfen sie mit, die App besser zu machen - nehmen sie dazu an der Umfrage teil! (5–10 Minuten)</string>
     <string name="survey_title">Benutzerumfrage</string>
     <string name="survey_purpose">Die Antworten entscheiden über die nächsten Funktionen.</string>

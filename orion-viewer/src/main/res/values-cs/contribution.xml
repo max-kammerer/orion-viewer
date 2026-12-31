@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="contribution_intro">Orion Viewer je projekt s otevřeným zdrojovým kódem a i vy ho můžete vylepšit!</string>
-    <string name="contribution_ways">Existuje mnoho věcí, které můžete do projektu přinést:</string>
-    <string name="contribution_report_bug">• navrhněte funkci nebo nahlaste problém do <a href="https://github.com/max-kammerer/orion-viewer/issues">nástroje pro sledování problémů</a></string>
-    <string name="contribution_do_translation">• přeložte <a href="https://github.com/max-kammerer/orion-viewer/wiki/Translations">aplikaci do jiných jazyků</a> nebo vylepšete stávající překlad</string>
-    <string name="contribution_code">• implementujte <a href="https://github.com/max-kammerer/orion-viewer/?tab=readme-ov-file#how-to-build-project">novou funkci</a> nebo <a href="https://github.com/max-kammerer/orion-viewer/issues">opravte chyby</a></string>
-    <string name="contribution_design">• navrhněte nové téma aplikace nebo/a nové uživatelské rozhraní UI/UX</string>
-    <string name="contribution_review">• napište <a href="https://play.google.com/store/apps/details?id=universe.constellation.orion.viewer">recenzi aplikace na Google Play</a> nebo na jakékoli jiné platformě</string>
+    <string name="contribution_vote">Podpořte návrh na GitHubu reakcí 👍 u prvního příspěvku.</string>
+    <string name="contribution_discuss">Navrhněte vylepšení nebo pomozte jinému čtenáři v GitHub Discussions.</string>
+    <string name="contribution_feature">Navrhněte novou funkci v GitHub Issues.</string>
+    <string name="contribution_report_bug">Nahlaste chybu a popište, jak ji reprodukovat.</string>
+    <string name="contribution_do_translation">Přeložte aplikaci do jiných jazyků nebo vylepšete stávající překlad</string>
+    <string name="contribution_code">Implementujte novou funkci nebo opravte chyby</string>
+    <string name="contribution_design">Navrhněte nové téma aplikace nebo/a nové uživatelské rozhraní UI/UX</string>
+    <string name="contribution_star">Dejte projektu Orion Viewer na GitHubu hvězdičku.</string>
+    <string name="contribution_review">Napište recenzi aplikace na Google Play nebo na jakékoli jiné platformě</string>
     <string name="contribution_survey">Pomozte vylepšit aplikaci – zapojte se do průzkumu! (5–10 minut)</string>
 </resources>

@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="contribution_intro">Orion Viewer — проект с открытым исходным кодом, и вы можете помочь сделать его лучше!</string>
-    <string name="contribution_ways">Есть много вещей, которые вы можете привнести в проект:</string>
-    <string name="contribution_report_bug">• предложить новую фичу или сообщить об ошибке <a href="https://github.com/max-kammerer/orion-viewer/issues">в issue трекере</a></string>
-    <string name="contribution_do_translation">• перевести <a href="https://github.com/max-kammerer/orion-viewer/wiki/Translations">приложение на другие языки</a> или улучшить существующий перевод</string>
-    <string name="contribution_code">• реализовать <a href="https://github.com/max-kammerer/orion-viewer/?tab=readme-ov-file#how-to-build-project">новую фичу</a> или <a href="https://github.com/max-kammerer/orion-viewer/issues">исправить ошибку</a></string>
-    <string name="contribution_design">• привнести новую тему или дизайн приложения</string>
-    <string name="contribution_review">• написать <a href="https://play.google.com/store/apps/details?id=universe.constellation.orion.viewer">рецензию на платформе Google Play</a> или на другой платформе</string>
+    <string name="contribution_intro">Orion Viewer — проект с открытым кодом. Помочь можно и без программирования.</string>
+    <string name="contribution_vote"><b>Поддержать задачу</b>\n<small>Откройте задачу на GitHub и поставьте 👍 под первым сообщением.</small></string>
+    <string name="contribution_feature"><b>Предложить функцию</b>\n<small>Создайте задачу в GitHub Issues. Опишите, чего не хватает и как должна работать новая функция.</small></string>
+    <string name="contribution_report_bug"><b>Сообщить об ошибке</b>\n<small>В новой или открытой задаче опишите, как повторить ошибку, что вы ожидали и что произошло. Укажите модель устройства и версию Android.</small></string>
+    <string name="contribution_discuss"><b>Обсудить идеи</b>\n<small>Задайте вопрос, поделитесь опытом или обсудите идею с другими читателями в GitHub Discussions.</small></string>
+    <string name="contribution_do_translation"><b>Улучшить перевод</b>\n<small>Исправьте неточность или добавьте новый язык через Weblate.</small></string>
+    <string name="contribution_design"><b>Предложить дизайн</b>\n<small>Предложите новую тему или улучшение интерфейса на GitHub. Можно приложить эскиз или скриншот.</small></string>
+    <string name="contribution_code"><b>Помочь с кодом</b>\n<small>Соберите Orion Viewer, исправьте ошибку или добавьте новую функцию.</small></string>
+    <string name="contribution_star"><b>Поставить звезду на GitHub</b>\n<small>Нажмите Star на странице проекта, чтобы поддержать Orion Viewer и помочь другим узнать о нём.</small></string>
+    <string name="contribution_review"><b>Оставить отзыв</b>\n<small>Поделитесь впечатлениями о читалке в Google Play.</small></string>
+
     <string name="contribution_survey">Помогите сделать приложение лучше - примите участие в опросе! (5–10 минут)</string>
     <string name="survey_title">Опрос пользователей</string>
     <string name="survey_purpose">По ответам решим, какие функции делать дальше.</string>

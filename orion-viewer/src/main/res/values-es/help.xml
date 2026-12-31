@@ -8,12 +8,10 @@
     <string name="general_usage">Modo de empleo:</string>
     <string name="general_usage_step1">1. Abrir documento (por defecto el zoom se adapta a la anchura de la página)
 	</string>
-    <string name="general_usage_step2">
-        2. Seleccionar la orientación apropiada: vertical o apaisada
-        </string>
-    <string name="general_usage_step3">3. Recortar los márgenes; el tamaño del texto se adapta a ellos (si se especifica el zoom a la anchura de la página)</string>
-    <string name="general_usage_step4">
-        4. ¡Disfrute leyendo!</string>
+    <string name="general_usage_step2">2. Toca abajo a la derecha para avanzar o arriba a la izquierda para retroceder. Las páginas grandes se muestran por partes.</string>
+    <string name="help_default_tap_zones">Zonas táctiles predeterminadas. Puedes cambiarlas en los ajustes.</string>
+    <string name="general_usage_step3">3. Toca el centro de la pantalla para abrir el menú.</string>
+    <string name="general_usage_step4">4. Ajusta el zoom con dos dedos o recorta los márgenes en blanco desde el menú.</string>
     <!--<string name="help_taps">-->
         <!--Click on screen - go to next page, long click - go to prev page.</string>-->
 
