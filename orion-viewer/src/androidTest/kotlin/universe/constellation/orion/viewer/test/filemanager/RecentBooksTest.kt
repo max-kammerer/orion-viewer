@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.view.ContextThemeWrapper
 import android.view.View
+import android.view.ViewConfiguration
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.ProgressBar
@@ -18,6 +19,7 @@ import org.junit.After
 import org.junit.Assert.*
 import org.junit.Test
 import universe.constellation.orion.viewer.LastPageInfo
+import universe.constellation.orion.viewer.Permissions
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.cacheContentFolder
 import universe.constellation.orion.viewer.filemanager.FileIcons
@@ -32,6 +34,7 @@ import java.io.File
 class RecentBooksTest {
     private val inst = InstrumentationRegistry.getInstrumentation()
     private val context = inst.targetContext
+    private val device by lazy { UiDevice.getInstance(inst) }
     private val prefs = context.getSharedPreferences("recent_books_test", Context.MODE_PRIVATE)
         .also { it.edit().clear().commit() }
 
@@ -128,6 +131,43 @@ class RecentBooksTest {
         }
     }
 
+    private fun withHistory(books: RecentBooks, check: () -> Unit) {
+        val intent = Intent(context, OrionFileManagerActivity::class.java)
+            .putExtra(OrionFileManagerActivity.OPEN_RECENTS_TAB, true)
+        ActivityScenario.launch<OrionFileManagerActivity>(intent).use { scenario ->
+            var permissionDialog = false
+            scenario.onActivity { activity ->
+                permissionDialog = !Permissions.hasReadStoragePermission(activity)
+                activity.supportFragmentManager.fragments.filterIsInstance<RecentListFragment>().single()
+                    .showBooks(books)
+            }
+            if (permissionDialog) {
+                val warning = By.text(context.getString(R.string.permission_directory_warning))
+                assertTrue(device.wait(Until.hasObject(warning), 5000))
+                device.pressBack()
+                assertTrue(device.wait(Until.gone(warning), 5000))
+            }
+            check()
+        }
+    }
+
+    @Test
+    fun longPressOpensMenuForThePressedBook() {
+        val books = RecentBooks(prefs)
+        books.opened(book("/books/older.pdf"))
+        books.opened(book("/books/latest.pdf"))
+        withHistory(books) {
+            val older = By.text("older.pdf")
+            // UI Automator 2.2 releases longClick() right at the system timeout.
+            requireNotNull(device.wait(Until.findObject(older), 5000))
+                .click(2L * ViewConfiguration.getLongPressTimeout())
+            val remove = By.text(context.getString(R.string.recent_remove))
+            requireNotNull(device.wait(Until.findObject(remove), 5000)).click()
+            assertTrue(device.wait(Until.gone(older), 5000))
+            assertEquals("/books/latest.pdf", RecentBooks(prefs).entries.single().path)
+        }
+    }
+
     @Test
     fun missingBookShowsItsPathAndCanBeRemovedFromItsMenu() {
         checkUnavailableBook(File("/books/missing.pdf"), isCopy = false)
@@ -141,7 +181,6 @@ class RecentBooksTest {
     private fun checkUnavailableBook(file: File, isCopy: Boolean) {
         val books = RecentBooks(prefs)
         books.opened(book(file.path))
-        val device = UiDevice.getInstance(inst)
         val message = By.res("android", "message")
         fun readDialog(): String {
             val text = requireNotNull(device.wait(Until.findObject(message), 5000)).text
@@ -154,13 +193,7 @@ class RecentBooksTest {
             val item = device.wait(Until.findObject(By.text(context.getString(text))), 5000)
             requireNotNull(item) { context.getString(text) }.click()
         }
-        val intent = Intent(context, OrionFileManagerActivity::class.java)
-            .putExtra(OrionFileManagerActivity.OPEN_RECENTS_TAB, true)
-        ActivityScenario.launch<OrionFileManagerActivity>(intent).use { scenario ->
-            scenario.onActivity { activity ->
-                activity.supportFragmentManager.fragments.filterIsInstance<RecentListFragment>().single()
-                    .showBooks(books)
-            }
+        withHistory(books) {
             val more = By.res(context.packageName, "recent_more")
             requireNotNull(device.wait(Until.findObject(By.text(file.name)), 5000)).click()
             val text = readDialog()

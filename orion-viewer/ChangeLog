@@ -6,7 +6,7 @@
 * Choose text and page colors for each mode. New books inherit both palettes, and you can customize either one in book settings
 * Set a background color around pages for each mode or let it follow the book colors
 * History and Folders now show reading progress and the date you last opened each book. The Folders tab also lists file formats and sizes
-* Tap ⋮ next to a book in History to show it in its folder, view file details or remove it from History
+* Long-press a book in History or tap ⋮ to show it in its folder, view file details or remove it from History
 * File details explain when a book is missing, access is denied or a temporary copy is no longer available
 * Updated file and folder icons, classic reading menus and dialog colors
 * Book settings now preview how taps move through a zoomed page and what happens at the edges
