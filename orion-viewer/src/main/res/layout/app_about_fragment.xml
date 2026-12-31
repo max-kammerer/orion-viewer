@@ -1,406 +1,216 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-            android:id="@+id/app_info"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/app_info"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/about_header"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="5dp"
-            android:scrollbarAlwaysDrawVerticalTrack="true"
-            android:scrollbarStyle="outsideInset"
-            android:orientation="vertical">
+            android:layout_height="wrap_content">
 
-    <LinearLayout android:layout_width="match_parent"
-                  android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView
+                android:id="@+id/about_version_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:padding="19dp"
+                android:textSize="20sp"
+                app:drawableStartCompat="@mipmap/ic_launcher" />
+        </FrameLayout>
 
-            <!--<WebView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/webview_about"/>-->
+        <TextView
+            style="@style/AboutBody"
+            android:paddingTop="16dp"
+            android:paddingBottom="5dp"
+            android:text="@string/about_title"
+            android:textSize="19sp"
+            android:textStyle="bold" />
 
+        <TextView
+            style="@style/AboutBody"
+            android:paddingBottom="7dp"
+            android:text="@string/about_description"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="15sp" />
 
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center"
-                      android:paddingBottom="10dp" android:paddingTop="10dp">
+        <TextView
+            style="@style/AboutBody"
+            android:text="@string/about_authors" />
 
-            <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                       android:src="@mipmap/ic_launcher" android:layout_marginRight="10dp"/>
+        <View style="@style/AboutDivider" />
 
-            <LinearLayout android:layout_width="wrap_content"
-                          android:layout_height="wrap_content" android:orientation="vertical" android:gravity="left">
+        <TextView
+            android:id="@+id/project_ino_1"
+            style="@style/AboutRow.Link"
+            android:text="@string/about_project"
+            app:drawableStartCompat="@drawable/about_code" />
 
-                <LinearLayout android:layout_width="wrap_content"
-                              android:layout_height="wrap_content" android:orientation="horizontal"
-                              android:gravity="left">
+        <TextView
+            android:id="@+id/project_ino_2"
+            style="@style/AboutRow.Link"
+            android:text="@string/about_report_bug"
+            app:drawableStartCompat="@drawable/about_bug" />
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                              android:textSize="@dimen/text_size_large"
-                              android:text="Orion Viewer v. "/>
-
-                    <TextView
-                        android:id="@+id/about_version_name"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/versionName"
-                        android:layout_marginRight="10dp"
-                        android:textSize="@dimen/text_size_medium" />
-                </LinearLayout>
-
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                          android:textSize="@dimen/text_size_large"
-                          android:text="Authors: Michael Bogdanov &amp; Co"
-                          android:gravity="left"/>
-            </LinearLayout>
-        </LinearLayout>
-
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/project_ino_1" android:layout_marginTop="20dp"
-            android:text="Project site: https://github.com/max-kammerer/orion-viewer" android:textSize="@dimen/text_size_medium"
-            android:gravity="center" android:linksClickable="true" android:autoLink="web"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="E-mail: mikhael.bogdanov+orion@gmail.com" android:textSize="@dimen/text_size_medium"
-            android:gravity="center" android:linksClickable="true" android:autoLink="email"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/project_ino_2" android:textSize="@dimen/text_size_medium"
-            android:text="@string/about_bug_reporting"
-            android:gravity="center" android:linksClickable="true"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/text_size_medium"
+        <TextView
             android:id="@+id/discussions"
-            android:text="@string/about_discussions"
-            android:gravity="center" android:linksClickable="true"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/text_size_medium"
-                  android:id="@+id/discussions_ru"
-                  android:text="@string/about_discussions_ru"
-                  android:gravity="center" android:linksClickable="true"/>
-
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="Contributors:"
-                  android:gravity="center" android:layout_marginTop="20dp"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="Alberto Pettarin - Italian translation"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:textSize="@dimen/text_size_medium"
-                          android:text="Alexander Goldberg - Hebrew translation"
-                          android:gravity="center"/>
-
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:textSize="@dimen/text_size_medium"
-                          android:text="Bruce Li - Chinese translation &amp; code"
-                          android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:textSize="@dimen/text_size_medium"
-                          android:text="Marc Armengol - Spanish translation"
-                          android:gravity="center"/>
+            style="@style/AboutRow.Link"
+            android:text="@string/about_discuss"
+            app:drawableStartCompat="@drawable/about_chat" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="Ali Beyaz - Turkish translation"
-            android:textSize="@dimen/text_size_medium" />
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="Yuriy Chorniy - Ukrainian translation"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="Johannes Römer - German translation"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_medium"
-            android:text="Claude Dellacherie, J. Lavoie - French translation"
-            android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_medium"
-            android:text="Amerey - Czech translation"
-            android:gravity="center"/>
-
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_large"
-                  android:text="Third party libraries:"
-                  android:gravity="center" android:layout_marginTop="20dp"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="mupdf"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="DjVuLibre"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="apdfViewer for nook"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="freetype"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="jbig2dec"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="jpeg"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="openjpeg"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_medium"
-                  android:text="zlib"
-                  android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_medium"
-            android:text="libarchive"
-            android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_medium"
-            android:text="xz (liblzma)"
-            android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textSize="@dimen/text_size_medium"
-            android:text="cmark-gfm"
-            android:gravity="center"/>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:textSize="@dimen/text_size_large"
-                  android:text="Third party icons:"
-                  android:gravity="center" android:layout_marginTop="20dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:autoLink="web"
-                android:gravity="center"
-                android:linksClickable="true"
-                android:text="David Tolliday photo from https://www.davidtolliday.co.uk/p374533124/hb8f85e70#hb8f85e70"
-                android:textSize="@dimen/text_size_medium" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:src="@mipmap/ic_launcher_background"
-                    android:maxWidth="53dp"
-                    android:maxHeight="53dp"
-                    android:adjustViewBounds ="true"
-                    />
-            </LinearLayout>
-
-        </LinearLayout>
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:autoLink="web"
-                android:gravity="center"
-                android:linksClickable="true"
-                android:text="ESO/Igor Chekalin photo from http://www.eso.org/public/images/eso1103a"
-                android:textSize="@dimen/text_size_medium" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:src="@drawable/orion" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:layout_marginTop="10dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:autoLink="web"
-                android:gravity="center"
-                android:linksClickable="true"
-                android:text="Anna Shlyapnikova - shlyapnikova.deviantart.com"
-                android:textSize="@dimen/text_size_medium" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center">
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/cbz" />
-            </LinearLayout>
-        </LinearLayout>
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:layout_marginTop="10dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:autoLink="web"
-                android:gravity="center"
-                android:linksClickable="true"
-                android:text="DjVuLibre - http://djvu.sourceforge.net/"
-                android:textSize="@dimen/text_size_medium" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/djvu" />
-
-            </LinearLayout>
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:layout_marginTop="10dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:autoLink="web"
-                android:gravity="center"
-                android:linksClickable="true"
-                android:text="KDE Oxygen Icons - https://github.com/KDE/oxygen-icons"
-                android:textSize="@dimen/text_size_medium" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center">
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/pdf" />
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/xps" />
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/xml" />
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/copy" />
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/folder" />
-
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="Other"
-                android:textSize="@dimen/text_size_medium" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="Android Icons"
-                android:textSize="@dimen/text_size_medium" />
-        </LinearLayout>
+            android:id="@+id/discussions_ru"
+            style="@style/AboutRow.Link"
+            android:text="@string/about_forum"
+            app:drawableStartCompat="@drawable/about_forum" />
 
         <TextView
+            android:id="@+id/about_email"
+            style="@style/AboutRow.Link"
+            android:text="@string/about_contact"
+            app:drawableStartCompat="@drawable/about_mail" />
+
+        <TextView
+            android:id="@+id/about_contribute"
+            style="@style/AboutRow.Link"
+            android:text="@string/file_manager_contribution"
+            app:drawableStartCompat="@drawable/about_contribute"
+            app:drawableEndCompat="@drawable/outline_chevron_right" />
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/project_heading"
+            style="@style/AboutRow.Heading"
+            android:text="@string/about_contributors"
+            app:drawableStartCompat="@drawable/contribution" />
+
+        <LinearLayout
+            android:id="@+id/project_section"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:gravity="center"
-            android:text="Orion Viewer is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version."
-            android:textSize="@dimen/text_size_medium" />
+            android:orientation="vertical">
 
+            <TextView
+                android:id="@+id/project_credits"
+                style="@style/AboutBody"
+                android:lineSpacingExtra="7dp"
+                android:paddingBottom="4dp"
+                android:text="@string/project_credits" />
 
+            <TextView
+                android:id="@+id/missing_contributor"
+                style="@style/AboutRow.MissingCredit" />
+        </LinearLayout>
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/translator_heading"
+            style="@style/AboutRow.Heading"
+            android:text="@string/about_translators"
+            app:drawableStartCompat="@drawable/contribution" />
+
+        <LinearLayout
+            android:id="@+id/translation_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/translator_credits"
+                style="@style/AboutBody"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:id="@+id/missing_translator"
+                style="@style/AboutRow.MissingCredit" />
+        </LinearLayout>
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/libraries_heading"
+            style="@style/AboutRow.Heading"
+            android:text="@string/about_libraries"
+            app:drawableStartCompat="@drawable/about_book" />
+
+        <LinearLayout
+            android:id="@+id/about_libraries"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/AboutBody"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:lineSpacingExtra="9dp"
+                android:paddingRight="4dp"
+                android:text="MuPDF\napdfViewer for Nook\njbig2dec\nOpenJPEG\nlibarchive\ncmark-gfm" />
+
+            <TextView
+                style="@style/AboutBody"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:lineSpacingExtra="9dp"
+                android:text="DjVuLibre\nFreeType\nJPEG\nzlib\nxz (liblzma)" />
+        </LinearLayout>
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/artwork_heading"
+            style="@style/AboutRow.Heading"
+            android:text="@string/about_artwork"
+            app:drawableStartCompat="@drawable/about_art" />
+
+        <LinearLayout
+            android:id="@+id/artwork_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="7dp"
+            android:paddingRight="7dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/artwork_credits"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="?android:attr/listDivider"
+                android:showDividers="beginning|middle|end"
+                android:orientation="vertical" />
+
+            <TextView
+                style="@style/AboutRow"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:text="@string/android_icons" />
+
+            <TextView
+                style="@style/AboutBody"
+                android:text="@string/orion_sources"
+                android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/license_heading"
+            style="@style/AboutRow.Heading"
+            android:text="@string/about_license"
+            app:drawableStartCompat="@drawable/about_legal" />
+
+        <TextView
+            style="@style/AboutBody"
+            android:text="Orion Viewer is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version."
+            android:textColor="?android:attr/textColorSecondary" />
     </LinearLayout>
-
 </ScrollView>

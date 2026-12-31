@@ -12,7 +12,7 @@
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/sliding_tabs"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_scrollFlags="scroll|enterAlways"
             app:tabIconTint="?attr/navIconTint"/>

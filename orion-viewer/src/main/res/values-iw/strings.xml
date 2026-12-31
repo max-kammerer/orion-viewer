@@ -30,4 +30,20 @@
     <string name="table_of_contents">תוכן העניינים</string>
     <string name="warn_no_text_in_selection">אין טקסט בבחירה שלך!</string>
     <string name="warn_no_outline">מתווה חסרה!</string>
+    <string name="about_title">על היישום</string>
+    <string name="about_description">יישום בקוד פתוח לקריאת קובצי PDF, DjVu, XPS וקומיקס.</string>
+    <string name="about_project">המיזם ב־GitHub</string>
+    <string name="about_report_bug">דיווח על תקלה</string>
+    <string name="about_discuss">דיונים ב־GitHub</string>
+    <string name="about_forum">פורום 4PDA (ברוסית)</string>
+    <string name="about_contact">כתיבה למפתח</string>
+    <string name="about_libraries">ספריות</string>
+    <string name="about_license">רישיון</string>
+    <string name="about_authors">Michael Bogdanov ושאר התורמים למיזם</string>
+    <string name="about_contributors">תורמים למיזם</string>
+    <string name="about_artwork">איורים וסמלים</string>
+    <string name="about_show_artwork">הצגת היצירות של %1$s</string>
+    <string name="about_hide_artwork">הסתרת היצירות של %1$s</string>
+    <string name="about_translators">מתרגמים</string>
+    <string name="about_missing_translator">אם שכחנו לציין את שמכם, כתבו לנו.</string>
 </resources>

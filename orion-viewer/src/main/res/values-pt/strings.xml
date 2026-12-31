@@ -43,4 +43,20 @@
     <string name="saveFileNameTooltip">NomeDoFicheiro.extensão</string>
     <string name="save">Gravar</string>
     <string name="orientation_default_rotation">Aplicação Predefinida</string>
+    <string name="about_title">Acerca da aplicação</string>
+    <string name="about_description">Leitor de código aberto para PDF, DjVu, XPS e banda desenhada.</string>
+    <string name="about_project">Projeto no GitHub</string>
+    <string name="about_report_bug">Comunicar um erro</string>
+    <string name="about_discuss">Discussões no GitHub</string>
+    <string name="about_forum">Fórum 4PDA (em russo)</string>
+    <string name="about_contact">Escrever ao autor</string>
+    <string name="about_libraries">Bibliotecas</string>
+    <string name="about_license">Licença</string>
+    <string name="about_authors">Michael Bogdanov e colaboradores</string>
+    <string name="about_contributors">Colaboradores</string>
+    <string name="about_artwork">Ilustrações e ícones</string>
+    <string name="about_show_artwork">Mostrar trabalhos de %1$s</string>
+    <string name="about_hide_artwork">Ocultar trabalhos de %1$s</string>
+    <string name="about_translators">Tradutores</string>
+    <string name="about_missing_translator">Se nos esquecemos de incluir o seu nome, escreva-nos.</string>
 </resources>

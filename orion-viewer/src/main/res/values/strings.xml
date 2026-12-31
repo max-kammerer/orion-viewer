@@ -98,9 +98,24 @@
 
     <string name="saveFileNameTooltip">FileName.extension</string>
     <string name="save">Save</string>
-    <string name="about_bug_reporting" translatable="false">Bug reporting: <a href="https://github.com/max-kammerer/orion-viewer/issues">GitHub Issues</a></string>
-    <string name="about_discussions" translatable="false">Discussions: <a href="https://github.com/max-kammerer/orion-viewer/discussions">GitHub Discussions</a></string>
-    <string name="about_discussions_ru" translatable="false">Discussions (RU): <a href="https://4pda.to/forum/index.php?showtopic=362925">4pda Forum</a></string>
+    <string name="about_title">About the app</string>
+    <string name="about_description">An open source reader for PDF, DjVu, XPS and comics.</string>
+    <string name="about_project">Project on GitHub</string>
+    <string name="about_report_bug">Report a bug</string>
+    <string name="about_discuss">GitHub Discussions</string>
+    <string name="about_forum">4PDA forum (in Russian)</string>
+    <string name="about_contact">Email the author</string>
+    <string name="about_libraries">Libraries</string>
+    <string name="about_license">License</string>
+    <string name="about_authors">Michael Bogdanov and contributors</string>
+    <string name="about_contributors">Contributors</string>
+    <string name="project_credits" translatable="false">Adam Gashlin\nBruce Li\ndlmv\nEvgeniy (@evsinev)\nKristoffer Grundström\nnrovinskiy\nPoussinou\nRoman Artiukhin (@bahusoid)\nSean Jensen-Grey\nTai Lam\nvldm</string>
+    <string name="about_artwork">Illustrations and icons</string>
+    <string name="about_show_artwork">Show artwork by %1$s</string>
+    <string name="about_hide_artwork">Hide artwork by %1$s</string>
+    <string name="android_icons" translatable="false">Android Icons</string>
+    <string name="about_translators">Translators</string>
+    <string name="about_missing_translator">If we missed your name, please let us know.</string>
     <string name="page_cannot_be_displayed">Can\'t display page %1$d</string>
     <string name="option_dialog_revert">Cancel</string>
     <string name="option_dialog_preview">Preview</string>
