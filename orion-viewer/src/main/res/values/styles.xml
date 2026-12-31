@@ -161,7 +161,12 @@
         <item name="comicRed">#EF525C</item>
     </style>
 
+    <!-- Older Android versions draw their own dark system bars over the legacy light theme. -->
+    <bool name="legacy_light_system_bars">false</bool>
+
     <style name="Theme.Orion.Light.NoActionBar" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">@bool/legacy_light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/legacy_light_system_bars</item>
         <item name="readerPageSliderStyle">?attr/seekBarStyle</item>
         <item name="readerActionStyle">@style/ReaderAction.Legacy</item>
         <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped.Legacy</item>

@@ -2,6 +2,7 @@ package universe.constellation.orion.viewer.test.prefs
 
 import android.content.res.Configuration
 import android.graphics.Rect
+import android.os.Build
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
@@ -112,6 +113,22 @@ class ReaderThemeTest {
                 assertEquals(px(48), position.height)
                 assertTrue(position.width >= px(48))
                 assertTrue(slider.width > slider.paddingLeft + slider.paddingRight)
+            }
+        }
+    }
+
+    @Test
+    fun legacyLightThemesUseDarkIconsOnEdgeToEdgeSystemBars() {
+        val bars = intArrayOf(android.R.attr.windowLightStatusBar, android.R.attr.windowLightNavigationBar)
+        for (name in listOf("LIGHT", "ANDROID_LIGHT", "DARK", "ANDROID_DARK")) {
+            val theme = applicationThemeId(name, Configuration.UI_MODE_NIGHT_NO, false)
+            val attrs = ContextThemeWrapper(inst.targetContext, theme).obtainStyledAttributes(bars)
+            val light = Build.VERSION.SDK_INT >= 35 && name.endsWith("LIGHT")
+            try {
+                assertEquals(name, light, attrs.getBoolean(0, false))
+                assertEquals(name, light, attrs.getBoolean(1, false))
+            } finally {
+                attrs.recycle()
             }
         }
     }
