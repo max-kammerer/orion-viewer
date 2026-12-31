@@ -60,6 +60,9 @@
     <string name="option_dialog_apply">Verkställ och stäng</string>
     <string name="about_authors">Michael Bogdanov och medverkande</string>
     <string name="about_contributors">Medverkande</string>
+    <string name="about_artwork">Illustrationer och ikoner</string>
+    <string name="about_show_artwork">Visa verk av %1$s</string>
+    <string name="about_hide_artwork">Dölj verk av %1$s</string>
     <string name="about_translators">Översättare</string>
     <string name="about_missing_translator">Om vi har glömt ditt namn får du gärna höra av dig.</string>
 </resources>

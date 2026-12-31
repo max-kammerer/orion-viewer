@@ -44,6 +44,9 @@
     <string name="fit_page">Падагнаць старонку</string>
     <string name="about_authors">Michael Bogdanov і ўдзельнікі праекта</string>
     <string name="about_contributors">Удзельнікі праекта</string>
+    <string name="about_artwork">Ілюстрацыі і значкі</string>
+    <string name="about_show_artwork">Паказаць працы %1$s</string>
+    <string name="about_hide_artwork">Схаваць працы %1$s</string>
     <string name="about_translators">Перакладчыкі</string>
     <string name="about_missing_translator">Калі мы забыліся пазначыць ваша імя, напішыце нам.</string>
 </resources>

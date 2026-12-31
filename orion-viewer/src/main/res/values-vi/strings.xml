@@ -48,6 +48,9 @@
     <string name="option_dialog_apply">Áp dụng và đóng</string>
     <string name="about_authors">Michael Bogdanov và các cộng tác viên</string>
     <string name="about_contributors">Người đóng góp</string>
+    <string name="about_artwork">Hình minh họa và biểu tượng</string>
+    <string name="about_show_artwork">Hiện tác phẩm của %1$s</string>
+    <string name="about_hide_artwork">Ẩn tác phẩm của %1$s</string>
     <string name="about_translators">Người dịch</string>
     <string name="about_missing_translator">Nếu chúng tôi bỏ sót tên bạn, vui lòng liên hệ với chúng tôi.</string>
 </resources>

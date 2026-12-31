@@ -32,6 +32,9 @@
     <string name="warn_no_outline">מתווה חסרה!</string>
     <string name="about_authors">Michael Bogdanov ושאר התורמים למיזם</string>
     <string name="about_contributors">תורמים למיזם</string>
+    <string name="about_artwork">איורים וסמלים</string>
+    <string name="about_show_artwork">הצגת היצירות של %1$s</string>
+    <string name="about_hide_artwork">הסתרת היצירות של %1$s</string>
     <string name="about_translators">מתרגמים</string>
     <string name="about_missing_translator">אם שכחנו לציין את שמכם, כתבו לנו.</string>
 </resources>

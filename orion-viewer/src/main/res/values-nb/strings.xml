@@ -45,6 +45,9 @@
     <string name="color_mode_white_on_blue">Hvit på blå bakgrunn</string>
     <string name="about_authors">Michael Bogdanov og bidragsytere</string>
     <string name="about_contributors">Bidragsytere</string>
+    <string name="about_artwork">Illustrasjoner og ikoner</string>
+    <string name="about_show_artwork">Vis verk av %1$s</string>
+    <string name="about_hide_artwork">Skjul verk av %1$s</string>
     <string name="about_translators">Oversettere</string>
     <string name="about_missing_translator">Hvis vi har glemt navnet ditt, kan du skrive til oss.</string>
 </resources>

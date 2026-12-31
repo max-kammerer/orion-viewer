@@ -45,6 +45,9 @@
     <string name="saveFileNameTooltip">nombre de archivo.extensión</string>
     <string name="about_authors">Michael Bogdanov y colaboradores</string>
     <string name="about_contributors">Colaboradores</string>
+    <string name="about_artwork">Ilustraciones e iconos</string>
+    <string name="about_show_artwork">Mostrar obras de %1$s</string>
+    <string name="about_hide_artwork">Ocultar obras de %1$s</string>
     <string name="about_translators">Traductores</string>
     <string name="about_missing_translator">Si hemos olvidado incluir tu nombre, escríbenos.</string>
 </resources>

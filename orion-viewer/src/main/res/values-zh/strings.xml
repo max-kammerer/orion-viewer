@@ -60,6 +60,9 @@
     <string name="option_dialog_apply">应用并关闭</string>
     <string name="about_authors">Michael Bogdanov 及其他贡献者</string>
     <string name="about_contributors">贡献者</string>
+    <string name="about_artwork">插图和图标</string>
+    <string name="about_show_artwork">显示%1$s的作品</string>
+    <string name="about_hide_artwork">隐藏%1$s的作品</string>
     <string name="about_translators">翻译人员</string>
     <string name="about_missing_translator">如果我们遗漏了您的名字，请来信告诉我们。</string>
 </resources>

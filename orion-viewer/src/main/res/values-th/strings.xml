@@ -45,6 +45,9 @@
     <string name="save">บันทึก</string>
     <string name="about_authors">Michael Bogdanov และผู้ร่วมพัฒนา</string>
     <string name="about_contributors">ผู้มีส่วนร่วม</string>
+    <string name="about_artwork">ภาพประกอบและไอคอน</string>
+    <string name="about_show_artwork">แสดงผลงานของ %1$s</string>
+    <string name="about_hide_artwork">ซ่อนผลงานของ %1$s</string>
     <string name="about_translators">ผู้แปล</string>
     <string name="about_missing_translator">หากเราตกหล่นชื่อของคุณ โปรดแจ้งให้เราทราบ</string>
 </resources>

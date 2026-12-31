@@ -80,6 +80,9 @@
     <string name="option_dialog_apply">Применить и закрыть</string>
     <string name="about_authors">Michael Bogdanov и контрибьюторы</string>
     <string name="about_contributors">Контрибьюторы</string>
+    <string name="about_artwork">Иллюстрации и значки</string>
+    <string name="about_show_artwork">Показать работы %1$s</string>
+    <string name="about_hide_artwork">Скрыть работы %1$s</string>
     <string name="about_translators">Переводчики</string>
     <string name="about_missing_translator">Если мы по ошибке забыли вас указать, напишите нам.</string>
 </resources>

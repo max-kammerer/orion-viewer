@@ -56,6 +56,9 @@
     <string name="save">Salva</string>
     <string name="about_authors">Michael Bogdanov e i collaboratori</string>
     <string name="about_contributors">Collaboratori</string>
+    <string name="about_artwork">Illustrazioni e icone</string>
+    <string name="about_show_artwork">Mostra le opere di %1$s</string>
+    <string name="about_hide_artwork">Nascondi le opere di %1$s</string>
     <string name="about_translators">Traduttori</string>
     <string name="about_missing_translator">Se abbiamo dimenticato il tuo nome, scrivici.</string>
 </resources>

@@ -45,6 +45,9 @@
     <string name="key_binder_reset_all">Tout réinitialiser</string>
     <string name="about_authors">Michael Bogdanov et les contributeurs</string>
     <string name="about_contributors">Contributeurs</string>
+    <string name="about_artwork">Illustrations et icônes</string>
+    <string name="about_show_artwork">Afficher les œuvres de %1$s</string>
+    <string name="about_hide_artwork">Masquer les œuvres de %1$s</string>
     <string name="about_translators">Traducteurs</string>
     <string name="about_missing_translator">Si nous avons oublié votre nom, écrivez-nous.</string>
 </resources>

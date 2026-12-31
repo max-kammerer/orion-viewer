@@ -31,6 +31,7 @@ import android.text.style.ClickableSpan
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.forEach
 import universe.constellation.orion.viewer.android.openLinkOrCopy
@@ -48,8 +49,17 @@ class OrionHelpActivity : OrionBaseActivity() {
     class InfoFragment : Fragment(R.layout.general_help)
 
     class AboutFragment : Fragment(R.layout.app_about_fragment) {
+        private val hiddenArtwork = mutableSetOf<String>()
+
+        override fun onSaveInstanceState(outState: Bundle) {
+            super.onSaveInstanceState(outState)
+            outState.putStringArrayList("hidden_artwork", ArrayList(hiddenArtwork))
+        }
+
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
             super.onViewCreated(view, savedInstanceState)
+            savedInstanceState?.getStringArrayList("hidden_artwork")?.let { hiddenArtwork.addAll(it) }
+            view.findViewById<LinearLayout>(R.id.artwork_credits).addArtworkCredits(hiddenArtwork)
             view.findViewById<TextView>(R.id.translator_credits).text = resources.translatorCredits()
             view.findViewById<View>(R.id.missing_translator).setOnClickListener {
                 it.context.openLinkOrCopy("mailto:mikhael.bogdanov+orion@gmail.com")
