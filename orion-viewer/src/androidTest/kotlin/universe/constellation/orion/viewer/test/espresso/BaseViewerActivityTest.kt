@@ -47,9 +47,7 @@ abstract class BaseViewerActivityTest(
     private lateinit var controller: Controller
 
     @Before
-    fun grantPermissionsAndProcessErrors() {
-        processEmulatorErrors()
-
+    fun grantPermissionsAndCheckViewer() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !BookDescription.SICP.asFile().canRead()) {
             val grant =
                 device.wait(Until.findObject(By.textContains("Grant")), LONG_TIMEOUT) ?: run {

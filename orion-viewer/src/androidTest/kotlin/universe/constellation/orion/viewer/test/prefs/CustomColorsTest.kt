@@ -51,7 +51,11 @@ class CustomColorsTest {
 
     @After
     fun restoreColors() {
-        options.prefs.edit().apply { initialColors.forEach { (key, value) -> putString(key, value) } }.commit()
+        options.prefs.edit().apply {
+            initialColors.forEach { (key, value) ->
+                if (value == null) remove(key) else putString(key, value)
+            }
+        }.commit()
     }
 
     @Test

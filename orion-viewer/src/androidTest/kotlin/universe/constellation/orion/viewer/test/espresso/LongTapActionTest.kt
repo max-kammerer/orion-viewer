@@ -37,7 +37,6 @@ class LongTapActionTest(bookDescription: BookFile): BaseViewerActivityTest(bookD
         val visiblePages = onActivity {
              it.controller!!.pageLayoutManager.visiblePages.count()
         }
-        Thread.sleep(1000)
         checkTrue("$visiblePagesOnOpen should be <= $visiblePages", visiblePagesOnOpen <= visiblePages)
         //TODO check pages and their positions
     }

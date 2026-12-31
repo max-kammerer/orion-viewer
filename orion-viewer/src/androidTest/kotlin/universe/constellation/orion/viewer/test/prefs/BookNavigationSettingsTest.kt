@@ -74,16 +74,24 @@ class BookNavigationSettingsTest {
         val order = prefs.getString(GlobalOptions.WALK_ORDER, null)
         app.currentBookParameters = null
         try {
+            prefs.edit().remove(GlobalOptions.WALK_ORDER).commit()
             ActivityScenario.launch(OrionPreferenceActivityX::class.java).use { scenario ->
                 scenario.onActivity { it.settings.findPreference<Preference>("BOOK_DEFAULT")!!.performClick() }
                 inst.waitForIdleSync()
+                scenario.onActivity {
+                    val preference = it.settings.findPreference<ListPreference>(GlobalOptions.WALK_ORDER)!!
+                    assertEquals("ABCD", preference.value)
+                    assertEquals(it.getString(R.string.walk_rows_ltr), preference.summary)
+                }
                 scenario.choose(GlobalOptions.PAGE_LAYOUT, 2, R.string.layout_past_bottom)
                 scenario.choose(GlobalOptions.WALK_ORDER, 1, R.string.walk_columns_ltr)
                 assertEquals(2, app.options.pageLayout)
                 assertEquals("ACBD", app.options.walkOrder)
             }
         } finally {
-            val edit = prefs.edit().putString(GlobalOptions.WALK_ORDER, order)
+            val edit = prefs.edit()
+            if (order == null) edit.remove(GlobalOptions.WALK_ORDER)
+            else edit.putString(GlobalOptions.WALK_ORDER, order)
             if (layout == null) edit.remove(GlobalOptions.PAGE_LAYOUT)
             else edit.putInt(GlobalOptions.PAGE_LAYOUT, layout)
             edit.commit()

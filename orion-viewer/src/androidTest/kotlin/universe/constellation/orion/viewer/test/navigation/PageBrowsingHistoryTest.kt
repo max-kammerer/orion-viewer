@@ -9,6 +9,7 @@ import universe.constellation.orion.viewer.NavKind
 import universe.constellation.orion.viewer.OrionViewerActivity
 import universe.constellation.orion.viewer.test.framework.BaseTest
 import universe.constellation.orion.viewer.test.framework.BookFile
+import universe.constellation.orion.viewer.test.framework.awaitPage
 
 /**
  * Browsing pages in the goto dialog (issue #249): the pages passed on the way leave no history,
@@ -18,13 +19,7 @@ class PageBrowsingHistoryTest {
 
     private fun withController(body: (Controller) -> Unit) {
         ActivityScenario.launch<OrionViewerActivity>(BookFile(BaseTest.SICP).toOpenIntent()).use { scenario ->
-            var controller: Controller? = null
-            repeat(100) {
-                if (controller == null) {
-                    scenario.onActivity { controller = it.controller }
-                    if (controller == null) Thread.sleep(100)
-                }
-            }
+            scenario.awaitPage()
             scenario.onActivity { body(it.controller!!) }
         }
     }
