@@ -34,6 +34,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
+      quick: ${{ steps.select.outputs.quick }}
     steps:
       - id: select
         name: Select Android versions
@@ -55,9 +56,12 @@ jobs:
             ] | {include: map(select(.quick or ($quick | not)))}
           ')
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "quick=$QUICK" >> "$GITHUB_OUTPUT"
 
   build_and_upload_artifacts:
     name: Generate APKs
+    needs: prepare-matrix
+    if: needs.prepare-matrix.outputs.quick == 'false'
     runs-on: ubuntu-24.04
 
     steps:
