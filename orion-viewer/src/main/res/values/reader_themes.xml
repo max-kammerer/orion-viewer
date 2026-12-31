@@ -4,15 +4,6 @@
     <attr name="readerGroupedActionStyle" format="reference" />
     <attr name="readerPanelBorder" format="color" />
     <attr name="readerPageSliderStyle" format="reference" />
-    <attr name="readerPageSliderTheme" format="reference" />
-
-    <style name="ClassicDarkSlider">
-        <item name="colorControlActivated">#96D8FF</item>
-    </style>
-
-    <style name="ClassicLightSlider">
-        <item name="colorControlActivated">#2168A7</item>
-    </style>
 
     <style name="InkPageSlider" parent="Widget.AppCompat.SeekBar">
         <item name="android:minHeight">6dp</item>

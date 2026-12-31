@@ -3,7 +3,7 @@
 <!-- The buttons of an option dialog, set up by initOptionDialogPanel: revert and preview are shown
      only by the dialogs that can preview, close only by those that can't. A line and borderless
      buttons set the panel apart from the dialog's own controls. Revert stands apart on the left,
-     the actions that go forward on the right, the check mark, the main one, in the accent color. -->
+     the actions that go forward on the right. -->
 <LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -55,8 +55,7 @@
             android:id="@+id/option_dialog_bottom_apply"
             style="@style/Viewer_Dialog_Panel_Icon"
             android:contentDescription="@string/option_dialog_apply"
-            app:srcCompat="@drawable/new_apply"
-            app:tint="?attr/colorAccent" />
+            app:srcCompat="@drawable/new_apply" />
 
     </LinearLayout>
 

@@ -5,7 +5,7 @@
 
     <ImageButton
         android:id="@+id/searchPrev"
-        style="@style/Viewer_Dialog_Icon"
+        style="@style/Viewer_Dialog_Panel_Icon"
         app:srcCompat="@drawable/new_back" />
 
     <EditText
@@ -15,10 +15,11 @@
         android:layout_weight="1"
         android:inputType="text"
         android:imeOptions="actionSearch"
-        android:minWidth="200dp" />
+        android:minWidth="200dp"
+        android:layout_gravity="center_vertical" />
 
     <ImageButton
         android:id="@+id/searchNext"
-        style="@style/Viewer_Dialog_Icon"
+        style="@style/Viewer_Dialog_Panel_Icon"
         app:srcCompat="@drawable/new_forward" />
 </merge>
