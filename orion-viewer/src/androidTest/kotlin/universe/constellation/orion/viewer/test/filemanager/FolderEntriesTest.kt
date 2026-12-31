@@ -27,6 +27,7 @@ class FolderEntriesTest {
     @Test
     fun fileIconsDistinguishBooksComicsAndImages() {
         assertEquals(R.drawable.file_djvu, getIconByNameExtension("Alice.DJV"))
+        assertEquals(R.drawable.file_xml, getIconByNameExtension("Bookmarks.XML"))
         assertEquals(R.drawable.file_pdf, getIconByNameExtension("book.v2.PDF"))
         assertEquals(R.drawable.file_markdown, getIconByNameExtension("notes.markdown"))
         assertEquals(R.drawable.file_xps, getIconByNameExtension("book.oxps"))

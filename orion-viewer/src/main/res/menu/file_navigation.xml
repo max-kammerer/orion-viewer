@@ -55,6 +55,10 @@
                 />
 
             <item
+                android:id="@+id/nav_contribution"
+                android:title="@string/file_manager_contribution" />
+
+            <item
                 android:id="@+id/nav_exit"
                 android:icon="@drawable/new_exit"
                 android:title="@string/file_manager_nav_exit" />

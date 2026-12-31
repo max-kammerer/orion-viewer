@@ -109,11 +109,16 @@ class OrionHelpActivity : OrionBaseActivity() {
     }
 
     private fun chooseTab(intent: Intent?) {
-        val index = if (intent?.getBooleanExtra(OPEN_ABOUT_TAB, false) == true) 1 else 0
+        val index = when {
+            intent?.getBooleanExtra(OPEN_CONTRIBUTION_TAB, false) == true -> 2
+            intent?.getBooleanExtra(OPEN_ABOUT_TAB, false) == true -> 1
+            else -> 0
+        }
         findViewById<ViewPager>(R.id.viewpager).setCurrentItem(index, false)
     }
 
     companion object {
+        const val OPEN_CONTRIBUTION_TAB = "OPEN_CONTRIBUTION"
         const val OPEN_ABOUT_TAB = "OPEN_ABOUT"
 
         private val surveyEndDate = GregorianCalendar(2026, Calendar.NOVEMBER, 30).time

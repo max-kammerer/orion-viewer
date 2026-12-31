@@ -19,10 +19,13 @@ import java.io.File
 class RecentListFragment : Fragment(R.layout.history_view) {
 
     private val manager get() = requireActivity() as OrionFileManagerActivity
-    private val listView get() = requireView() as ListView
+    private val listView get() = requireView().findViewById<ListView>(R.id.list)
+    private lateinit var source: RecentBooks
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        source = manager.globalOptions.recentBooks
+        manager.controls.history.observe(viewLifecycleOwner) { showBooks(source) }
         listView.setOnItemClickListener { parent, _, position, _ ->
             val entry = parent.getItemAtPosition(position) as RecentBook
             manager.openFile(File(entry.path))
@@ -38,12 +41,18 @@ class RecentListFragment : Fragment(R.layout.history_view) {
     }
 
     internal fun showBooks(books: RecentBooks) {
-        listView.adapter = RecentListAdapter(requireContext(), books.entries, manager.fileIcons) { anchor, book ->
+        source = books
+        val state = manager.controls.history.value!!
+        val entries = state.history(books.entries)
+        state.showCount(requireView(), getString(R.string.file_manager_history), entries.size)
+        listView.adapter = RecentListAdapter(requireContext(), entries, manager.fileIcons) { anchor, book ->
             showMenu(anchor, book) {
                 books.remove(book)
                 parentFragmentManager.fragments.filterIsInstance<FoldersFragment>().firstOrNull()?.refreshHistory()
-                (listView.adapter as RecentListAdapter).notifyDataSetChanged()
+                showBooks(books)
             }
+        }.apply {
+            showContinue = state.query == null && state.field == SortField.OPENED && state.descending
         }
     }
 

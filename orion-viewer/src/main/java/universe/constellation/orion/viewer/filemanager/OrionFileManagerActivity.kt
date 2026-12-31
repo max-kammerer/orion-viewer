@@ -4,7 +4,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.os.Bundle
 import android.text.format.Formatter
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
@@ -25,11 +24,6 @@ open class OrionFileManagerActivity : OrionFileManagerActivityBase(
     companion object {
         const val OPEN_RECENTS_TAB = "OPEN_RECENTS_FILE"
         const val LAST_OPENED_DIRECTORY = "LAST_OPENED_DIR"
-    }
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        supportActionBar?.title = null
     }
 
     override fun onNewIntent(intent: Intent) {
