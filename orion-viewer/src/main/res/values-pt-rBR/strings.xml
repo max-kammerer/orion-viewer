@@ -43,4 +43,5 @@
     <string name="select_color_mode">Escolha o modo de cor para trocar</string>
     <string name="saveFileNameTooltip">NomeDoArquivo.extensão</string>
     <string name="save">Salvar</string>
+    <string name="about_authors">Michael Bogdanov e colaboradores</string>
 </resources>

@@ -54,4 +54,5 @@
     <string name="link_no_handler">Bu bağlantıyı açabilen uygulama yok</string>
     <string name="link_copied">Bağlantı kopyalandı</string>
     <string name="page_cannot_be_displayed">%1$d. sayfa görüntülenemiyor</string>
+    <string name="about_authors">Michael Bogdanov ve katkıda bulunanlar</string>
 </resources>

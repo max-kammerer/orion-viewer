@@ -43,4 +43,5 @@
     <string name="select_color_mode">เลือกโหมดสีเพื่อสลับ</string>
     <string name="saveFileNameTooltip">ชื่อไฟล์.นามสกุล</string>
     <string name="save">บันทึก</string>
+    <string name="about_authors">Michael Bogdanov และผู้ร่วมพัฒนา</string>
 </resources>

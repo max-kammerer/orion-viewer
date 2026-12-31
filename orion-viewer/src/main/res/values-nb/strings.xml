@@ -43,4 +43,5 @@
     <string name="select_color_mode">Velg fargemodus for å bytte</string>
     <string name="color_mode_grayscale_dark">Gråskala på grå bakgrunn</string>
     <string name="color_mode_white_on_blue">Hvit på blå bakgrunn</string>
+    <string name="about_authors">Michael Bogdanov og bidragsytere</string>
 </resources>

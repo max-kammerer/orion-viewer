@@ -43,4 +43,5 @@
     <string name="saveFileNameTooltip">NomeDoFicheiro.extensão</string>
     <string name="save">Gravar</string>
     <string name="orientation_default_rotation">Aplicação Predefinida</string>
+    <string name="about_authors">Michael Bogdanov e colaboradores</string>
 </resources>

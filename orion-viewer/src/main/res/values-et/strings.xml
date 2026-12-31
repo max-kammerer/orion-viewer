@@ -58,4 +58,5 @@
     <string name="option_dialog_preview">Eelvaade</string>
     <string name="option_dialog_close">Sulge</string>
     <string name="option_dialog_apply">Rakenda ja sulge</string>
+    <string name="about_authors">Michael Bogdanov ja kaasautorid</string>
 </resources>

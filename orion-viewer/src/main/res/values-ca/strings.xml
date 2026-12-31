@@ -43,4 +43,5 @@
     <string name="color_mode_grayscale_dark">Escala de grisos sobre fons gris fosc</string>
     <string name="color_mode_grayscale">Escala de grisos sobre fons gris</string>
     <string name="color_mode_normal">Colors normals (negre sobre blanc)</string>
+    <string name="about_authors">Michael Bogdanov i col·laboradors</string>
 </resources>

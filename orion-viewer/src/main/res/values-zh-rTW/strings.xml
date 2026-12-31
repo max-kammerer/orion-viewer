@@ -36,4 +36,5 @@
     <string name="color_mode_black_on_yellowish">淡黃底黑字</string>
     <string name="color_mode_white_on_blue">黑底白字</string>
     <string name="color_mode_grayscale_dark">深灰底灰字</string>
+    <string name="about_authors">Michael Bogdanov 及其他貢獻者</string>
 </resources>

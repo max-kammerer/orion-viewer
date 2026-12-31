@@ -58,4 +58,5 @@
     <string name="option_dialog_preview">Voransicht</string>
     <string name="option_dialog_close">Schließen</string>
     <string name="option_dialog_apply">Anwenden und schließen</string>
+    <string name="about_authors">Michael Bogdanov und Mitwirkende</string>
 </resources>

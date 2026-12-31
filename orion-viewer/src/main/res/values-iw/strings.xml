@@ -30,4 +30,5 @@
     <string name="table_of_contents">תוכן העניינים</string>
     <string name="warn_no_text_in_selection">אין טקסט בבחירה שלך!</string>
     <string name="warn_no_outline">מתווה חסרה!</string>
+    <string name="about_authors">Michael Bogdanov ושאר התורמים למיזם</string>
 </resources>

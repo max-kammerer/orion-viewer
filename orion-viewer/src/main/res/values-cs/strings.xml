@@ -53,4 +53,5 @@
 
     <string name="saveFileNameTooltip">Název_souboru.přípona</string>
     <string name="save">Uložit</string>
+    <string name="about_authors">Michael Bogdanov a další přispěvatelé</string>
 </resources>

@@ -5,4 +5,5 @@
     <string name="orientation_portrait">Portreta (Vertikāli)</string>
     <string name="saveFileNameTooltip">Datnes nosaukums.paplašinājums</string>
     <string name="save">Saglabāt</string>
+    <string name="about_authors">Michael Bogdanov un citi projekta dalībnieki</string>
 </resources>

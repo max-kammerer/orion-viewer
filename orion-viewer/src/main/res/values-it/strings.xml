@@ -54,4 +54,5 @@
     <string name="select_color_mode">Seleziona la modalità colore da attivare</string>
     <string name="saveFileNameTooltip">NomeFile.estensione</string>
     <string name="save">Salva</string>
+    <string name="about_authors">Michael Bogdanov e i collaboratori</string>
 </resources>

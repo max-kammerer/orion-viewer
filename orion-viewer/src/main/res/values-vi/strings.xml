@@ -46,4 +46,5 @@
     <string name="option_dialog_preview">Xem trước</string>
     <string name="option_dialog_close">Đóng</string>
     <string name="option_dialog_apply">Áp dụng và đóng</string>
+    <string name="about_authors">Michael Bogdanov và các cộng tác viên</string>
 </resources>

@@ -43,4 +43,5 @@
     <string name="crop_manual_auto">Manuel et automatique</string>
     <string name="crop_warning">Utiliser le recadrage manuel pour une meilleure performance</string>
     <string name="key_binder_reset_all">Tout réinitialiser</string>
+    <string name="about_authors">Michael Bogdanov et les contributeurs</string>
 </resources>

@@ -43,4 +43,5 @@
     <string name="crop_warning">Utiliza el recorte manual para un mejor rendimiento</string>
     <string name="color_mode_black_on_yellowish">Negro sobre fondo amarillento</string>
     <string name="saveFileNameTooltip">nombre de archivo.extensión</string>
+    <string name="about_authors">Michael Bogdanov y colaboradores</string>
 </resources>
