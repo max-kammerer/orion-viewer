@@ -118,6 +118,7 @@ jobs:
       ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 170
       EMULATOR_API: ${{ matrix.api }}
       TEST_RESULTS: orion-viewer/build/outputs/androidTest-results/connected/debug
+      PUBLISH_PROGRESS: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
@@ -146,7 +147,11 @@ jobs:
             ${{ runner.os }}-native-build-${{ matrix.arch }}-android40_${{ matrix.api == 15 }}-
 
       - name: run tests
+        id: tests
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          CHECKS_TOKEN: ${{ env.PUBLISH_PROGRESS == 'true' && github.token || '' }}
+          CHECKS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         with:
           api-level: ${{ matrix.api }}
           arch: ${{ matrix.arch }}
@@ -156,7 +161,15 @@ jobs:
           sdcard-path-or-size: 500M
           # the manual screen tour (src/androidTestTour) is compiled only for the tour build type, see screenshots.yml
           # injected.build.abi: build and install the native libraries for the emulator's ABI only, not all four
-          script: ./gradlew forwardLogcat connectedDebugAndroidTest -Porion.CIBuild=true -Pandroid.injected.build.abi=${{ matrix.arch }} -Porion.build.android40=${{ matrix.api == 15 }}
+          script: python3 utils/ci_test_progress.py ./gradlew --console=plain forwardLogcat connectedDebugAndroidTest -Porion.CIBuild=true -Pandroid.injected.build.abi=${{ matrix.arch }} -Porion.build.android40=${{ matrix.api == 15 }}
+
+      - name: Finish test progress
+        if: always() && env.PUBLISH_PROGRESS == 'true' && steps.tests.outcome != 'skipped'
+        continue-on-error: true
+        env:
+          CHECKS_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status == 'cancelled' && 'cancelled' || steps.tests.outcome }}
+        run: python3 utils/ci_test_progress.py finish
 
       - name: Name test suite
         # AGP names the single <testsuite> after the first test class that ran
