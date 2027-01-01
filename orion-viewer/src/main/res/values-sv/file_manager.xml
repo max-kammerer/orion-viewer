@@ -18,19 +18,4 @@
     <string name="file_manager_nav_system_select">Välj fil i systemet</string>
     <string name="file_manager_primary_storage">Primär lagring</string>
     <string name="file_manager_nav_open">Öppna</string>
-    <string name="recent_continue_reading"></string>
-    <string name="recent_file_details"></string>
-    <string name="recent_file_unavailable"></string>
-    <string name="file_manager_opened"></string>
-    <string name="file_manager_modified"></string>
-    <string name="recent_remove"></string>
-    <string name="recent_copy_path"></string>
-    <string name="recent_local_copy"></string>
-    <string name="recent_page_position"></string>
-    <string name="recent_show_in_folder"></string>
-    <string name="recent_actions"></string>
-    <string name="recent_file_access_denied"></string>
-    <string name="recent_copy_unavailable"></string>
-    <string name="file_manager_up"></string>
-    <string name="recent_folder_unavailable"></string>
 </resources>
