@@ -14,23 +14,14 @@ import org.junit.runner.RunWith
 import org.junit.runners.Parameterized
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.lastPageNum0
-import universe.constellation.orion.viewer.prefs.GlobalOptions
 import universe.constellation.orion.viewer.test.framework.BookFile
 import universe.constellation.orion.viewer.test.framework.onActivity
+import universe.constellation.orion.viewer.test.framework.toOpenIntentWithNewUI
 import universe.constellation.orion.viewer.view.height
 
 @RunWith(Parameterized::class)
-class ScrollTest(bookDescription: BookFile, newUI: Boolean, configuration: Configuration): BaseViewerActivityTestWithConfig(bookDescription, bookDescription.toOpenIntent {
-    this.putExtra(GlobalOptions.OLD_UI, !newUI)
-}, configuration) {
-
-    companion object {
-        @JvmStatic
-        @Parameterized.Parameters(name = "Test for {0} book with newUI={1} and config={2}")
-        fun testData2(): Collection<Array<Any>> {
-            return decartMult(BookFile.testEntriesWithCustoms(), listOf(true, false), allConfigs())
-        }
-    }
+class ScrollTest(bookDescription: BookFile, config: Configuration) :
+    BaseViewerActivityTestWithConfig(bookDescription, bookDescription.toOpenIntentWithNewUI(), config) {
 
     @Test
     fun testSwipeUpAndDownWithZoomIn3() {
