@@ -19,7 +19,8 @@
     <string name="string_intent">Интент</string>
     <string name="string_exception">Исключение</string>
     <string name="string_cause">Причина</string>
-    <string name="crash_on_book_opening_title">Ошибка при открытии файла</string>
+    <string name="error_value_absent">Отсутствует</string>
+    <string name="crash_on_book_opening_title">Ошибка открытия файла</string>
     <string name="crash_on_intent_opening_title">Ошибка при обработке интента</string>
     <string name="crash_on_book_opening_message_header">Ошибка при открытии файла \`%1$s\`. Пожалуйста, отправьте сообщение об ошибке:</string>
     <string name="crash_on_book_opening_message_header_panel">Ошибка при открытии файла \`%1$s\`:</string>

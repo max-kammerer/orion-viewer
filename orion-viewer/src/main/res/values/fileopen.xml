@@ -22,6 +22,8 @@
     <string name="string_exception">Exception</string>
     <string name="string_intent">Intent</string>
     <string name="string_cause">Cause</string>
+    <!-- Placeholder for a missing cause or exception. The panel adds angle brackets. -->
+    <string name="error_value_absent">Absent</string>
 
     <string name="crash_on_book_opening_title">Error during file opening</string>
     <string name="crash_on_intent_opening_title">Error during intent processing</string>
