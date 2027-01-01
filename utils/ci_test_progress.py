@@ -41,22 +41,7 @@ class Check:
         repo = os.environ["GITHUB_REPOSITORY"]
         self.url = f"{os.environ['GITHUB_API_URL']}/repos/{repo}/check-runs"
         self.run_url = f"{os.environ['GITHUB_SERVER_URL']}/{repo}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
-        self.state_file = Path(os.environ["RUNNER_TEMP"]) / "android-test-check.json"
-
-    def request(self, method, check_id=None, **fields):
-        request = Request(
-            f"{self.url}/{check_id}" if check_id else self.url,
-            method=method,
-            data=json.dumps(fields).encode() if fields else None,
-            headers={"Authorization": f"Bearer {self.token}", "Content-Type": "application/json"},
-        )
-        try:
-            with urlopen(request, timeout=5) as response:
-                data = json.load(response)
-                return data if isinstance(data, dict) else {}
-        except (OSError, HTTPException, ValueError) as error:
-            print(f"::warning::Could not publish test progress ({error})", flush=True)
-            return {}
+        self.id_file = Path(os.environ["RUNNER_TEMP"]) / "android-test-check-id"
 
     def send(self, message, check_id=None, **fields):
         payload = {
@@ -64,26 +49,26 @@ class Check:
             "output": {"title": message, "summary": f"[View workflow run]({self.run_url})"},
             **fields,
         }
-        return self.request("PATCH" if check_id else "POST", check_id, **payload)
+        request = Request(
+            self.url if not check_id else f"{self.url}/{check_id}",
+            method="PATCH" if check_id else "POST",
+            data=json.dumps(payload).encode(),
+            headers={"Authorization": f"Bearer {self.token}", "Content-Type": "application/json"},
+        )
+        try:
+            with urlopen(request, timeout=5) as response:
+                return json.load(response)["id"]
+        except (OSError, HTTPException, ValueError, KeyError, TypeError) as error:
+            print(f"::warning::Could not publish test progress ({error})", flush=True)
 
     def run(self, command):
-        check_id = os.getenv("PROGRESS_JOB_ID")
-        job_name = None
-        if check_id:
-            # GitHub owns the job's status, conclusion and output. Only rename it.
-            job_name = self.request("GET", check_id).get("name")
-            if not job_name:
-                return run_gradle(command)
-        else:
-            check = self.send("Preparing tests", head_sha=os.environ["CHECKS_SHA"], status="in_progress")
-            check_id = check.get("id")
-            if not check_id:
-                return run_gradle(command)
+        check_id = self.send("Preparing tests", head_sha=os.environ["CHECKS_SHA"], status="in_progress")
+        if not check_id:
+            return run_gradle(command)
         try:
-            self.state_file.write_text(json.dumps({"id": check_id, "job_name": job_name}))
+            self.id_file.write_text(str(check_id))
         except OSError:
-            if not job_name:
-                self.send("Progress tracking unavailable", check_id, conclusion="neutral")
+            self.send("Progress tracking unavailable", check_id, conclusion="neutral")
             return run_gradle(command)
 
         # A slow request must not block Gradle or the live log.
@@ -99,29 +84,18 @@ class Check:
                 counts = progress_line(raw.decode(errors="replace"))
                 if not counts or (pending and not pending.done()):
                     return
-                if job_name and pending and not pending.result():
-                    # Stop updating after a rejected rename. Finish still restores the original name.
-                    return
                 done, total, _, _ = counts
                 # All ten API jobs share GitHub's write quota. Cap each at ~34 updates.
                 if last_done is not None and (done - last_done) * 100 < 3 * total:
                     return
-                message = describe(*counts)
-                if job_name:
-                    pending = pool.submit(self.request, "PATCH", check_id, name=f"{job_name} · {message}")
-                else:
-                    pending = pool.submit(self.send, message, check_id)
+                pending = pool.submit(self.send, describe(*counts), check_id)
                 last_update = time.monotonic()
                 last_done = done
 
             return run_gradle(command, report)
 
     def finish(self, result):
-        if not self.state_file.exists():
-            return
-        state = json.loads(self.state_file.read_text())
-        if state["job_name"]:
-            self.request("PATCH", state["id"], name=state["job_name"])
+        if not self.id_file.exists():
             return
         # The last periodic progress line often precedes the final test.
         cases = []
@@ -135,7 +109,7 @@ class Check:
             failed = sum(t.find("failure") is not None or t.find("error") is not None for t in cases)
             skipped = sum(t.find("skipped") is not None for t in cases)
             message += f" · {len(cases)} tests · {failed} failed · {skipped} skipped"
-        self.send(message, state["id"], conclusion=result)
+        self.send(message, int(self.id_file.read_text()), conclusion=result)
 
 
 if __name__ == "__main__":
