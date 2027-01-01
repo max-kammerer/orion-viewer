@@ -20,9 +20,11 @@ class RecentListFragment : Fragment(R.layout.history_view) {
 
     private val manager get() = requireActivity() as OrionFileManagerActivity
     private val listView get() = requireView() as ListView
+    private lateinit var source: RecentBooks
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        source = manager.globalOptions.recentBooks
         listView.setOnItemClickListener { parent, _, position, _ ->
             val entry = parent.getItemAtPosition(position) as RecentBook
             manager.openFile(File(entry.path))
@@ -31,10 +33,11 @@ class RecentListFragment : Fragment(R.layout.history_view) {
 
     override fun onResume() {
         super.onResume()
-        showBooks(manager.globalOptions.recentBooks)
+        showBooks(source)
     }
 
     internal fun showBooks(books: RecentBooks) {
+        source = books
         listView.adapter = RecentListAdapter(requireContext(), books.entries) { anchor, book ->
             showMenu(anchor, book) {
                 books.remove(book)

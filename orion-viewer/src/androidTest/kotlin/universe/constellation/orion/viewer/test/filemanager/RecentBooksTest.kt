@@ -7,11 +7,11 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
-import androidx.test.espresso.action.ViewActions.longClick
 import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.RootMatchers.isDialog
@@ -167,6 +167,9 @@ class RecentBooksTest {
                 activity.supportFragmentManager.fragments.filterIsInstance<RecentListFragment>().single()
                     .showBooks(books)
             }
+            // A pause during startup must not replace the history bound to this fragment.
+            scenario.moveToState(Lifecycle.State.STARTED)
+            scenario.moveToState(Lifecycle.State.RESUMED)
             onView(withText(file.name)).perform(click())
             val text = readDialog()
             if (isCopy) {
