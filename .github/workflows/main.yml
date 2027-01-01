@@ -82,9 +82,9 @@ jobs:
             nativeLibs/mupdfModule/build/intermediates/cxx
             nativeLibs/djvuModule/.cxx
             nativeLibs/djvuModule/build/intermediates/cxx
-          key: ${{ runner.os }}-native-build-all-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**', 'nativeLibs/common/**', 'nativeLibs/mupdfModule/jni/**', 'nativeLibs/mupdfModule/build.gradle', 'nativeLibs/djvuModule/jni/**', 'nativeLibs/djvuModule/cmake/**', 'nativeLibs/djvuModule/build.gradle', 'build.gradle', 'project.gradle') }}
+          key: ${{ runner.os }}-native-build-ndk-${{ env.ORION_NDK_VERSION }}-all-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**', 'nativeLibs/common/**', 'nativeLibs/mupdfModule/jni/**', 'nativeLibs/mupdfModule/build.gradle', 'nativeLibs/djvuModule/jni/**', 'nativeLibs/djvuModule/cmake/**', 'nativeLibs/djvuModule/build.gradle', 'build.gradle', 'project.gradle') }}
           restore-keys: |
-            ${{ runner.os }}-native-build-all-
+            ${{ runner.os }}-native-build-ndk-${{ env.ORION_NDK_VERSION }}-all-
 
       - name: Build debug APK
         env:
@@ -167,9 +167,9 @@ jobs:
             nativeLibs/mupdfModule/build/intermediates/cxx
             nativeLibs/djvuModule/.cxx
             nativeLibs/djvuModule/build/intermediates/cxx
-          key: ${{ runner.os }}-native-build-${{ matrix.arch }}-android40_${{ matrix.api == 15 }}-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**', 'nativeLibs/common/**', 'nativeLibs/mupdfModule/jni/**', 'nativeLibs/mupdfModule/build.gradle', 'nativeLibs/djvuModule/jni/**', 'nativeLibs/djvuModule/cmake/**', 'nativeLibs/djvuModule/build.gradle', 'build.gradle', 'project.gradle') }}
+          key: ${{ runner.os }}-native-build-ndk-${{ env.ORION_NDK_VERSION }}-${{ matrix.arch }}-android40_${{ matrix.api == 15 }}-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**', 'nativeLibs/common/**', 'nativeLibs/mupdfModule/jni/**', 'nativeLibs/mupdfModule/build.gradle', 'nativeLibs/djvuModule/jni/**', 'nativeLibs/djvuModule/cmake/**', 'nativeLibs/djvuModule/build.gradle', 'build.gradle', 'project.gradle') }}
           restore-keys: |
-            ${{ runner.os }}-native-build-${{ matrix.arch }}-android40_${{ matrix.api == 15 }}-
+            ${{ runner.os }}-native-build-ndk-${{ env.ORION_NDK_VERSION }}-${{ matrix.arch }}-android40_${{ matrix.api == 15 }}-
 
       - name: Start test timer
         continue-on-error: true

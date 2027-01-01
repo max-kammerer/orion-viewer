@@ -59,6 +59,7 @@ def write_summary(path, totals, timings, ninja_logs=None):
         caches = []
         for name, key in (("Gradle dependencies", "GRADLE_DEPS_HIT"),
                           ("Gradle tasks", "GRADLE_TASKS_HIT"),
+                          ("NDK", "NDK_HIT"),
                           ("Native sources", "NATIVE_SOURCES_HIT"),
                           ("Native build", "NATIVE_BUILD_HIT")):
             if key in os.environ:

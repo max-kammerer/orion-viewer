@@ -17,6 +17,42 @@ runs:
       with:
         cache-provider: external
 
+    - name: Select Android NDK
+      id: ndk
+      shell: bash
+      run: |
+        property=orionStandardNdk
+        if [[ "${EMULATOR_API:-}" == 15 ]]; then property=orionLegacyNdk; fi
+        version=$(sed -n "s/^$property=//p" gradle.properties)
+        [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+        echo "dir=$ANDROID_HOME/ndk/$version" >> "$GITHUB_OUTPUT"
+        echo "key=$RUNNER_OS-$RUNNER_ARCH-ndk-$version" >> "$GITHUB_OUTPUT"
+        echo "ORION_NDK_VERSION=$version" >> "$GITHUB_ENV"
+
+    - name: Restore Android NDK
+      id: restore-ndk
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ steps.ndk.outputs.dir }}
+        key: ${{ steps.ndk.outputs.key }}
+
+    - name: Install Android NDK
+      if: steps.restore-ndk.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        sdkmanager --install "ndk;$ORION_NDK_VERSION"
+        # A reinstall of this pinned version must not make Ninja's inputs newer than cached objects.
+        # Native cache keys and their fallback prefixes both include the exact NDK version.
+        find "$ANDROID_HOME/ndk/$ORION_NDK_VERSION" -type f -exec touch -m -d '2000-01-01 UTC' {} +
+
+    # One writer per toolchain on master: the APK job and the API 15 test job.
+    - name: Save Android NDK
+      if: steps.restore-ndk.outputs.cache-hit != 'true' && github.ref_name == github.event.repository.default_branch && (!env.EMULATOR_API || env.EMULATOR_API == '15')
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ steps.ndk.outputs.dir }}
+        key: ${{ steps.ndk.outputs.key }}
+
     # Limit fallback to the current UTC quarter so unused dependencies don't carry over indefinitely.
     - name: Configure Gradle dependency cache
       id: gradle-home
@@ -94,6 +130,7 @@ runs:
         echo "ORION_BUILD_CACHE_DIR=$RUNNER_TEMP/orion-gradle-build-cache" >> "$GITHUB_ENV"
         echo "GRADLE_DEPS_HIT=${{ steps.gradle-deps.outputs.cache-hit || steps.gradle-deps-read.outputs.cache-hit }}" >> "$GITHUB_ENV"
         echo "GRADLE_TASKS_HIT=${{ steps.gradle-tasks.outputs.cache-hit }}" >> "$GITHUB_ENV"
+        echo "NDK_HIT=${{ steps.restore-ndk.outputs.cache-hit }}" >> "$GITHUB_ENV"
         echo "NATIVE_SOURCES_HIT=${{ steps.restore-nativeLibs.outputs.cache-hit }}" >> "$GITHUB_ENV"
 
     - name: Prepare thirdparty

@@ -34,6 +34,6 @@ project.ext {
     orionTargetSdk = 36
     orionCompileSdk = 36
     orionBuildToolsVersion = "35.0.0"
-    orionNdkVersion = !isAndroid40Build ? "23.2.8568313" : "17.2.4988734"
+    orionNdkVersion = isAndroid40Build ? orionLegacyNdk : orionStandardNdk
     testFiles = ['http://www.djvu.org/docs/DjVu3Spec.djvu']
 }
