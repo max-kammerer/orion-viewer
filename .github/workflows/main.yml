@@ -118,6 +118,18 @@ jobs:
   test:
     name: test (${{ matrix.api }}, ${{ matrix.arch }}, ${{ matrix.os }})
     needs: prepare-matrix
+    # Each matrix leg sets only its own output. Add a key here for each new API.
+    outputs:
+      api15: ${{ steps.phases.outputs.api15 }}
+      api16: ${{ steps.phases.outputs.api16 }}
+      api19: ${{ steps.phases.outputs.api19 }}
+      api21: ${{ steps.phases.outputs.api21 }}
+      api23: ${{ steps.phases.outputs.api23 }}
+      api28: ${{ steps.phases.outputs.api28 }}
+      api30: ${{ steps.phases.outputs.api30 }}
+      api33: ${{ steps.phases.outputs.api33 }}
+      api35: ${{ steps.phases.outputs.api35 }}
+      api36: ${{ steps.phases.outputs.api36 }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.prepare-matrix.outputs.matrix) }}
@@ -154,7 +166,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-native-build-${{ matrix.arch }}-android40_${{ matrix.api == 15 }}-
 
-      - name: run tests
+      - name: Start test timer
+        continue-on-error: true
+        run: python3 utils/ci_test_phases.py start
+
+      - name: Run tests
         id: tests
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -174,6 +190,14 @@ jobs:
           # the manual screen tour (src/androidTestTour) is compiled only for the tour build type, see screenshots.yml
           # injected.build.abi: build and install the native libraries for the emulator's ABI only, not all four
           script: python3 utils/ci_test_progress.py ./gradlew --console=plain --build-cache forwardLogcat connectedDebugAndroidTest -Porion.CIBuild=true -Pandroid.injected.build.abi=${{ matrix.arch }} -Porion.build.android40=${{ matrix.api == 15 }}
+
+      - name: Test phase timings
+        id: phases
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        continue-on-error: true
+        env:
+          RESULT: ${{ steps.tests.outcome }}
+        run: python3 utils/ci_test_phases.py summary >> "$GITHUB_STEP_SUMMARY"
 
       - name: Finish test progress
         if: always() && env.PUBLISH_PROGRESS == 'true' && steps.tests.outcome != 'skipped'
@@ -216,3 +240,22 @@ jobs:
       - name: Test timings
         if: ${{ !cancelled() }}
         run: python3 utils/ci_test_timings.py "$EMULATOR_API" "$TEST_RESULTS" >> "$GITHUB_STEP_SUMMARY"
+
+  compare-test-times:
+    name: Compare Android test times
+    needs: [prepare-matrix, test]
+    if: ${{ !cancelled() && needs.prepare-matrix.result == 'success' }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: utils
+          persist-credentials: false
+      - name: Compare test phases across APIs
+        env:
+          MATRIX: ${{ needs.prepare-matrix.outputs.matrix }}
+          TIMINGS: ${{ toJSON(needs.test.outputs) }}
+        run: python3 utils/ci_test_phases.py compare >> "$GITHUB_STEP_SUMMARY"

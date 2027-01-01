@@ -11,10 +11,9 @@ from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from ci_gradle import run_gradle
+from ci_test_phases import START, run_tests
 
 
-START = re.compile(r"Starting (\d+) tests? on ")
 PROGRESS = re.compile(r"Tests (\d+)/(\d+) completed\. \((\d+) skipped\) \((\d+) failed\)")
 
 
@@ -64,12 +63,12 @@ class Check:
     def run(self, command):
         check_id = self.send("Preparing tests", head_sha=os.environ["CHECKS_SHA"], status="in_progress")
         if not check_id:
-            return run_gradle(command)
+            return run_tests(command)
         try:
             self.id_file.write_text(str(check_id))
         except OSError:
             self.send("Progress tracking unavailable", check_id, conclusion="neutral")
-            return run_gradle(command)
+            return run_tests(command)
 
         # A slow request must not block Gradle or the live log.
         with ThreadPoolExecutor(max_workers=1) as pool:
@@ -92,7 +91,7 @@ class Check:
                 last_update = time.monotonic()
                 last_done = done
 
-            return run_gradle(command, report)
+            return run_tests(command, report)
 
     def finish(self, result):
         if not self.id_file.exists():
@@ -119,6 +118,6 @@ if __name__ == "__main__":
         if token:
             Check(token).finish(os.environ["RESULT"])
     elif not token:
-        sys.exit(run_gradle(sys.argv[1:]))
+        sys.exit(run_tests(sys.argv[1:]))
     else:
         sys.exit(Check(token).run(sys.argv[1:]))

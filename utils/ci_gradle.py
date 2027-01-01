@@ -37,12 +37,12 @@ def run_gradle(command, on_line=None):
     totals = None
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     for raw in process.stdout:
+        if on_line:
+            on_line(raw)
         sys.stdout.buffer.write(raw)
         sys.stdout.buffer.flush()
         if b" actionable task" in raw:
             totals = re.match(r"^(\d+) actionable tasks?: (.*)", raw.decode(errors="replace")) or totals
-        if on_line:
-            on_line(raw)
     result = process.wait()
     if path := os.getenv("GITHUB_STEP_SUMMARY"):
         try:
