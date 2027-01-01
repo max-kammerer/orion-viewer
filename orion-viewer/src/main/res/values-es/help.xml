@@ -18,5 +18,4 @@
     <string name="dictionary_help">Abre un diccionario externo. Elija la aplicación de diccionario adecuada en Opciones.</string>
     <string name="tap_help">Las zonas de pulsación permiten al usuario vincular distintas partes de la pantalla del dispositivo a comandos de uso común. Hay celdas de 3x3 en las que el usuario puedes definir acciones para pulsaciones cortas (etiqueta superior) y largas (etiqueta inferior).</string>
     <string name="bookmarks_export_help">Permite al usuario exportar marcadores (para todos los libros o el actual) Los marcadores se exportan a un archivo xml con el nombre del documento abierto más el sufijo bookmarks.xml o all_bookmarks.xml. Esta opción está disponible en el menú Marcadores.</string>
-    <string name="menu_help"></string>
 </resources>

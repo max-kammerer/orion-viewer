@@ -15,5 +15,4 @@
     <string name="dictionary_help">פותח מילון חיצוני. בחר יישום מילון מתאים באפשרויות.</string>
     <string name="tap_help">אזורי נגיעה לאפשר למשתמש לקשר חלקים שונים של מסך לפקודות נפוצות. בתאים 3x3 משתמש יכול להגדיר פעולות ללחיצה קצרה (תווית עליונה) וללחיצה ארוכה (תווית תחתונה.</string>
     <string name="bookmarks_export_help">לאפשר למשתמש לייצא את הסימניות (לכל הספרים או לזו נוכחית). סימניות מיוצאות לקובץ XML עם שמו של ספר נפתח + [bookmarks.xml או all_bookmarks.xml] הסיומת. אפשרות זו נמצאת בתפריט סימניות.</string>
-    <string name="menu_help"></string>
 </resources>

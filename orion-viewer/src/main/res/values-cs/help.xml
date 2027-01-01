@@ -18,5 +18,4 @@
     <string name="dictionary_help">Otevře externí slovník. V Nastavení vyberte příslušnou aplikaci Slovník.</string>
     <string name="tap_help">Dotykové zóny umožňují uživateli propojit různé části obrazovky zařízení s běžně používanými příkazy. Jsou zde buňky 3x3, kde uživatel může definovat akce pro krátké (horní štítek) a dlouhé (dolní štítek) kliknutí.</string>
     <string name="bookmarks_export_help">Povolit uživateli exportovat záložky (pro všechny knihy nebo pro aktuální). Záložky se exportují do xml souboru s názvem otevřené knihy + příponou [bookmarks.xml nebo all_bookmarks.xml]. Tato možnost je dostupná v nabídce obrazovky Záložky.</string>
-    <string name="menu_help"></string>
 </resources>

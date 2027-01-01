@@ -18,5 +18,4 @@
     <string name="dictionary_help">打开外部字典. 在选项中设定合适的字典程序.</string>
     <string name="tap_help">触摸区域使得用户能够自由设定触摸屏幕不同区域时的动作 这里有 3x3 个格子, 用户可以自由定义短按(顶部标签)和长按(底部标签)的动作.</string>
     <string name="bookmarks_export_help">用户可以导出书签 (所有书籍或者当前书籍). 书签导出为xml格式, 文件名为书籍名 + [bookmarks.xml 或 all_bookmarks.xml] 后缀. 这个功能在书签页面的菜单中.</string>
-    <string name="menu_help"></string>
 </resources>

@@ -15,5 +15,4 @@
     <string name="dictionary_help">Abre o Dicionário Externo. Selecione a aplicação de dicionário nas Configurações.</string>
     <string name="tap_help">As zonas de toque permitem ao utilizador mapear diferentes áreas do ecrã para comandos frequentes. A grade de 3x3 células permite definir ações para toque curto (rótulo superior) e toque longo (rótulo inferior).</string>
     <string name="bookmarks_export_help">Permite ao utilizador exportar favoritos (de todos os livros ou do livro atual). Os favoritos são exportados para um ficheiro xml com o nome do livro aberto + sufixo [bookmarks.xml ou all_bookmarks.xml]. Esta opção está disponível no menu do ecrã de Favoritos.</string>
-    <string name="menu_help"></string>
 </resources>

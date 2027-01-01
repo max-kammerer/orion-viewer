@@ -15,5 +15,4 @@
     <string name="option_help">Paràmetres de l\'aplicació</string>
     <string name="tap_help">La zona de toc permet l\'usuari de vincular diferents parts de la pantalla amb les ordres d\'ús més freqüent. Hi trobareu cel·les de 3x3 en què l\'usuari podrà definir accions per a clics curts (etiqueta superior) i clics llargs (etiqueta inferior).</string>
     <string name="bookmarks_export_help">Permet l\'usuari d\'exportar els marcadors de text (per a tots els textos o només per a l\'actual). Els marcadors de text s\'exporten a un fitxer xml amb el nom del document obert + el sufix [bookmarks.xml o all_bookmarks.xml]. Aquesta opció està disponible al menú de Marcadors .</string>
-    <string name="menu_help"></string>
 </resources>

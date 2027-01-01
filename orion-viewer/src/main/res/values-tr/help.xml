@@ -18,5 +18,4 @@
     <string name="dictionary_help">Harici sözlüğü açar. Ayarlarda uygun sözlük uygulamasını seçin.</string>
     <string name="tap_help">Dokunma bölgeleri, kullanıcının cihaz ekranının farklı bölümlerini yaygın olarak kullanılan komutlara bağlamasına olanak tanır. Kullanıcının kısa (üst etiket) ve uzun (alt etiket) tıklamalara yönelik eylemleri tanımlayabileceği 3x3 hücre vardır.</string>
     <string name="bookmarks_export_help">Kullanıcının yer işaretlerini dışa aktarmasına izin ver (tüm kitaplar için veya mevcut kitap için). Yer imleri, açılan kitabın adı + [bookmarks.xml veya all_bookmarks.xml] son ekiyle xml dosyasına aktarılır. Bu seçenek yer işaretleri ekran menüsünde mevcuttur.</string>
-    <string name="menu_help"></string>
 </resources>

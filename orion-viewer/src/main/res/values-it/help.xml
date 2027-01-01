@@ -18,5 +18,4 @@
     <string name="dictionary_help">Apre il Dizionario. Selezionare il dizionario desiderato nelle Opzioni.</string>
     <string name="tap_help">Le Zone Tocco consentono di associare comandi specifici al tocco di una parte delle schermo. Ci sono 3x3 celle; per ciascuna, l\'utente può definire l\'azione associata a un tocco breve (etichetta in alto) o lungo (etichetta in basso).</string>
     <string name="bookmarks_export_help">Consente all\'utente di esportare i segnalibri per il libro corrente o per tutti i libri. I segnalibri sono esportati in un file XML, chiamato nome_del_libro + bookmarks.xml oppure all_bookmarks.xml.</string>
-    <string name="menu_help"></string>
 </resources>
