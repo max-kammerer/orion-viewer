@@ -44,4 +44,33 @@ abstract class OrionTaskTimePlugin implements Plugin<Gradle> {
 
 if (gradle.parent == null) {
     apply plugin: OrionTaskTimePlugin
+
+    // Inspect the active ABI after AGP has configured CMake, before Ninja updates its outputs.
+    def logs = System.getenv('ORION_NINJA_LOGS')
+    if (logs) {
+        gradle.taskGraph.beforeTask { task ->
+            if (!task.name.startsWith('buildCMakeDebug[')) return
+            def target = [mupdfModule: 'mupdf_java', djvuModule: 'djvu'][task.project.name]
+            if (!target) return
+            try {
+                // AGP outputs .../cxx/Debug/<hash>/obj/<abi>. Stale hashes can coexist in the cache.
+                def obj = task.outputs.files.singleFile
+                def hash = obj.parentFile.parentFile.name
+                def dir = task.project.file(".cxx/Debug/${hash}/${obj.name}")
+                def cache = new File(dir, 'CMakeCache.txt')
+                def ninja = cache.readLines().find { it.startsWith('CMAKE_MAKE_PROGRAM:') }.split('=', 2)[1]
+                def log = new File(logs, "${target}-${obj.name}.log")
+                def process = new ProcessBuilder(ninja, '-n', '-d', 'explain', target)
+                        .directory(dir).redirectErrorStream(true).redirectOutput(log).start()
+                if (!process.waitFor(15, java.util.concurrent.TimeUnit.SECONDS)) {
+                    process.destroyForcibly()
+                    log.append('Ninja dry run timed out\n')
+                } else if (process.exitValue()) {
+                    log.append("Ninja dry run failed (${process.exitValue()})\n")
+                }
+            } catch (Exception e) {
+                task.logger.warn("Cannot inspect Ninja for ${task.path}: ${e.message}")
+            }
+        }
+    }
 }

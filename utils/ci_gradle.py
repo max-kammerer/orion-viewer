@@ -4,10 +4,43 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
+from collections import Counter
+from html import escape
 from pathlib import Path
 
 
-def write_summary(path, totals, timings):
+def ninja_report(log):
+    lines = log.read_text(errors="replace").splitlines()
+    objects = sum("Building " in line and " object " in line for line in lines)
+    if "ninja: no work to do." in lines:
+        return f"{log.stem} · no work to do"
+    if not lines or lines[-1].startswith("Ninja dry run"):
+        return f"{log.stem} · " + "\n".join(lines[-3:] or ["no Ninja output"])
+
+    inputs = Counter()
+    other = []
+    for line in lines:
+        if not line.startswith("ninja explain: ") or line.endswith(" is dirty") or "phony edge" in line:
+            continue
+        reason = line.removeprefix("ninja explain: ")
+        if " older than most recent input " in reason:
+            path = reason.split(" older than most recent input ", 1)[1].rsplit(" (", 1)[0]
+            inputs[path] += 1
+        elif len(other) < 3:
+            other.append(reason)
+
+    result = [f"{log.stem} · {objects} object file{'s' if objects != 1 else ''} scheduled for compilation"]
+    ndk = sum(count for path, count in inputs.items() if "/ndk/" in path)
+    if ndk:
+        result.append(f"  {ndk} × newer NDK inputs")
+    for path, count in inputs.most_common(3):
+        result.append(f"  {count} × newer input {path.removeprefix(os.getcwd() + '/')}")
+    result.extend(f"  {reason}" for reason in other)
+    return "\n".join(result)
+
+
+def write_summary(path, totals, timings, ninja_logs=None):
     api = os.getenv("EMULATOR_API")
     label = f"API {api}" if api else "Generate APKs"
     with open(path, "a", encoding="utf-8") as out:
@@ -42,15 +75,30 @@ def write_summary(path, totals, timings):
                 print(f"| `{name}` | {int(ms) / 1000:.2f} s | {outcome} |", file=out)
             print("\nTask durations can overlap.\n\n</details>\n", file=out)
 
+        if ninja_logs:
+            reports = [ninja_report(log) for log in sorted(ninja_logs.glob("*.log"))]
+            if reports:
+                print("<details><summary>Ninja rebuild reasons</summary>\n", file=out)
+                print("<pre>" + escape("\n\n".join(reports)) + "</pre>\n\n</details>\n", file=out)
+
 
 def run_gradle(command, on_line=None):
     totals = None
     timings = []
     path = os.getenv("GITHUB_STEP_SUMMARY")
+    ninja_logs = None
+    env = os.environ.copy()
     if path and "-Porion.CIBuild=true" in command:
         script = Path(__file__).with_name("ci_task_times.init.gradle")
         command = [*command, "--init-script", str(script)]
-    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if os.getenv("NATIVE_BUILD_HIT") in ("true", "false"):
+            try:
+                Path("build/reports").mkdir(parents=True, exist_ok=True)
+                ninja_logs = Path(tempfile.mkdtemp(prefix="ninja-", dir="build/reports")).resolve()
+                env["ORION_NINJA_LOGS"] = str(ninja_logs)
+            except OSError as error:
+                print(f"::warning::Could not set up Ninja diagnostics ({error})")
+    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
     for raw in process.stdout:
         if on_line:
             on_line(raw)
@@ -64,7 +112,7 @@ def run_gradle(command, on_line=None):
     result = process.wait()
     if path:
         try:
-            write_summary(path, totals, timings)
+            write_summary(path, totals, timings, ninja_logs)
         except OSError as error:
             print(f"::warning::Could not report Gradle tasks ({error})")
     return result
