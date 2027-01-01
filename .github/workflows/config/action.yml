@@ -17,14 +17,15 @@ runs:
       with:
         cache-provider: external
 
-    # Match the basic provider's absolute paths and key prefix to reuse existing archives.
+    # Limit fallback to the current UTC quarter so unused dependencies don't carry over indefinitely.
     - name: Configure Gradle dependency cache
       id: gradle-home
       shell: bash
       env:
         BUILD_HASH: ${{ hashFiles('**/*.gradle*', '!utils/*.init.gradle', '**/gradle-wrapper.properties', 'buildSrc/**/Versions.kt', 'buildSrc/**/Dependencies.kt', 'gradle/*.versions.toml', '**/versions.properties') }}
       run: |
-        prefix="setup-java-$RUNNER_OS-${RUNNER_ARCH,,}-gradle-"
+        quarter=$(date -u +%Y-Q%q)
+        prefix="setup-java-$RUNNER_OS-${RUNNER_ARCH,,}-gradle-$quarter-"
         echo "home=${GRADLE_USER_HOME:-$HOME/.gradle}" >> "$GITHUB_OUTPUT"
         echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
         echo "key=$prefix$BUILD_HASH" >> "$GITHUB_OUTPUT"
