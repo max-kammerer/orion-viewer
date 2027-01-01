@@ -1,3 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="recent_continue_reading"></string>
+    <string name="file_manager_fodlers"></string>
+    <string name="recent_file_details"></string>
+    <string name="recent_file_unavailable"></string>
+    <string name="file_manager_primary_storage"></string>
+    <string name="file_manager_nav_locations"></string>
+    <string name="file_manager_internal_storage"></string>
+    <string name="file_manager_opened"></string>
+    <string name="file_manager_modified"></string>
+    <string name="file_manager_sdcard"></string>
+    <string name="file_manager_history"></string>
+    <string name="recent_remove"></string>
+    <string name="recent_copy_path"></string>
+    <string name="file_manager_nav_settings"></string>
+    <string name="recent_local_copy"></string>
+    <string name="recent_page_position"></string>
+    <string name="recent_show_in_folder"></string>
+    <string name="file_manager_path"></string>
+    <string name="file_manager_contribution"></string>
+    <string name="file_manager_nav_system_select"></string>
+    <string name="file_manager_nav_other"></string>
+    <string name="recent_actions"></string>
+    <string name="recent_file_access_denied"></string>
+    <string name="recent_copy_unavailable"></string>
+    <string name="file_manager_up"></string>
+    <string name="file_manager_documents"></string>
+    <string name="file_manager_grant_read_permissions"></string>
+    <string name="file_manager_nav_exit"></string>
+    <string name="file_manager_nav_open"></string>
+    <string name="file_manager_title"></string>
+    <string name="recent_folder_unavailable"></string>
+    <string name="file_manager_select_tip"></string>
+    <string name="file_manager_downloads"></string>
 </resources>
