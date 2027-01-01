@@ -8,15 +8,23 @@ import android.widget.FrameLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.Espresso.pressBack
+import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.longClick
+import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
+import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.RootMatchers.isDialog
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.uiautomator.By
-import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.Until
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Test
 import universe.constellation.orion.viewer.LastPageInfo
+import universe.constellation.orion.viewer.Permissions
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.cacheContentFolder
 import universe.constellation.orion.viewer.filemanager.OrionFileManagerActivity
@@ -136,28 +144,30 @@ class RecentBooksTest {
     private fun checkUnavailableBook(file: File, isCopy: Boolean) {
         val books = RecentBooks(prefs)
         books.opened(book(file.path))
-        val device = UiDevice.getInstance(inst)
-        val message = By.res("android", "message")
         fun readDialog(): String {
-            val text = requireNotNull(device.wait(Until.findObject(message), 5000)).text
-            assertEquals(!isCopy, device.hasObject(By.res("android", "button3")))
-            device.pressBack()
-            assertTrue(device.wait(Until.gone(message), 5000))
+            lateinit var text: String
+            onView(withId(android.R.id.message)).inRoot(isDialog()).check { view, error ->
+                if (error != null) throw error
+                text = (view as TextView).text.toString()
+                assertEquals(!isCopy, view.rootView.findViewById<View>(android.R.id.button3)?.isShown == true)
+            }
+            pressBack()
             return text
-        }
-        fun tap(text: Int) {
-            val item = device.wait(Until.findObject(By.text(context.getString(text))), 5000)
-            requireNotNull(item) { context.getString(text) }.click()
         }
         val intent = Intent(context, OrionFileManagerActivity::class.java)
             .putExtra(OrionFileManagerActivity.OPEN_RECENTS_TAB, true)
         ActivityScenario.launch<OrionFileManagerActivity>(intent).use { scenario ->
+            var permissionDialog = false
+            scenario.onActivity { permissionDialog = !Permissions.hasReadStoragePermission(it) }
+            if (permissionDialog) {
+                onView(withText(R.string.permission_directory_warning)).check(matches(isDisplayed()))
+                pressBack()
+            }
             scenario.onActivity { activity ->
                 activity.supportFragmentManager.fragments.filterIsInstance<RecentListFragment>().single()
                     .showBooks(books)
             }
-            val more = By.res(context.packageName, "recent_more")
-            requireNotNull(device.wait(Until.findObject(By.text(file.name)), 5000)).click()
+            onView(withText(file.name)).perform(click())
             val text = readDialog()
             if (isCopy) {
                 assertTrue(text, text.contains(file.name) && !text.contains(file.parent!!))
@@ -166,13 +176,13 @@ class RecentBooksTest {
                 assertTrue(text, text.contains(file.path))
                 assertTrue(text, text.contains(context.getString(R.string.recent_file_unavailable)))
             }
-            requireNotNull(device.wait(Until.findObject(more), 5000)).click()
-            tap(R.string.recent_file_details)
+            onView(withId(R.id.recent_more)).perform(click())
+            onView(withText(R.string.recent_file_details)).perform(click())
             assertEquals(text, readDialog())
             assertEquals(1, books.entries.size)
-            requireNotNull(device.wait(Until.findObject(more), 5000)).click()
-            tap(R.string.recent_remove)
-            assertTrue(device.wait(Until.gone(more), 5000))
+            onView(withId(R.id.recent_more)).perform(click())
+            onView(withText(R.string.recent_remove)).perform(click())
+            onView(withId(R.id.recent_more)).check(doesNotExist())
             assertTrue(RecentBooks(prefs).entries.isEmpty())
         }
     }
