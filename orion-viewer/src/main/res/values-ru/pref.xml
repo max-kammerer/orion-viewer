@@ -133,4 +133,5 @@
     <string name="settings_imported">Настройки импортированы. Часть из них применится после перезапуска приложения</string>
     <string name="settings_import_failed">Файл не является файлом настроек Orion Viewer</string>
     <string name="settings_transfer_failed">Не удалось открыть файл: %1$s</string>
+    <string name="pref_color_mode_desc" translatable="false"></string>
 </resources>
