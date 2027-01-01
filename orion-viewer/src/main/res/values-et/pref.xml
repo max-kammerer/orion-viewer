@@ -127,4 +127,5 @@
     <string name="walk_rows_rtl">Read paremalt vasakule</string>
     <string name="walk_columns_rtl">Veerud paremalt vasakule</string>
     <string name="pref_category_tap_navigation">Liikumine puutel</string>
+    <string name="pref_color_mode_desc" translatable="false"></string>
 </resources>
