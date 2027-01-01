@@ -13,6 +13,10 @@ on:
     branches:
       - master
       - dev**
+    # Skip translation-only PRs. Mixed PRs and pushes after merge still run CI.
+    paths-ignore:
+      - 'orion-viewer/src/main/res/values-[a-z][a-z]/*.xml'
+      - 'orion-viewer/src/main/res/values-[a-z][a-z]-r[A-Z][A-Z]/*.xml'
   workflow_dispatch:
     inputs:
       suite:
