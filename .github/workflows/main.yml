@@ -141,7 +141,8 @@ jobs:
       ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 170
       EMULATOR_API: ${{ matrix.api }}
       TEST_RESULTS: orion-viewer/build/outputs/androidTest-results/connected/debug
-      PUBLISH_PROGRESS: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+      # Manual checks can appear on an earlier push of the same commit. Keep the job summary only.
+      PUBLISH_PROGRESS: ${{ github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) }}
       CHECKS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
