@@ -2,7 +2,7 @@
 <resources>
     <string name="fileopen_error_during_intent_processing">Erreur lors du traitement des intentions</string>
     <string name="fileopen_private_resource_access">Accès au fichier privé</string>
-    <string name="fileopen_private_resource_access_info">Vous ne pouvez pas lire le fichier directement, choisissez une des options ci-dessous :</string>
+    <string name="fileopen_private_resource_access_info">Vous ne pouvez pas lire le fichier directement, choisissez une des options ci-dessous :</string>
     <string name="fileopen_permission_dialog">Impossible d\'accéder directement au fichier</string>
     <string name="fileopen_permission_dialog_info">Veuillez accorder des permissions de fichier pour l\'accéder directement ou choisissez l\'option ci-dessous :</string>
     <string name="fileopen_permissions_grant_read">Autoriser la lecture du stockage…</string>
@@ -23,4 +23,21 @@
     <string name="string_exception">Exception</string>
     <string name="string_cause">Cause</string>
     <string name="fileopen_cant_open">Impossible d\'ouvrir le document : %s.</string>
+    <string name="string_intent"></string>
+    <string name="fileopen_content_unsupported"></string>
+    <string name="fileopen_source_unavailable_info"></string>
+    <string name="fileopen_incomplete_file"></string>
+    <string name="fileopen_content_acsm"></string>
+    <string name="crash_on_book_opening_no_engine_library"></string>
+    <string name="fileopen_content_archive"></string>
+    <string name="fileopen_source_unavailable_message"></string>
+    <string name="fileopen_content_zeros"></string>
+    <string name="fileopen_content_web_page"></string>
+    <string name="fileopen_error_during_intent_processing_info"></string>
+    <string name="fileopen_content_unreadable"></string>
+    <string name="fileopen_content_other"></string>
+    <string name="fileopen_content_text"></string>
+    <string name="crash_on_intent_opening_title"></string>
+    <string name="fileopen_source_unavailable"></string>
+    <string name="fileopen_content_mht"></string>
 </resources>
