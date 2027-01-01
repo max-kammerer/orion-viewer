@@ -40,7 +40,7 @@ runs:
       if: steps.restore-ndk.outputs.cache-hit != 'true'
       shell: bash
       run: |
-        sdkmanager --install "ndk;$ORION_NDK_VERSION"
+        "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ORION_NDK_VERSION"
         # A reinstall of this pinned version must not make Ninja's inputs newer than cached objects.
         # Native cache keys and their fallback prefixes both include the exact NDK version.
         find "$ANDROID_HOME/ndk/$ORION_NDK_VERSION" -type f -exec touch -m -d '2000-01-01 UTC' {} +
