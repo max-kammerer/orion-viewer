@@ -78,13 +78,4 @@
     <string name="custom_colors_preset">编辑这些设置切换到自定义颜色。</string>
     <string name="custom_colors_invalid">输入 6 位十六进制数字，例如 #12AB34。</string>
     <string name="custom_colors_same">文本和背景使用不同颜色。</string>
-    <string name="ACBD" translatable="false"></string>
-    <string name="about_discussions_ru" translatable="false"></string>
-    <string name="BDAC" translatable="false"></string>
-    <string name="about_bug_reporting" translatable="false"></string>
-    <string name="BADC" translatable="false"></string>
-    <string name="reading_color_sample" translatable="false"></string>
-    <string name="ABCD" translatable="false"></string>
-    <string name="about_discussions" translatable="false"></string>
-    <string name="app_name" translatable="false"></string>
 </resources>

@@ -78,13 +78,4 @@
     <string name="option_dialog_preview">Предпросмотр</string>
     <string name="option_dialog_close">Закрыть</string>
     <string name="option_dialog_apply">Применить и закрыть</string>
-    <string name="ACBD" translatable="false"></string>
-    <string name="about_discussions_ru" translatable="false"></string>
-    <string name="BDAC" translatable="false"></string>
-    <string name="about_bug_reporting" translatable="false"></string>
-    <string name="BADC" translatable="false"></string>
-    <string name="reading_color_sample" translatable="false"></string>
-    <string name="ABCD" translatable="false"></string>
-    <string name="about_discussions" translatable="false"></string>
-    <string name="app_name" translatable="false"></string>
 </resources>
