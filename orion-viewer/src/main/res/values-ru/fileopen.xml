@@ -9,7 +9,6 @@
     <string name="fileopen_source_unavailable">Файл недоступен</string>
     <string name="fileopen_source_unavailable_info">Приложение, поделившееся файлом (%1$s), больше не даёт к нему доступ: %2$s. Пожалуйста, откройте или отправьте файл из того приложения ещё раз, или:</string>
     <string name="fileopen_source_unavailable_message">Приложение, поделившееся файлом (%1$s), больше не даёт к нему доступ: %2$s. Пожалуйста, откройте или отправьте файл из того приложения ещё раз.</string>
-
     <string name="fileopen_permissions_grant_read">Предоставить права на чтение диска…</string>
     <string name="fileopen_save_to_file">Сохранить в новый файл…</string>
     <string name="fileopen_open_in_temporary_file">Открыть через временный файл</string>
@@ -21,8 +20,8 @@
     <string name="string_cause">Причина</string>
     <string name="crash_on_book_opening_title">Ошибка при открытии файла</string>
     <string name="crash_on_intent_opening_title">Ошибка при обработке интента</string>
-    <string name="crash_on_book_opening_message_header">Ошибка при открытии файла \`%1$s\`. Пожалуйста, отправьте сообщение об ошибке:</string>
-    <string name="crash_on_book_opening_message_header_panel">Ошибка при открытии файла \`%1$s\`:</string>
+    <string name="crash_on_book_opening_message_header">Ошибка при открытии файла %1$s. Пожалуйста, отправьте сообщение об ошибке:</string>
+    <string name="crash_on_book_opening_message_header_panel">Ошибка при открытии файла %1$s:</string>
     <string name="crash_on_book_opening_encrypted">Зашифрованный документ</string>
     <string name="string_send">Отправить…</string>
     <string name="send_report_header">[Пожалуйста, укажите дополнительную информацию (как воспроизвести проблему)]</string>
