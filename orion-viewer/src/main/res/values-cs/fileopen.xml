@@ -17,8 +17,8 @@
     <string name="string_cause">Příčina</string>
     <string name="crash_on_book_opening_title">Chyba při otevírání souboru</string>
     <string name="crash_on_intent_opening_title">Při zpracování záměru došlo k chybě</string>
-    <string name="crash_on_book_opening_message_header">Chyba při otevírání souboru \`%1$s\`. Nahlaste prosím problém:</string>
-    <string name="crash_on_book_opening_message_header_panel">Chyba při otevírání souboru \`%1$s\`:</string>
+    <string name="crash_on_book_opening_message_header">Chyba při otevírání souboru %1$s. Nahlaste prosím problém:</string>
+    <string name="crash_on_book_opening_message_header_panel">Chyba při otevírání souboru %1$s:</string>
     <string name="crash_on_book_opening_encrypted">Šifrovaný dokument</string>
     <string name="string_send">Odeslat…</string>
     <string name="send_report_header">[Uveďte prosím další podrobnosti (kroky pro reprodukci problému)]</string>
@@ -26,4 +26,18 @@
     <string name="fileopen_cant_open">Dokument nelze otevřít: %s.</string>
     <string name="fileopen_file_is_emppty">soubor je prázdný</string>
     <string name="fileopen_no_pages">dokument nemá žádné stránky</string>
+    <string name="fileopen_content_unsupported"></string>
+    <string name="fileopen_source_unavailable_info"></string>
+    <string name="fileopen_incomplete_file"></string>
+    <string name="fileopen_content_acsm"></string>
+    <string name="crash_on_book_opening_no_engine_library"></string>
+    <string name="fileopen_content_archive"></string>
+    <string name="fileopen_source_unavailable_message"></string>
+    <string name="fileopen_content_zeros"></string>
+    <string name="fileopen_content_web_page"></string>
+    <string name="fileopen_content_unreadable"></string>
+    <string name="fileopen_content_other"></string>
+    <string name="fileopen_content_text"></string>
+    <string name="fileopen_source_unavailable"></string>
+    <string name="fileopen_content_mht"></string>
 </resources>
