@@ -1,43 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fileopen_error_during_intent_processing">Chyba počas spracovania zámeru</string>
-    <string name="string_intent"></string>
-    <string name="fileopen_cant_open"></string>
-    <string name="fileopen_file_is_emppty"></string>
-    <string name="fileopen_permission_dialog_info"></string>
-    <string name="fileopen_private_resource_access_info"></string>
-    <string name="fileopen_content_unsupported"></string>
-    <string name="string_cause"></string>
-    <string name="fileopen_open_recent_files"></string>
-    <string name="fileopen_source_unavailable_info"></string>
-    <string name="crash_on_book_opening_title"></string>
-    <string name="fileopen_report_error_by_github_and_return"></string>
-    <string name="fileopen_incomplete_file"></string>
-    <string name="fileopen_content_acsm"></string>
-    <string name="fileopen_permission_dialog"></string>
-    <string name="fileopen_private_resource_access"></string>
-    <string name="crash_on_book_opening_no_engine_library"></string>
-    <string name="fileopen_content_archive"></string>
-    <string name="fileopen_source_unavailable_message"></string>
-    <string name="string_exception"></string>
-    <string name="fileopen_content_zeros"></string>
-    <string name="error_on_file_saving_title"></string>
-    <string name="crash_on_book_opening_message_header_panel"></string>
-    <string name="fileopen_content_web_page"></string>
-    <string name="fileopen_no_pages"></string>
-    <string name="fileopen_error_during_intent_processing_info"></string>
-    <string name="crash_on_book_opening_message_header"></string>
-    <string name="fileopen_content_unreadable"></string>
-    <string name="fileopen_content_other"></string>
-    <string name="crash_on_book_opening_encrypted"></string>
-    <string name="fileopen_permissions_grant_read"></string>
-    <string name="fileopen_content_text"></string>
-    <string name="crash_on_intent_opening_title"></string>
-    <string name="fileopen_open_in_temporary_file"></string>
-    <string name="send_report_header"></string>
-    <string name="fileopen_source_unavailable"></string>
-    <string name="fileopen_report_error_by_email_and_return"></string>
-    <string name="fileopen_save_to_file"></string>
-    <string name="string_send"></string>
-    <string name="fileopen_content_mht"></string>
 </resources>

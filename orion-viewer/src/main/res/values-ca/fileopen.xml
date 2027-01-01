@@ -26,18 +26,4 @@
     <string name="fileopen_no_pages">El document no té pàgines</string>
     <string name="fileopen_error_during_intent_processing">Error en processar la sol·licitud</string>
     <string name="send_report_header">[Dóna\'n més detalls (passes per reproduir la incidència)]</string>
-    <string name="fileopen_content_unsupported"></string>
-    <string name="fileopen_source_unavailable_info"></string>
-    <string name="fileopen_incomplete_file"></string>
-    <string name="fileopen_content_acsm"></string>
-    <string name="crash_on_book_opening_no_engine_library"></string>
-    <string name="fileopen_content_archive"></string>
-    <string name="fileopen_source_unavailable_message"></string>
-    <string name="fileopen_content_zeros"></string>
-    <string name="fileopen_content_web_page"></string>
-    <string name="fileopen_content_unreadable"></string>
-    <string name="fileopen_content_other"></string>
-    <string name="fileopen_content_text"></string>
-    <string name="fileopen_source_unavailable"></string>
-    <string name="fileopen_content_mht"></string>
 </resources>

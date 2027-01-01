@@ -26,18 +26,4 @@
     <string name="string_intent">நோக்கம்</string>
     <string name="string_cause">காரணம்</string>
     <string name="fileopen_file_is_emppty">கோப்பு காலியாக உள்ளது</string>
-    <string name="fileopen_content_unsupported"></string>
-    <string name="fileopen_source_unavailable_info"></string>
-    <string name="fileopen_incomplete_file"></string>
-    <string name="fileopen_content_acsm"></string>
-    <string name="crash_on_book_opening_no_engine_library"></string>
-    <string name="fileopen_content_archive"></string>
-    <string name="fileopen_source_unavailable_message"></string>
-    <string name="fileopen_content_zeros"></string>
-    <string name="fileopen_content_web_page"></string>
-    <string name="fileopen_content_unreadable"></string>
-    <string name="fileopen_content_other"></string>
-    <string name="fileopen_content_text"></string>
-    <string name="fileopen_source_unavailable"></string>
-    <string name="fileopen_content_mht"></string>
 </resources>
