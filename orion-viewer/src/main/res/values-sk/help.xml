@@ -1,3 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="escape"></string>
+    <string name="option_help"></string>
+    <string name="general_usage_step1"></string>
+    <string name="general_usage_step2"></string>
+    <string name="zoom"></string>
+    <string name="tap_help"></string>
+    <string name="menu_help"></string>
+    <string name="apply"></string>
+    <string name="dictionary_help"></string>
+    <string name="bookmarks_export_help"></string>
+    <string name="general_usage"></string>
+    <string name="navigation_help"></string>
+    <string name="general_usage_step3"></string>
+    <string name="rotation"></string>
+    <string name="crop"></string>
+    <string name="general_usage_step4"></string>
 </resources>
