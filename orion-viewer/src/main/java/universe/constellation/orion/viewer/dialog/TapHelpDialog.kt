@@ -94,7 +94,7 @@ class TapHelpDialog : DialogFragment(R.layout.tap)  {
     ): AppCompatImageView {
         val imageView = AppCompatImageView(requireContext())
         val res =
-            if (isNext) R.drawable.tap_help_forward else if (isPrev) R.drawable.tap_help_back else R.drawable.new_outline
+            if (isNext) R.drawable.new_forward else if (isPrev) R.drawable.new_back else R.drawable.new_outline
 
         imageView.setImageResource(res)
         imageView.setColorFilter((color or (255 shl 24)))

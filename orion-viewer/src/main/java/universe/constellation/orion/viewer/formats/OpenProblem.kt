@@ -18,7 +18,7 @@ sealed class OpenProblem {
 
     abstract val report: Throwable
 
-    /** The error whose message the dialog adds to [describe], if any. */
+    /** The original error shown on the fallback panel, if any. */
     open val error: Throwable? get() = null
 
     class Empty(private val description: String) : OpenProblem() {

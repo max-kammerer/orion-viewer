@@ -24,7 +24,6 @@ import android.text.format.DateFormat
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.core.view.isVisible
@@ -32,13 +31,15 @@ import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.prefs.RecentBook
 import java.text.NumberFormat
 import java.util.Date
-import java.util.Locale
 
 internal class RecentListAdapter(
     context: Context,
     entries: List<RecentBook>,
+    private val icons: FileIcons,
     private val onMore: (View, RecentBook) -> Unit
 ) : ArrayAdapter<RecentBook>(context, R.layout.recent_entry, R.id.fileName, entries) {
+
+    var showContinue = true
 
     private val dateFormat = DateFormat.getDateFormat(context)
     private val percentFormat = NumberFormat.getPercentInstance()
@@ -46,8 +47,8 @@ internal class RecentListAdapter(
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val row = super.getView(position, convertView, parent)
         val book = getItem(position)!!
-        row.findViewById<ImageView>(R.id.fileImage).setImageResource(getIconByNameExtension(book.name))
-        row.findViewById<View>(R.id.continue_reading).isVisible = position == 0
+        icons.bind(row.findViewById(R.id.fileImage), book.name)
+        row.findViewById<View>(R.id.continue_reading).isVisible = showContinue && position == 0
         row.findViewById<View>(R.id.reading_details).isVisible = book.progress != null
         book.progress?.let { progress ->
             row.findViewById<TextView>(R.id.reading_position).text = context.getString(
@@ -64,20 +65,3 @@ internal class RecentListAdapter(
         return row
     }
 }
-
-fun getIconByNameExtension(name: String): Int {
-    return when (name.fileExtensionLC) {
-        "pdf" -> R.drawable.pdf
-        "djvu", "djv" -> R.drawable.djvu
-        "xps", "oxps" -> R.drawable.xps
-        "xml" -> R.drawable.xml
-        "cbz", "tif", "tiff" -> R.drawable.cbz
-        else -> R.drawable.cbz
-    }
-}
-
-val String.fileExtension
-    get() = substringAfterLast('.', "")
-
-val String.fileExtensionLC
-    get() = fileExtension.lowercase(Locale.getDefault())

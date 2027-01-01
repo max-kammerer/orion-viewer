@@ -78,4 +78,20 @@
     <string name="custom_colors_preset">编辑这些设置切换到自定义颜色。</string>
     <string name="custom_colors_invalid">输入 6 位十六进制数字，例如 #12AB34。</string>
     <string name="custom_colors_same">文本和背景使用不同颜色。</string>
+    <string name="about_title">关于应用</string>
+    <string name="about_description">用于阅读 PDF、DjVu、XPS 和漫画的开源阅读器。</string>
+    <string name="about_project">GitHub 项目</string>
+    <string name="about_report_bug">报告问题</string>
+    <string name="about_discuss">GitHub 讨论区</string>
+    <string name="about_forum">4PDA 论坛（俄语）</string>
+    <string name="about_contact">给作者发邮件</string>
+    <string name="about_libraries">第三方库</string>
+    <string name="about_license">许可证</string>
+    <string name="about_authors">Michael Bogdanov 及其他贡献者</string>
+    <string name="about_contributors">贡献者</string>
+    <string name="about_artwork">插图和图标</string>
+    <string name="about_show_artwork">显示%1$s的作品</string>
+    <string name="about_hide_artwork">隐藏%1$s的作品</string>
+    <string name="about_translators">翻译人员</string>
+    <string name="about_missing_translator">如果我们遗漏了您的名字，请来信告诉我们。</string>
 </resources>

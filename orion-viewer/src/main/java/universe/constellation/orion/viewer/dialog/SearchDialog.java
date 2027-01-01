@@ -9,7 +9,6 @@ import android.content.DialogInterface;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -43,7 +42,6 @@ import universe.constellation.orion.viewer.layout.LayoutStrategy;
 import universe.constellation.orion.viewer.layout.SimpleLayoutStrategy;
 import universe.constellation.orion.viewer.prefs.GlobalOptions;
 import universe.constellation.orion.viewer.search.SearchTask;
-import universe.constellation.orion.viewer.util.ColorUtil;
 import universe.constellation.orion.viewer.util.Util;
 import universe.constellation.orion.viewer.view.ColorStuff;
 import universe.constellation.orion.viewer.view.DrawContext;
@@ -68,13 +66,11 @@ public class SearchDialog extends DialogFragment {
 
     private final SearchResultRenderer lastSearchResultRenderer = new SearchResultRenderer();
 
-    private static final int ALPHA = 150;
-
     public static SearchDialog newInstance() {
         SearchDialog fragment = new SearchDialog();
         Bundle args = new Bundle();
         fragment.setArguments(args);
-        fragment.setStyle(STYLE_NO_FRAME, R.style.Theme_AppCompat_Light_Dialog);
+        fragment.setStyle(STYLE_NO_FRAME, R.style.SearchDialog);
         return fragment;
     }
 
@@ -82,7 +78,6 @@ public class SearchDialog extends DialogFragment {
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         Dialog dialog = requireDialog();
         dialog.setCanceledOnTouchOutside(true);
-
 
         Window window = dialog.getWindow();
         window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -94,7 +89,6 @@ public class SearchDialog extends DialogFragment {
         wlp.y = toolbarHeight + 5;
 
         window.setAttributes(wlp);
-        window.setBackgroundDrawable(new ColorDrawable(ALPHA));
 
         dialog.setContentView(R.layout.search_dialog);
         View resultView = super.onCreateView(inflater, container, savedInstanceState);
@@ -102,9 +96,6 @@ public class SearchDialog extends DialogFragment {
         final Controller controller = orionViewerActivity.getController();
 
         searchField = dialog.findViewById(R.id.searchText);
-        searchField.getBackground().setAlpha(ALPHA);
-        int textColor = searchField.getTextColors().getDefaultColor();
-        searchField.setTextColor(ColorUtil.transformColor(textColor, orionViewerActivity.getFullScene().getColorStuff().getColorMatrix()));
 
         //the previous query, selected: enter continues it, typing replaces it
         searchField.setText(savedQuery(orionViewerActivity));
@@ -131,11 +122,9 @@ public class SearchDialog extends DialogFragment {
         });
 
         android.widget.ImageButton searchNext = dialog.findViewById(R.id.searchNext);
-        searchNext.getBackground().setAlpha(ALPHA);
         searchNext.setOnClickListener(v -> doSearch(searchField, controller.getCurrentPage(), +1, controller));
 
         android.widget.ImageButton searchPrev = dialog.findViewById(R.id.searchPrev);
-        searchPrev.getBackground().setAlpha(ALPHA);
         searchPrev.setOnClickListener(v -> doSearch(searchField, controller.getCurrentPage(), -1, controller));
 
         OrionDrawScene view = orionViewerActivity.getView();

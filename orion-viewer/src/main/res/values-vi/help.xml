@@ -4,9 +4,10 @@
     <string name="escape">Quay trở lại/Thoát.</string>
     <string name="general_usage">Cách sử dụng:</string>
     <string name="general_usage_step1">1. Mở tài liệu (mặc định phóng theo chiều rộng)</string>
-    <string name="general_usage_step2">2. Chọn hướng xoay phù hợp: dọc hoặc ngang</string>
-    <string name="general_usage_step3">3. Cắt lề, kích thước chữ sẽ thay đổi tùy vào lề (nếu phóng to theo chiều rộng đã chỉ định)</string>
-    <string name="general_usage_step4">4. Thưởng thức việc đọc!</string>
+    <string name="general_usage_step2">2. Chạm vào góc dưới bên phải để tiến hoặc góc trên bên trái để lùi. Các trang lớn được hiển thị từng phần.</string>
+    <string name="help_default_tap_zones">Các vùng chạm mặc định. Bạn có thể thay đổi trong phần cài đặt.</string>
+    <string name="general_usage_step3">3. Chạm vào giữa màn hình để mở trình đơn.</string>
+    <string name="general_usage_step4">4. Dùng hai ngón tay để thu phóng hoặc cắt lề trống trong trình đơn.</string>
     <string name="option_help">Các tham số ứng dụng</string>
     <string name="dictionary_help">Mở Từ điển Bên ngoài, Chọn ứng dụng Từ điển phù hợp trong Cài đặt.</string>
 </resources>

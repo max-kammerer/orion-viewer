@@ -45,34 +45,45 @@
                 android:id="@+id/problem_view"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_margin="5dp"
+                android:background="?android:attr/colorBackground"
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <ImageView
-                        android:id="@+id/crash_open_book"
-                        style="@style/Viewer_Dialog_Icon"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentLeft="true"
-                        app:srcCompat="@drawable/new_exit" />
+                <FrameLayout
+                    android:id="@+id/crash_top_actions"
+                    style="@style/ReaderTopBar">
 
                     <ImageView
                         android:id="@+id/crash_close"
-                        style="@style/Viewer_Dialog_Icon"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentRight="true"
+                        style="?attr/readerActionStyle"
+                        android:layout_gravity="left"
+                        android:contentDescription="@string/menu_exit_text"
+                        app:srcCompat="@drawable/new_exit" />
+
+                    <ImageView
+                        android:id="@+id/crash_error_icon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        app:srcCompat="@drawable/error_outline"
+                        app:tint="?attr/newMenuTint" />
+
+                    <ImageView
+                        android:id="@+id/crash_open_book"
+                        style="?attr/readerGroupedActionStyle"
+                        android:layout_gravity="right"
+                        android:contentDescription="@string/menu_open_text"
                         app:srcCompat="@drawable/new_folder_open" />
-                </RelativeLayout>
+                </FrameLayout>
 
                 <ScrollView
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="16dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="16dp"
+                    android:layout_marginBottom="16dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"

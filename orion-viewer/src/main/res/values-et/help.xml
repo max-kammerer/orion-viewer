@@ -7,9 +7,10 @@
     <string name="escape">Tagasi/Välju.</string>
     <string name="general_usage">Kasutamine toimib nii:</string>
     <string name="general_usage_step1">1. Ava dokument (vaikimisi suumitud laiusele)</string>
-    <string name="general_usage_step2">2. Vali sobilik paigutus: püstvaade või rõhtvaade</string>
-    <string name="general_usage_step3">3. Kadreeri veeriseid/äärejooni ja teksti suurus muutub vastavalt (kui oled määranud suumi laiuse alusel)</string>
-    <string name="general_usage_step4">4. Ja naudi lugemist!</string>
+    <string name="general_usage_step2">2. Edasi liikumiseks puuduta ekraani all paremal ja tagasi liikumiseks üleval vasakul. Suuri lehti kuvatakse osade kaupa.</string>
+    <string name="help_default_tap_zones">Vaikimisi puudutusalad. Neid saab seadistustes muuta.</string>
+    <string name="general_usage_step3">3. Menüü avamiseks puuduta ekraani keskosa.</string>
+    <string name="general_usage_step4">4. Suumi kahe sõrmega või kärbi menüü kaudu tühjad veerised.</string>
     <string name="option_help">Rakenduse parameetrid</string>
     <string name="navigation_help">Avab lehe paigutuse vaate. Kui loed koomikseid või vaatad pildiraamatut, siis saad valida sobiliku lehe paigutuse.</string>
     <string name="dictionary_help">Avab välise kausta. Seadistustes saad soovitud kausta valida.</string>

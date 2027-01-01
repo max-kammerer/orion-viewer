@@ -1,16 +1,21 @@
 package universe.constellation.orion.viewer.test.filemanager
 
 import android.os.SystemClock
+import android.view.View
+import android.widget.ListView
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
+import com.google.android.material.navigation.NavigationView
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import universe.constellation.orion.viewer.OrionFileSelectorActivity
 import universe.constellation.orion.viewer.R
+import universe.constellation.orion.viewer.filemanager.FileChooserAdapter
+import universe.constellation.orion.viewer.filemanager.describeStorages
 import universe.constellation.orion.viewer.test.framework.BaseTest
 
 /**
@@ -22,6 +27,59 @@ import universe.constellation.orion.viewer.test.framework.BaseTest
  * covers the very same code as the main file manager.
  */
 class FileManagerBackTest : BaseTest() {
+
+    @Test
+    fun locationsToggleInsideOpenWithoutClosingDrawer() {
+        ActivityScenario.launch(OrionFileSelectorActivity::class.java).use { scenario ->
+            scenario.onActivity { it.drawer.openDrawer(GravityCompat.START, false) }
+            fun toggle() {
+                scenario.onActivity { activity ->
+                    assertTrue(activity.findViewById<View>(R.id.nav_locations).performClick())
+                }
+            }
+            fun checkLocations(visible: Boolean) {
+                await("Location rows did not become visible=$visible") {
+                    var matched = false
+                    scenario.onActivity { activity ->
+                        val nav = activity.findViewById<NavigationView>(R.id.nav_view)
+                        val open = nav.menu.findItem(R.id.nav_open).subMenu!!
+                        val row = activity.storageRow()
+                        matched = activity.drawer.isDrawerOpen(GravityCompat.START) &&
+                                (open.size() > 2) == visible && (row != null) == visible
+                    }
+                    matched
+                }
+            }
+            checkLocations(false)
+            toggle()
+            checkLocations(true)
+            scenario.recreate()
+            checkLocations(true)
+            toggle()
+            checkLocations(false)
+            toggle()
+            checkLocations(true)
+            scenario.onActivity { assertTrue(it.storageRow()!!.performClick()) }
+            await("Choosing a location should close the drawer and show the folder") {
+                var selected = false
+                scenario.onActivity {
+                    val adapter = it.findViewById<ListView>(R.id.folderList).adapter as FileChooserAdapter
+                    selected = !it.drawer.isDrawerOpen(GravityCompat.START) &&
+                            adapter.currentFolder == it.describeStorages().first().file
+                }
+                selected
+            }
+        }
+    }
+
+    private fun OrionFileSelectorActivity.storageRow(): View? {
+        val nav = findViewById<NavigationView>(R.id.nav_view)
+        val rows = arrayListOf<View>()
+        nav.findViewsWithText(rows, describeStorages().first().description, View.FIND_VIEWS_WITH_TEXT)
+        return rows.firstOrNull { it.isShown }?.let {
+            generateSequence(it) { child -> child.parent as? View }.first { row -> row.isClickable }
+        }
+    }
 
     @Test
     fun backClosesOpenedDrawer() {

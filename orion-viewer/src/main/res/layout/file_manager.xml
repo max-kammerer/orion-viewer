@@ -16,18 +16,53 @@
             android:id="@+id/toolbar"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            app:layout_scrollFlags="scroll|enterAlways"
-            app:contentInsetStartWithNavigation="5dp" >
+            app:contentInsetStart="0dp"
+            app:contentInsetEnd="0dp"
+            app:contentInsetStartWithNavigation="0dp">
 
-            <com.google.android.material.tabs.TabLayout
-                android:id="@+id/sliding_tabs"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                app:layout_scrollFlags="scroll|enterAlways"
-                app:tabMode="auto"
-                app:tabIconTint="?attr/navIconTint"
-                app:tabTextAppearance="@style/TabNoAllCaps"
-                app:tabInlineLabel="true"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.tabs.TabLayout
+                    android:id="@+id/sliding_tabs"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    app:tabMode="fixed"
+                    app:tabPaddingStart="2dp"
+                    app:tabPaddingEnd="2dp"
+                    app:tabMinWidth="0dp"
+                    app:tabIconTint="?attr/navIconTint"
+                    app:tabTextAppearance="@style/TabNoAllCaps"
+                    app:tabInlineLabel="true" />
+
+                <EditText
+                    android:id="@+id/file_search_query"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:imeOptions="actionSearch"
+                    android:inputType="textNoSuggestions"
+                    android:maxLines="1"
+                    android:saveEnabled="false"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
+
+                <ImageButton
+                    android:id="@+id/file_search"
+                    style="@style/FileManagerButton"
+                    android:contentDescription="@string/menu_search_item"
+                    app:srcCompat="@drawable/new_search" />
+
+                <ImageButton
+                    android:id="@+id/file_sort"
+                    style="@style/FileManagerButton"
+                    android:contentDescription="@string/file_sort"
+                    app:srcCompat="@drawable/file_sort" />
+            </LinearLayout>
         </androidx.appcompat.widget.Toolbar>
 
 
@@ -61,13 +96,16 @@
 
     </LinearLayout>
 
-<!--    app:headerLayout="@layout/file_navigation"-->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"
+        android:theme="@style/FileDrawerTheme"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
+        app:headerLayout="@layout/file_drawer_header"
         app:menu="@menu/file_navigation"
+        app:itemHorizontalPadding="16dp"
+        app:subheaderInsetStart="16dp"
         app:itemIconPadding="10dp"
         app:itemIconTint="?attr/navIconTint"/>
 

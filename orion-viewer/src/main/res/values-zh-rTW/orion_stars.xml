@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orion_belt">獵戶座腰帶</string>
+    <string name="orion_betelgeuse">參宿四</string>
+    <string name="orion_bellatrix">參宿五</string>
+    <string name="orion_saiph">參宿六</string>
+    <string name="orion_rigel">參宿七</string>
+</resources>

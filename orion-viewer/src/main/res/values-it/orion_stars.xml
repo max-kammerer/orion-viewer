@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orion_belt">Cintura di Orione</string>
+    <string name="orion_betelgeuse">Betelgeuse</string>
+    <string name="orion_bellatrix">Bellatrix</string>
+    <string name="orion_saiph">Saiph</string>
+    <string name="orion_rigel">Rigel</string>
+</resources>

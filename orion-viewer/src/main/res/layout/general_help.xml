@@ -1,118 +1,184 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/general_help"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:isScrollContainer="true"
-    android:orientation="vertical"
-    android:padding="5dp"
-    android:scrollbarAlwaysDrawVerticalTrack="true"
-    android:scrollbarStyle="outsideInset"
-    android:scrollbars="vertical">
-
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        >
+        android:orientation="vertical">
+
+        <include layout="@layout/help_header" />
+
+        <View style="@style/AboutDivider" />
 
         <TextView
-            style="@style/General_Help_TextView"
-            android:text="@string/general_usage" />
+            android:id="@+id/help_start_heading"
+            style="@style/AboutRow.Heading.Help"
+            android:text="@string/general_usage"
+            app:drawableStartCompat="@drawable/about_book" />
+
+        <LinearLayout
+            android:id="@+id/help_start"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/AboutBody.Step"
+                android:text="@string/general_usage_step1" />
+
+            <TextView
+                style="@style/AboutBody.Step"
+                android:text="@string/general_usage_step2" />
+
+            <TableLayout
+                android:id="@+id/help_tap_map"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layoutDirection="ltr"
+                android:shrinkColumns="*" />
+
+            <TextView
+                style="@style/AboutBody.Step"
+                android:gravity="center"
+                android:paddingTop="4dp"
+                android:text="@string/help_default_tap_zones"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="13sp" />
+
+            <TextView
+                style="@style/AboutBody.Step"
+                android:text="@string/general_usage_step3" />
+
+            <TextView
+                style="@style/AboutBody.Step"
+                android:text="@string/general_usage_step4" />
+        </LinearLayout>
+
+        <View style="@style/AboutDivider" />
 
         <TextView
-            style="@style/General_Help_TextView"
-            android:paddingStart="10dp"
-            android:paddingLeft="10dp"
-            android:text="@string/general_usage_step1" />
+            android:id="@+id/help_menu_heading"
+            style="@style/AboutRow.Heading.Help"
+            android:text="@string/action_menu"
+            app:drawableStartCompat="@drawable/about_menu" />
 
         <TextView
-            style="@style/General_Help_TextView"
-
-            android:paddingStart="10dp"
-            android:paddingLeft="10dp"
-            android:text="@string/general_usage_step2" />
-
-        <TextView
-            style="@style/General_Help_TextView"
-            android:paddingStart="10dp"
-            android:paddingLeft="10dp"
-            android:text="@string/general_usage_step3" />
-
-        <TextView
-            style="@style/General_Help_TextView"
-            android:paddingStart="10dp"
-            android:paddingLeft="10dp"
-            android:text="@string/general_usage_step4" />
-
-        <TextView
-            style="@style/General_Help_TextView"
-            android:layout_marginTop="10dp"
+            android:id="@+id/help_menu"
+            style="@style/AboutBody"
             android:text="@string/menu_help" />
 
+        <View style="@style/AboutDivider" />
 
-        <Space
+        <TextView
+            android:id="@+id/help_zoom_heading"
+            style="@style/AboutRow.Heading.Help"
+            android:text="@string/menu_zoom_text"
+            app:drawableStartCompat="@drawable/new_zoom" />
+
+        <TextView
+            android:id="@+id/help_zoom"
+            style="@style/AboutBody"
+            android:text="@string/zoom" />
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/help_crop_heading"
+            style="@style/AboutRow.Heading.Help"
+            android:text="@string/menu_crop_text"
+            app:drawableStartCompat="@drawable/new_cut" />
+
+        <TextView
+            android:id="@+id/help_crop"
+            style="@style/AboutBody"
+            android:text="@string/crop" />
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/help_navigation_heading"
+            style="@style/AboutRow.Heading.Help"
+            android:text="@string/menu_navigation_text"
+            app:drawableStartCompat="@drawable/new_navigation" />
+
+        <TextView
+            android:id="@+id/help_navigation"
+            style="@style/AboutBody"
+            android:text="@string/navigation_help" />
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/help_taps_heading"
+            style="@style/AboutRow.Heading.Help"
+            android:text="@string/menu_tap_text"
+            app:drawableStartCompat="@drawable/new_tap_zones" />
+
+        <TextView
+            android:id="@+id/help_taps"
+            style="@style/AboutBody"
+            android:text="@string/tap_help" />
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/help_dictionary_heading"
+            style="@style/AboutRow.Heading.Help"
+            android:text="@string/menu_open_dictionary_text"
+            app:drawableStartCompat="@drawable/new_dictionary" />
+
+        <TextView
+            android:id="@+id/help_dictionary"
+            style="@style/AboutBody"
+            android:text="@string/dictionary_help" />
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/help_bookmarks_heading"
+            style="@style/AboutRow.Heading.Help"
+            android:text="@string/menu_bookmarks_text"
+            app:drawableStartCompat="@drawable/new_export_notes" />
+
+        <TextView
+            android:id="@+id/help_bookmarks"
+            style="@style/AboutBody"
+            android:text="@string/bookmarks_export_help" />
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/help_settings_heading"
+            style="@style/AboutRow.Heading.Help"
+            android:text="@string/menu_options_text"
+            app:drawableStartCompat="@drawable/new_settings" />
+
+        <LinearLayout
+            android:id="@+id/help_settings"
             android:layout_width="match_parent"
-            android:layout_height="10dp" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:divider="?android:dividerHorizontal"
-        android:showDividers="middle|beginning"
-        >
-        <TextView
-            style="@style/General_Help_TextView"
-            android:text="@string/zoom"
-            app:drawableLeftCompat="@drawable/new_zoom" />
+            <TextView
+                style="@style/AboutBody"
+                android:text="@string/option_help" />
 
-        <TextView
-            style="@style/General_Help_TextView"
-            android:text="@string/crop"
-            app:drawableLeftCompat="@drawable/new_cut" />
+            <TextView
+                style="@style/AboutBody"
+                android:text="@string/apply"
+                app:drawableStartCompat="@drawable/new_apply"
+                app:drawableTint="?attr/colorAccent" />
 
-
-        <TextView
-            style="@style/General_Help_TextView"
-            android:text="@string/navigation_help"
-            app:drawableLeftCompat="@drawable/new_navigation" />
-
-        <TextView
-            style="@style/General_Help_TextView"
-            android:text="@string/dictionary_help"
-            app:drawableLeftCompat="@drawable/new_dictionary" />
-
-        <TextView
-            style="@style/General_Help_TextView"
-            android:text="@string/option_help"
-            app:drawableLeftCompat="@drawable/new_settings" />
-
-        <TextView
-            style="@style/General_Help_TextView"
-            android:text="@string/tap_help"
-            app:drawableLeftCompat="@drawable/new_tap_zones" />
-
-        <TextView
-            style="@style/General_Help_TextView"
-            android:text="@string/bookmarks_export_help"
-            app:drawableLeftCompat="@drawable/new_export_notes" />
-
-        <TextView
-            style="@style/General_Help_TextView"
-            android:text="@string/apply"
-            app:drawableLeftCompat="@drawable/new_apply" />
-
-
-        <TextView
-            style="@style/General_Help_TextView"
-            android:text="@string/escape"
-            app:drawableLeftCompat="@drawable/new_close"
-            />
-
-    </LinearLayout>
+            <TextView
+                style="@style/AboutBody"
+                android:text="@string/escape"
+                app:drawableStartCompat="@drawable/new_close"
+                app:drawableTint="?attr/colorAccent" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

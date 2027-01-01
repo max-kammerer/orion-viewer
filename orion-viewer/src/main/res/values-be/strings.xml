@@ -42,4 +42,20 @@
     <string name="fit_height">Адпавядаць вышыні</string>
     <string name="orientation_portrait_inverse">Вертыкальна (180)</string>
     <string name="fit_page">Падагнаць старонку</string>
+    <string name="about_title">Пра праграму</string>
+    <string name="about_description">Праграма з адкрытым зыходным кодам для чытання PDF, DjVu, XPS і коміксаў.</string>
+    <string name="about_project">Праект на GitHub</string>
+    <string name="about_report_bug">Паведаміць пра памылку</string>
+    <string name="about_discuss">Абмеркаванні на GitHub</string>
+    <string name="about_forum">Форум 4PDA (па-руску)</string>
+    <string name="about_contact">Напісаць аўтару</string>
+    <string name="about_libraries">Бібліятэкі</string>
+    <string name="about_license">Ліцэнзія</string>
+    <string name="about_authors">Michael Bogdanov і ўдзельнікі праекта</string>
+    <string name="about_contributors">Удзельнікі праекта</string>
+    <string name="about_artwork">Ілюстрацыі і значкі</string>
+    <string name="about_show_artwork">Паказаць працы %1$s</string>
+    <string name="about_hide_artwork">Схаваць працы %1$s</string>
+    <string name="about_translators">Перакладчыкі</string>
+    <string name="about_missing_translator">Калі мы забыліся пазначыць ваша імя, напішыце нам.</string>
 </resources>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="12dp"
+        android:paddingBottom="32dp"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="288dp"
+            android:layout_height="226dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                app:srcCompat="@drawable/orion_book" />
+
+            <ImageView
+                android:layout_width="112dp"
+                android:layout_height="132dp"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="@null"
+                app:srcCompat="@drawable/orion_constellation" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="@string/history_empty_title"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:maxWidth="264dp"
+            android:gravity="center"
+            android:text="@string/history_empty_message"
+            android:textSize="15sp"
+            android:textColor="?android:attr/textColorSecondary" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/choose_book"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:minHeight="48dp"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:drawablePadding="10dp"
+            android:text="@string/history_choose_book"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textColor="?attr/colorAccent"
+            app:drawableLeftCompat="@drawable/new_folder_open"
+            app:drawableTint="?attr/colorAccent" />
+    </LinearLayout>
+</ScrollView>

@@ -6,7 +6,6 @@ import androidx.drawerlayout.widget.DrawerLayout
 import universe.constellation.orion.viewer.Action
 import universe.constellation.orion.viewer.R
 import universe.constellation.orion.viewer.analytics.PERMISSION_FROM_MENU
-import universe.constellation.orion.viewer.android.isAtLeastKitkat
 
 class ActionBarDrawerToggle(
     private val activity: OrionFileManagerActivityBase,
@@ -22,16 +21,15 @@ class ActionBarDrawerToggle(
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when(val itemId = item.itemId) {
-            R.id.nav_system_select ->  {
-                if (!isAtLeastKitkat()) return true
-                activity.selectDocumentInSystem?.launch(activity.systemSelectMimeTypes)
+            R.id.nav_system_select -> {
+                activity.chooseDocument(useSystemPicker = true)
                 return true
             }
             R.id.nav_permissions ->  {
                 activity.requestPermissions(PERMISSION_FROM_MENU)
                 return true
             }
-            R.id.help_menu_item, R.id.about_menu_item -> {
+            R.id.help_menu_item, R.id.about_menu_item, R.id.nav_contribution -> {
                 activity.openHelpActivity(itemId)
                 return true
             }

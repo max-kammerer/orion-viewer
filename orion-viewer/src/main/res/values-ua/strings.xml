@@ -54,4 +54,20 @@
     <string name="outline_history_empty">Переходів не було</string>
     <string name="link_no_handler">Немає додатка, щоб відкрити посилання</string>
     <string name="page_cannot_be_displayed">Не вдалося показати сторінку %1$d</string>
+    <string name="about_title">Про застосунок</string>
+    <string name="about_description">Читалка з відкритим кодом для PDF, DjVu, XPS і коміксів.</string>
+    <string name="about_project">Проєкт на GitHub</string>
+    <string name="about_report_bug">Повідомити про помилку</string>
+    <string name="about_discuss">Обговорення на GitHub</string>
+    <string name="about_forum">Форум 4PDA (російською)</string>
+    <string name="about_contact">Написати автору</string>
+    <string name="about_libraries">Бібліотеки</string>
+    <string name="about_license">Ліцензія</string>
+    <string name="about_authors">Michael Bogdanov та контриб’ютори</string>
+    <string name="about_contributors">Учасники проєкту</string>
+    <string name="about_artwork">Ілюстрації та значки</string>
+    <string name="about_show_artwork">Показати роботи %1$s</string>
+    <string name="about_hide_artwork">Приховати роботи %1$s</string>
+    <string name="about_translators">Перекладачі</string>
+    <string name="about_missing_translator">Якщо ми випадково забули вказати ваше ім’я, напишіть нам.</string>
 </resources>

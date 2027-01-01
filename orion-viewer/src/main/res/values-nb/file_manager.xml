@@ -15,6 +15,6 @@
     <string name="file_manager_primary_storage">Hovedlagring</string>
     <string name="file_manager_nav_system_select">Velg fil i systemet</string>
     <string name="file_manager_nav_exit">Avslutt</string>
-    <string name="file_manager_contribution">Bidrag</string>
+    <string name="file_manager_contribution">Bidra til prosjektet</string>
     <string name="file_manager_select_tip">Velg en fil å åpne i Orion Viewer</string>
 </resources>

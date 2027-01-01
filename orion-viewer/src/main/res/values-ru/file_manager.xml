@@ -2,6 +2,9 @@
 <resources>
     <string name="file_manager_title">Менеджер файлов</string>
     <string name="file_manager_fodlers">Папки</string>
+    <string name="history_empty_title">История пока пуста</string>
+    <string name="history_empty_message">Здесь появятся книги, которые вы открывали в Orion Viewer.</string>
+    <string name="history_choose_book">Выбрать книгу</string>
     <string name="file_manager_history">История</string>
     <string name="recent_continue_reading">Продолжить чтение</string>
     <string name="recent_page_position">Стр. %1$s из %2$s · %3$s</string>
@@ -15,7 +18,7 @@
     <string name="recent_copy_path">Скопировать путь</string>
     <string name="recent_folder_unavailable">Папка недоступна</string>
     <string name="recent_remove">Убрать из истории</string>
-    <string name="file_manager_contribution">Участие</string>
+    <string name="file_manager_contribution">Участие в проекте</string>
     <string name="file_manager_select_tip">Выберите файл для открытия в Orion Viewer</string>
     <string name="file_manager_up">На уровень выше</string>
     <string name="file_manager_opened">Открыта %1$s</string>
@@ -26,6 +29,8 @@
     <string name="file_manager_sdcard">SD-карта</string>
     <string name="file_manager_grant_read_permissions">Дать права на чтение</string>
     <string name="file_manager_nav_locations">Места</string>
+    <string name="file_manager_expand_locations">Развернуть места</string>
+    <string name="file_manager_collapse_locations">Свернуть места</string>
     <string name="file_manager_nav_settings">Настройки</string>
     <string name="file_manager_nav_other">Прочее</string>
     <string name="file_manager_nav_system_select">Выбрать файл в системе</string>
@@ -33,4 +38,24 @@
     <string name="file_manager_internal_storage">Внутренний накопитель</string>
     <string name="file_manager_primary_storage">Главный накопитель</string>
     <string name="file_manager_nav_open">Открыть</string>
+    <string name="file_manager_books">Книги</string>
+    <string name="file_search_folder">Поиск в папке</string>
+    <string name="file_search_history">Поиск в истории</string>
+    <string name="file_search_clear">Очистить поиск</string>
+    <string name="file_search_count">%1$s · Найдено %2$d</string>
+    <string name="file_sort">Сортировка</string>
+    <string name="file_sort_name">По имени</string>
+    <string name="file_sort_size">По размеру</string>
+    <string name="file_sort_modified">По дате изменения</string>
+    <string name="file_sort_format">По формату</string>
+    <string name="file_sort_opened">По дате открытия</string>
+    <string name="file_sort_progress">По прогрессу</string>
+    <string name="file_sort_az">От А до Я</string>
+    <string name="file_sort_za">От Я до А</string>
+    <string name="file_sort_newest">Сначала новые</string>
+    <string name="file_sort_oldest">Сначала старые</string>
+    <string name="file_sort_small">Сначала маленькие</string>
+    <string name="file_sort_large">Сначала большие</string>
+    <string name="file_sort_less">Сначала меньше прочитано</string>
+    <string name="file_sort_more">Сначала больше прочитано</string>
 </resources>

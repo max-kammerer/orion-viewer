@@ -9,9 +9,10 @@
     <string name="escape">להחזיר / לבטל.</string>
     <string name="general_usage">אופן שימוש:</string>
     <string name="general_usage_step1">1. מסמך נפתח - זום בהתאמה רוחב כברירת מחדל</string>
-    <string name="general_usage_step2">2. בחירת כיוון מתאים: לאורך או לרוחב</string>
-    <string name="general_usage_step3">3.חתוך שולים, גודל טקסט ישתנה בהתאם לשינוי שולים - אם צוין זום בהתאמה רוחב</string>
-    <string name="general_usage_step4">4. בהצלחה בלימוד!</string>
+    <string name="general_usage_step2">2. כדי להתקדם יש להקיש בפינה הימנית התחתונה, וכדי לחזור בפינה השמאלית העליונה. עמודים גדולים מוצגים בחלקים.</string>
+    <string name="help_default_tap_zones">אזורי המגע כברירת מחדל. ניתן לשנות אותם בהגדרות.</string>
+    <string name="general_usage_step3">3. כדי לפתוח את התפריט יש להקיש במרכז המסך.</string>
+    <string name="general_usage_step4">4. ניתן לשנות את ההגדלה בשתי אצבעות או לחתוך שוליים ריקים דרך התפריט.</string>
     <string name="option_help">הגדרות תוכנה</string>
     <string name="navigation_help">פתח אפשריות של סדר הדפדוף. בלימוד בדפים גדולים ומורכבים אתה יכול לבחור פריסת דף מתאימה.</string>
     <string name="dictionary_help">פותח מילון חיצוני. בחר יישום מילון מתאים באפשרויות.</string>

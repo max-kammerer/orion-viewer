@@ -17,6 +17,7 @@ import android.view.*
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDialog
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.internal.view.SupportMenuItem
 import androidx.core.math.MathUtils
 import androidx.core.graphics.Insets
@@ -204,7 +205,8 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
             // Outside fullscreen the frame already clears the camera. Clear any per-row gaps on exit.
             val bounds = if (fullScreen) insets.displayCutout?.boundingRects.orEmpty() else emptyList()
             if (bounds.isNotEmpty() && controls.isEmpty()) {
-                controls = listOf(R.id.orion_status_bar, R.id.toolbar).map { CutoutPadding(findViewById(it)) }
+                controls = listOf(R.id.orion_status_bar, R.id.toolbar, R.id.crash_top_actions)
+                    .map { CutoutPadding(findViewById(it)) }
             }
             if (controls.isNotEmpty()) {
                 controls.forEach { it.cutouts = bounds }
@@ -1207,7 +1209,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
         showErrorOnFallbackPanel(message, intent, null, exception = exception)
 
         if (!isFinishing) {
-            val dialog = createThemedAlertBuilder()
+            val builder = createThemedAlertBuilder()
                 .setPositiveButton(R.string.string_close) { dialog, _ ->
                     dialog.dismiss()
                 }
@@ -1215,9 +1217,9 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
                     analytics.dialog(SHOW_ERROR_PANEL_DIALOG, false)
                 }
                 .setTitle(dialogTitle)
-                .setMessage(message + if (exception != null) "\n\n" + exception.message else "")
-                .create()
-            dialog.show()
+                .setMessage(message)
+            builder.setIcon(AppCompatResources.getDrawable(builder.context, R.drawable.error_outline))
+            builder.show()
         } else {
             analytics.logWarning("showErrorAndErrorPanel in finishing activity")
         }
@@ -1231,6 +1233,7 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
         exception: Throwable? = null
     ) {
         val problemView = findViewById<View>(R.id.problem_view)
+        val absent = "<${getString(R.string.error_value_absent)}>"
         problemView.findViewById<TextView>(R.id.crash_message_header).text = message
         problemView.findViewById<TextView>(R.id.crash_intent_message).text = intent.toString()
         problemView.findViewById<TextView>(R.id.crash_cause_message).text =
@@ -1240,10 +1243,10 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
                 exception,
                 false,
                 false
-            ).takeIf { it.isNotBlank() } ?: "<Absent>"
+            ).takeIf { it.isNotBlank() } ?: absent
 
         problemView.findViewById<TextView>(R.id.crash_exception_message).text =
-            exception?.stackTraceToString() ?: "<Absent>"
+            exception?.stackTraceToString() ?: absent
 
         showErrorPanel(true)
 

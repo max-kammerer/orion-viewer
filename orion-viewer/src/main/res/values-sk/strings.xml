@@ -1,3 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_title">O aplikácii</string>
+    <string name="about_description">Čítačka PDF, DjVu, XPS a komiksov s otvoreným zdrojovým kódom.</string>
+    <string name="about_project">Projekt na GitHube</string>
+    <string name="about_report_bug">Nahlásiť chybu</string>
+    <string name="about_discuss">Diskusie na GitHube</string>
+    <string name="about_forum">Fórum 4PDA (v ruštine)</string>
+    <string name="about_contact">Napísať autorovi</string>
+    <string name="about_libraries">Knižnice</string>
+    <string name="about_license">Licencia</string>
+    <string name="about_authors">Michael Bogdanov a ďalší prispievatelia</string>
+    <string name="about_contributors">Prispievatelia</string>
+    <string name="about_artwork">Ilustrácie a ikony</string>
+    <string name="about_show_artwork">Zobraziť diela od %1$s</string>
+    <string name="about_hide_artwork">Skryť diela od %1$s</string>
+    <string name="about_translators">Prekladatelia</string>
+    <string name="about_missing_translator">Ak sme zabudli uviesť vaše meno, napíšte nám.</string>
 </resources>

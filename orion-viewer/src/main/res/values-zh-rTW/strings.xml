@@ -36,4 +36,20 @@
     <string name="color_mode_black_on_yellowish">淡黃底黑字</string>
     <string name="color_mode_white_on_blue">黑底白字</string>
     <string name="color_mode_grayscale_dark">深灰底灰字</string>
+    <string name="about_title">關於應用程式</string>
+    <string name="about_description">支援 PDF、DjVu、XPS 和漫畫的開放原始碼閱讀器。</string>
+    <string name="about_project">GitHub 專案</string>
+    <string name="about_report_bug">回報問題</string>
+    <string name="about_discuss">GitHub 討論區</string>
+    <string name="about_forum">4PDA 論壇（俄文）</string>
+    <string name="about_contact">寫信給作者</string>
+    <string name="about_libraries">第三方程式庫</string>
+    <string name="about_license">授權條款</string>
+    <string name="about_authors">Michael Bogdanov 及其他貢獻者</string>
+    <string name="about_contributors">貢獻者</string>
+    <string name="about_artwork">插圖與圖示</string>
+    <string name="about_show_artwork">顯示%1$s的作品</string>
+    <string name="about_hide_artwork">隱藏%1$s的作品</string>
+    <string name="about_translators">翻譯人員</string>
+    <string name="about_missing_translator">如果我們漏列了您的姓名，請來信告訴我們。</string>
 </resources>

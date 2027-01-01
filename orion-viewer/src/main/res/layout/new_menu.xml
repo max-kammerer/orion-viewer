@@ -8,13 +8,10 @@
 
     <LinearLayout
         android:id="@+id/menu_top_actions"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        style="@style/ReaderTopBar"
         android:layout_alignParentTop="true"
         android:layout_gravity="top"
-        android:background="?attr/newMenuBackground"
-        android:orientation="horizontal"
-        android:padding="5dp">
+        android:orientation="horizontal">
 
         <ImageView
             android:id="@+id/exit_menu_item"
@@ -22,53 +19,60 @@
             android:contentDescription="@string/menu_exit_text"
             app:srcCompat="@drawable/new_exit" />
 
-        <ImageView
-            android:id="@+id/day_night_menu_item"
-            style="?attr/readerActionStyle"
-            android:contentDescription="@string/switch_to_night"
-            app:srcCompat="@drawable/reading_night" />
-
-        <TextView
-            android:layout_width="0dp"
+        <FrameLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1">
+            android:layout_marginLeft="16dp">
 
-        </TextView>
+            <LinearLayout
+                android:id="@+id/menu_top_group"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="right"
+                android:orientation="horizontal">
 
-        <ImageView
-            android:id="@+id/open_dictionary_menu_item"
-            style="?attr/readerActionStyle"
-            android:contentDescription="@string/menu_open_dictionary_text"
-            app:srcCompat="@drawable/new_dictionary" />
+                <ImageView
+                    android:id="@+id/day_night_menu_item"
+                    style="?attr/readerGroupedActionStyle"
+                    android:contentDescription="@string/switch_to_night"
+                    app:srcCompat="@drawable/reading_night" />
 
-        <ImageView
-            android:id="@+id/book_options_menu_item"
-            style="?attr/readerActionStyle"
-            android:contentDescription="@string/menu_book_preferences"
-            app:srcCompat="@drawable/new_book_settings" />
+                <ImageView
+                    android:id="@+id/open_dictionary_menu_item"
+                    style="?attr/readerGroupedActionStyle"
+                    android:contentDescription="@string/menu_open_dictionary_text"
+                    app:srcCompat="@drawable/new_dictionary" />
 
-        <ImageView
-            android:id="@+id/options_menu_item"
-            style="?attr/readerActionStyle"
-            android:contentDescription="@string/menu_options_text"
-            app:srcCompat="@drawable/new_settings" />
+                <ImageView
+                    android:id="@+id/book_options_menu_item"
+                    style="?attr/readerGroupedActionStyle"
+                    android:contentDescription="@string/menu_book_preferences"
+                    app:srcCompat="@drawable/new_book_settings" />
 
-        <ImageView
-            android:id="@+id/more_menu_item"
-            style="?attr/readerActionStyle"
-            android:contentDescription="@string/reader_more_actions"
-            app:srcCompat="@drawable/more" />
+                <ImageView
+                    android:id="@+id/options_menu_item"
+                    style="?attr/readerGroupedActionStyle"
+                    android:contentDescription="@string/menu_options_text"
+                    app:srcCompat="@drawable/new_settings" />
 
+                <ImageView
+                    android:id="@+id/more_menu_item"
+                    style="?attr/readerGroupedActionStyle"
+                    android:contentDescription="@string/reader_more_actions"
+                    app:srcCompat="@drawable/more" />
+            </LinearLayout>
+        </FrameLayout>
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/menu_top_extra"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="top"
-        android:background="?attr/newMenuBackground"
+        android:layout_marginTop="4dp"
+        android:layout_marginRight="4dp"
         android:orientation="horizontal"
-        android:padding="5dp"
+        android:paddingLeft="4dp"
+        android:paddingRight="4dp"
         android:layout_alignParentRight="true"
         android:layout_below="@id/menu_top_actions"
         android:visibility="invisible"
@@ -76,25 +80,25 @@
 
         <ImageView
             android:id="@+id/share_menu_item"
-            style="?attr/readerActionStyle"
+            style="?attr/readerGroupedActionStyle"
             android:contentDescription="@string/menu_share_file"
             app:srcCompat="@drawable/share_file"  />
 
         <ImageView
             android:id="@+id/open_menu_item"
-            style="?attr/readerActionStyle"
+            style="?attr/readerGroupedActionStyle"
             android:contentDescription="@string/menu_open_text"
             app:srcCompat="@drawable/new_folder_open" />
 
         <ImageView
             android:id="@+id/help_menu_item"
-            style="?attr/readerActionStyle"
+            style="?attr/readerGroupedActionStyle"
             android:contentDescription="@string/menu_help_text"
             app:srcCompat="@drawable/new_help" />
 
         <ImageView
             android:id="@+id/about_menu_item"
-            style="?attr/readerActionStyle"
+            style="?attr/readerGroupedActionStyle"
             android:contentDescription="@string/menu_about_text"
             app:srcCompat="@drawable/new_info" />
 
@@ -116,9 +120,7 @@
         android:layout_gravity="center_horizontal"
 
         android:background="?attr/newMenuBackground"
-        android:orientation="vertical"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp" >
+        android:orientation="vertical">
 
         <LinearLayout
             android:id="@+id/menu_botton_actions"
@@ -129,83 +131,46 @@
 
             <ImageView
                 android:id="@+id/zoom_menu_item"
-                style="?attr/readerBottomActionStyle"
+                style="?attr/readerGroupedActionStyle"
                 android:contentDescription="@string/menu_zoom_text"
                 app:srcCompat="@drawable/new_zoom" />
 
             <ImageView
                 android:id="@+id/crop_menu_item"
-                style="?attr/readerBottomActionStyle"
+                style="?attr/readerGroupedActionStyle"
                 android:contentDescription="@string/menu_crop_text"
                 app:srcCompat="@drawable/new_cut" />
 
             <ImageView
                 android:id="@+id/bookmarks_menu_item"
-                style="?attr/readerBottomActionStyle"
+                style="?attr/readerGroupedActionStyle"
                 android:contentDescription="@string/menu_bookmarks_text"
                 app:srcCompat="@drawable/new_bookmarks" />
 
             <ImageView
                 android:id="@+id/add_bookmark_menu_item"
-                style="?attr/readerBottomActionStyle"
+                style="?attr/readerGroupedActionStyle"
                 android:contentDescription="@string/menu_add_bookmark_item"
                 app:srcCompat="@drawable/new_bookmark_add" />
 
             <ImageView
                 android:id="@+id/outline_menu_item"
-                style="?attr/readerBottomActionStyle"
+                style="?attr/readerGroupedActionStyle"
                 android:contentDescription="@string/menu_outline_text"
                 app:srcCompat="@drawable/new_outline" />
 
             <ImageView
                 android:id="@+id/search_menu_item"
-                style="?attr/readerBottomActionStyle"
+                style="?attr/readerGroupedActionStyle"
                 android:contentDescription="@string/menu_search_item"
                 app:srcCompat="@drawable/new_search" />
 
 
             <ImageView
                 android:id="@+id/select_text_menu_item"
-                style="?attr/readerBottomActionStyle"
+                style="?attr/readerGroupedActionStyle"
                 android:contentDescription="@string/menu_select_text"
                 app:srcCompat="@drawable/new_select" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/page_position"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center">
-
-            <TextView
-                android:id="@+id/cur_page"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:textStyle="bold"
-                android:textColor="?attr/colorControlActivated"
-                />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:text="/"
-                android:layout_marginLeft="5dp"
-                android:layout_marginRight="5dp"
-                android:textColor="?attr/colorControlActivated"
-                />
-
-            <TextView
-                android:id="@+id/page_count"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:textStyle="bold"
-                android:textColor="?attr/colorControlActivated"
-                />
 
         </LinearLayout>
 
@@ -213,10 +178,11 @@
             android:id="@+id/page_navigation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <ImageView
-                android:layout_margin="0dp"
                 android:id="@+id/page_picker_minus"
                 style="?attr/readerActionStyle"
                 android:contentDescription="@string/action_prev_page"
@@ -227,10 +193,37 @@
                 style="?attr/readerPageSliderStyle"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"/>
+                android:layout_weight="1"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp" />
+
+            <LinearLayout
+                android:id="@+id/page_position"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="48dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/cur_page"
+                    style="@style/ReaderPageLabel"
+                    android:gravity="right"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/ReaderPageLabel"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginRight="2dp"
+                    android:text="/" />
+
+                <TextView
+                    android:id="@+id/page_count"
+                    style="@style/ReaderPageLabel"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <ImageView
-                android:layout_margin="0dp"
                 android:id="@+id/page_picker_plus"
                 style="?attr/readerActionStyle"
                 android:contentDescription="@string/action_next_page"

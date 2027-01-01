@@ -46,4 +46,20 @@
     <string name="option_dialog_preview">Xem trước</string>
     <string name="option_dialog_close">Đóng</string>
     <string name="option_dialog_apply">Áp dụng và đóng</string>
+    <string name="about_title">Giới thiệu ứng dụng</string>
+    <string name="about_description">Ứng dụng mã nguồn mở để đọc PDF, DjVu, XPS và truyện tranh.</string>
+    <string name="about_project">Dự án trên GitHub</string>
+    <string name="about_report_bug">Báo lỗi</string>
+    <string name="about_discuss">Thảo luận trên GitHub</string>
+    <string name="about_forum">Diễn đàn 4PDA (tiếng Nga)</string>
+    <string name="about_contact">Gửi thư cho tác giả</string>
+    <string name="about_libraries">Thư viện</string>
+    <string name="about_license">Giấy phép</string>
+    <string name="about_authors">Michael Bogdanov và các cộng tác viên</string>
+    <string name="about_contributors">Người đóng góp</string>
+    <string name="about_artwork">Hình minh họa và biểu tượng</string>
+    <string name="about_show_artwork">Hiện tác phẩm của %1$s</string>
+    <string name="about_hide_artwork">Ẩn tác phẩm của %1$s</string>
+    <string name="about_translators">Người dịch</string>
+    <string name="about_missing_translator">Nếu chúng tôi bỏ sót tên bạn, vui lòng liên hệ với chúng tôi.</string>
 </resources>
