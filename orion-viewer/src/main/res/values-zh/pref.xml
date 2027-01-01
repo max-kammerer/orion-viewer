@@ -6,7 +6,7 @@
     <string name="pref_bookDefaultZoom_desc">缩放: %s</string>
     <string name="pref_rotate_new_book_on_opening">打开新书籍时旋转</string>
     <string name="pref_screen_orientation">屏幕方向</string>
-    <string name="pref_screen_orientation_desc">默认屏幕方向：%s (重启程序使设定生效)</string>
+    <string name="pref_screen_orientation_desc">%s (重启程序使设定生效)</string>
     <string name="pref_book_screen_orientation">当前书籍屏幕方向</string>
     <string name="pref_close_dialog_on_apply">应用生效时关闭对话框</string>
     <string name="pref_close_page_option_dialog_on_apply">生效时关闭页面选项对话框</string>
@@ -36,7 +36,7 @@
     <string name="pref_debug">调试</string>
     <string name="pref_walk_order">浏览顺序</string>
     <string name="pref_walk_order_desc">浏览顺序: %s</string>
-    <string name="pref_page_layout">页面布局</string>
+    <string name="pref_page_layout">\@string/menu_navigation_text</string>
     <string name="application_settings_title">设定</string>
     <string name="pref_default_book_setting">书籍相关设定</string>
     <string name="book_pref_title">当前书籍设定</string>
@@ -66,7 +66,7 @@
     <string name="pref_category_general">全局</string>
     <string name="pref_category_system">系统</string>
     <string name="pref_showActionBar">显示操作栏</string>
-    <string name="pref_default_book_setting_desc">同样应用到当前打开的书籍！</string>
+    <string name="pref_default_book_setting_desc">同样应用到当前打开的书籍</string>
     <string name="pref_app_language">应用程序的语言</string>
     <string name="pref_app_language_desc">语言: %s。(更改会重启应用程序)</string>
     <string name="pref_key_double_tap">双击操作</string>
@@ -114,4 +114,19 @@
     <string name="pref_open_archives_as_comics_desc">在文件管理器中显示这些压缩包并允许用本应用在其他应用中打开它们</string>
     <string name="pref_showOffsetAsMap">将偏移显示为页面地图</string>
     <string name="pref_showOffsetAsMap_desc">在屏幕上显示页面的一个区域，而不是显示页码。显示完整页面时隐藏</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_reading">跟随阅读模式</string>
+    <string name="theme_graphite">深</string>
+    <string name="theme_paper">浅</string>
+    <string name="reader_more_actions">更多操作</string>
+    <string name="pref_category_page">页面</string>
+    <string name="pref_category_tap_navigation">轻触导航</string>
+    <string name="pref_category_colors">颜色</string>
+    <string name="layout_past_edges">允许滚动超出边缘</string>
+    <string name="layout_inside_page">停留在页面中</string>
+    <string name="layout_past_bottom">只允许滚动出底部</string>
+    <string name="walk_rows_ltr">行，从左到右</string>
+    <string name="walk_columns_ltr">列，从左到右</string>
+    <string name="walk_rows_rtl">行，从右到左</string>
+    <string name="walk_columns_rtl">列，从右到左</string>
 </resources>

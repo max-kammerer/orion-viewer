@@ -58,4 +58,24 @@
     <string name="option_dialog_preview">预览</string>
     <string name="option_dialog_close">关闭</string>
     <string name="option_dialog_apply">应用并关闭</string>
+    <string name="color_mode_custom">自定义颜色</string>
+    <string name="color_mode_inherit">使用全局设置</string>
+    <string name="off_page_background">页面四周的背景</string>
+    <string name="off_page_background_summary">设置白天和晚间阅读的背景</string>
+    <string name="off_page_automatic">使用书籍颜色</string>
+    <string name="off_page_background_hint" formatted="false">0% 匹配纸张，100% 匹配文本。轻触色块选择固定颜色。</string>
+    <string name="off_page_percent">%1$d%%</string>
+    <string name="reading_day">白天模式</string>
+    <string name="reading_night">夜间模式</string>
+    <string name="switch_to_day">切换到白天模式</string>
+    <string name="switch_to_night">切换到夜间模式</string>
+    <string name="custom_colors_text">文本</string>
+    <string name="custom_colors_background">背景</string>
+    <string name="custom_colors_swap">交换</string>
+    <string name="custom_colors_desaturate">着色前去饱和</string>
+    <string name="custom_colors_hint">以 #RRGGBB 输入颜色。每个 RGB 通道可单独调整。</string>
+    <string name="custom_colors_gray_hint">整个页面（包括其中的图像）仅使用文本和背景颜色的阴影。</string>
+    <string name="custom_colors_preset">编辑这些设置切换到自定义颜色。</string>
+    <string name="custom_colors_invalid">输入 6 位十六进制数字，例如 #12AB34。</string>
+    <string name="custom_colors_same">文本和背景使用不同颜色。</string>
 </resources>
