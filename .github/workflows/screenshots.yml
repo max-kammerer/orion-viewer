@@ -46,7 +46,8 @@ jobs:
       - name: Take screenshots
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
+          api-level: 36
+          system-image-api-level: ${{ matrix.api }}
           arch: ${{ matrix.api >= 21 && 'x86_64' || 'x86' }}
           profile: pixel_5
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none

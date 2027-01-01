@@ -162,8 +162,11 @@ jobs:
           CHECKS_TOKEN: ${{ env.PUBLISH_PROGRESS == 'true' && github.token || '' }}
           CHECKS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         with:
-          api-level: ${{ matrix.api }}
+          # Match orionCompileSdk without installing a separate SDK platform for each emulator.
+          api-level: 36
+          system-image-api-level: ${{ matrix.api }}
           arch: ${{ matrix.arch }}
+          cores: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/dev') && 4 || 2 }}
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
