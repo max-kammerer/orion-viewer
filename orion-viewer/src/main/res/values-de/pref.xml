@@ -120,4 +120,20 @@
     <string name="pref_open_archives_as_comics">ZIP und RAR als Comic-Buch öffnen</string>
     <string name="pref_showOffsetAsMap">Versatz als Seitenübersicht</string>
     <string name="pref_showOffsetAsMap_desc">Ein Rahmen der Seite zeigt den auf dem Bildschirm sichtbaren Ausschnitt statt Seitenzahlen. Ist ausgeblendet, wenn die gesamte Seite angezeigt wird</string>
+    <string name="pref_category_tap_navigation"></string>
+    <string name="walk_columns_rtl"></string>
+    <string name="pref_category_colors"></string>
+    <string name="pref_category_page"></string>
+    <string name="walk_rows_rtl"></string>
+    <string name="theme_paper"></string>
+    <string name="theme_system"></string>
+    <string name="walk_columns_ltr"></string>
+    <string name="layout_past_bottom"></string>
+    <string name="layout_past_edges"></string>
+    <string name="theme_graphite"></string>
+    <string name="theme_reading"></string>
+    <string name="pref_color_mode_desc" translatable="false"></string>
+    <string name="walk_rows_ltr"></string>
+    <string name="reader_more_actions"></string>
+    <string name="layout_inside_page"></string>
 </resources>
