@@ -38,6 +38,9 @@ class RecentListFragment : Fragment(R.layout.history_view) {
             val entry = parent.getItemAtPosition(position) as RecentBook
             manager.openFile(File(entry.path))
         }
+        listView.setOnItemLongClickListener { _, row, _, _ ->
+            row.findViewById<View>(R.id.recent_more).performClick()
+        }
     }
 
     override fun onResume() {

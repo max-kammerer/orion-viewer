@@ -2,6 +2,7 @@ package universe.constellation.orion.viewer.test.filemanager
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.widget.FrameLayout
@@ -13,6 +14,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.longClick
 import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.RootMatchers.isDialog
@@ -136,6 +138,43 @@ class RecentBooksTest {
         }
     }
 
+    private fun withHistory(
+        books: RecentBooks,
+        check: (ActivityScenario<OrionFileManagerActivity>, Resources) -> Unit
+    ) {
+        val intent = Intent(context, OrionFileManagerActivity::class.java)
+            .putExtra(OrionFileManagerActivity.OPEN_RECENTS_TAB, true)
+        ActivityScenario.launch<OrionFileManagerActivity>(intent).use { scenario ->
+            lateinit var resources: Resources
+            var permissionDialog = false
+            scenario.onActivity { activity ->
+                resources = activity.resources
+                permissionDialog = !Permissions.hasReadStoragePermission(activity)
+                activity.supportFragmentManager.fragments.filterIsInstance<RecentListFragment>().single()
+                    .showBooks(books)
+            }
+            if (permissionDialog) {
+                onView(withText(R.string.permission_directory_warning)).check(matches(isDisplayed()))
+                pressBack()
+            }
+            check(scenario, resources)
+        }
+    }
+
+    @Test
+    fun longPressOpensMenuForThePressedBook() {
+        val books = RecentBooks(prefs)
+        books.opened(book("/books/older.pdf"))
+        books.opened(book("/books/latest.pdf"))
+        withHistory(books) { _, _ ->
+            onView(withText("older.pdf")).perform(longClick())
+            onView(withText(R.string.recent_remove)).perform(click())
+            assertEquals(listOf("/books/latest.pdf"), RecentBooks(prefs).entries.map { it.path })
+            onView(withText("latest.pdf")).check(matches(isDisplayed()))
+            onView(withText("older.pdf")).check(doesNotExist())
+        }
+    }
+
     @Test
     fun missingBookShowsItsPathAndCanBeRemovedFromItsMenu() {
         checkUnavailableBook(File("/books/missing.pdf"), isCopy = false)
@@ -159,19 +198,7 @@ class RecentBooksTest {
             pressBack()
             return text
         }
-        val intent = Intent(context, OrionFileManagerActivity::class.java)
-            .putExtra(OrionFileManagerActivity.OPEN_RECENTS_TAB, true)
-        ActivityScenario.launch<OrionFileManagerActivity>(intent).use { scenario ->
-            var permissionDialog = false
-            scenario.onActivity { permissionDialog = !Permissions.hasReadStoragePermission(it) }
-            if (permissionDialog) {
-                onView(withText(R.string.permission_directory_warning)).check(matches(isDisplayed()))
-                pressBack()
-            }
-            scenario.onActivity { activity ->
-                activity.supportFragmentManager.fragments.filterIsInstance<RecentListFragment>().single()
-                    .showBooks(books)
-            }
+        withHistory(books) { scenario, resources ->
             // A pause during startup must not replace the history bound to this fragment.
             scenario.moveToState(Lifecycle.State.STARTED)
             scenario.moveToState(Lifecycle.State.RESUMED)
@@ -179,10 +206,10 @@ class RecentBooksTest {
             val text = readDialog()
             if (isCopy) {
                 assertTrue(text, text.contains(file.name) && !text.contains(file.parent!!))
-                assertTrue(text, text.contains(context.getString(R.string.recent_copy_unavailable)))
+                assertTrue(text, text.contains(resources.getString(R.string.recent_copy_unavailable)))
             } else {
                 assertTrue(text, text.contains(file.path))
-                assertTrue(text, text.contains(context.getString(R.string.recent_file_unavailable)))
+                assertTrue(text, text.contains(resources.getString(R.string.recent_file_unavailable)))
             }
             onView(withId(R.id.recent_more)).perform(click())
             onView(withText(R.string.recent_file_details)).perform(click())
