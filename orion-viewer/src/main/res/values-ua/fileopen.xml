@@ -35,4 +35,9 @@
     <string name="fileopen_content_other">цей файл не %1$s, його вміст нагадує %2$s</string>
     <string name="fileopen_content_text">простий текст</string>
     <string name="fileopen_content_web_page">вебсторінка</string>
+    <string name="fileopen_content_unsupported"></string>
+    <string name="fileopen_incomplete_file"></string>
+    <string name="fileopen_content_acsm"></string>
+    <string name="fileopen_content_archive"></string>
+    <string name="fileopen_content_mht"></string>
 </resources>
