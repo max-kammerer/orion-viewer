@@ -54,4 +54,37 @@
     <string name="outline_history_empty">Переходів не було</string>
     <string name="link_no_handler">Немає додатка, щоб відкрити посилання</string>
     <string name="page_cannot_be_displayed">Не вдалося показати сторінку %1$d</string>
+    <string name="ACBD" translatable="false"></string>
+    <string name="about_discussions_ru" translatable="false"></string>
+    <string name="switch_to_day"></string>
+    <string name="BDAC" translatable="false"></string>
+    <string name="custom_colors_invalid"></string>
+    <string name="off_page_automatic"></string>
+    <string name="custom_colors_preset"></string>
+    <string name="custom_colors_background"></string>
+    <string name="off_page_percent"></string>
+    <string name="custom_colors_text"></string>
+    <string name="custom_colors_desaturate"></string>
+    <string name="about_bug_reporting" translatable="false"></string>
+    <string name="color_mode_custom"></string>
+    <string name="BADC" translatable="false"></string>
+    <string name="option_dialog_close"></string>
+    <string name="off_page_background"></string>
+    <string name="custom_colors_same"></string>
+    <string name="reading_color_sample" translatable="false"></string>
+    <string name="custom_colors_hint"></string>
+    <string name="switch_to_night"></string>
+    <string name="ABCD" translatable="false"></string>
+    <string name="about_discussions" translatable="false"></string>
+    <string name="reading_day"></string>
+    <string name="option_dialog_preview"></string>
+    <string name="off_page_background_summary"></string>
+    <string name="option_dialog_apply"></string>
+    <string name="off_page_background_hint" formatted="false"></string>
+    <string name="color_mode_inherit"></string>
+    <string name="reading_night"></string>
+    <string name="app_name" translatable="false"></string>
+    <string name="custom_colors_swap"></string>
+    <string name="option_dialog_revert"></string>
+    <string name="custom_colors_gray_hint"></string>
 </resources>
