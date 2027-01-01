@@ -1,10 +1,13 @@
 package universe.constellation.orion.viewer.test.framework
 
+import android.Manifest
 import android.app.Application
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.ParcelFileDescriptor
+import androidx.annotation.RequiresApi
 import androidx.test.espresso.IdlingRegistry
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.AndroidJUnitRunner
@@ -31,19 +34,35 @@ class Runner : AndroidJUnitRunner() {
     }
 
     override fun onStart() {
-        /* Grant "All files access" before any test (and, importantly, before
-         * ActivityScenarioRule launches an activity: the app shows its own
-         * permission dialog instead of opening the book otherwise). A reinstall
-         * resets the grant, so single-test IDE runs rely on this. */
-        grantManageExternalStorage()
+        // JUnit lists books for parameterized tests before rules run. Grant access
+        // before discovery and before ActivityScenarioRule opens the first book.
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.R -> grantManageExternalStorage()
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.M -> {
+                grantPermission(Manifest.permission.READ_EXTERNAL_STORAGE)
+                grantPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            }
+        }
         super.onStart()
     }
 
-    private fun grantManageExternalStorage() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Environment.isExternalStorageManager()) return
-        val packageName = targetContext.packageName
-        val fd = uiAutomation.executeShellCommand("appops set $packageName MANAGE_EXTERNAL_STORAGE allow")
+    @RequiresApi(Build.VERSION_CODES.M)
+    private fun grantPermission(permission: String) {
+        if (targetContext.checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
+            runShellCommand("pm grant ${targetContext.packageName} $permission")
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.M)
+    private fun runShellCommand(command: String) {
+        val fd = uiAutomation.executeShellCommand(command)
         ParcelFileDescriptor.AutoCloseInputStream(fd).use { it.readBytes() }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.R)
+    private fun grantManageExternalStorage() {
+        if (Environment.isExternalStorageManager()) return
+        runShellCommand("appops set ${targetContext.packageName} MANAGE_EXTERNAL_STORAGE allow")
         val deadline = System.currentTimeMillis() + SHORT_TIMEOUT
         while (!Environment.isExternalStorageManager() && System.currentTimeMillis() < deadline) {
             Thread.sleep(50)
