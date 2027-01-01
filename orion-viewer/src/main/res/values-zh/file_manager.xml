@@ -18,4 +18,19 @@
     <string name="file_manager_select_tip">选择文件，在 Orion Viewer 上打开</string>
     <string name="file_manager_nav_other">其他</string>
     <string name="file_manager_nav_open">打开</string>
+    <string name="recent_continue_reading">继续阅读</string>
+    <string name="recent_page_position">%2$s 页中的第 %1$s 页 · %3$s</string>
+    <string name="recent_actions">%1$s 的更多选项</string>
+    <string name="recent_show_in_folder">在文件夹中显示</string>
+    <string name="recent_file_details">文件详情</string>
+    <string name="recent_file_unavailable">文件不可用。可能已被移动或删除，或本应用无法访问。</string>
+    <string name="recent_local_copy">临时副本</string>
+    <string name="recent_copy_unavailable">临时副本不再可用。再次打开原始文件。</string>
+    <string name="recent_file_access_denied">应用无权读取此文件。</string>
+    <string name="recent_copy_path">复制路径</string>
+    <string name="recent_folder_unavailable">文件夹不可用</string>
+    <string name="recent_remove">从历史记录删除</string>
+    <string name="file_manager_up">往上一个文件夹</string>
+    <string name="file_manager_opened">打开了 %1$s</string>
+    <string name="file_manager_modified">修改了 %1$s</string>
 </resources>
