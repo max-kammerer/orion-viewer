@@ -64,7 +64,7 @@ def test_report(directory, result, source_url, *, token=""):
     if result == "cancelled":
         summary.append("Run cancelled. Results may be incomplete.")
     elif not total:
-        summary.append("No test results were recorded. Check the emulator and Gradle logs.")
+        summary.append("No test results were recorded. Check the emulator and instrumentation logs.")
     elif result == "failure" and not failures and not unreadable:
         summary.append("The test step failed outside the reported test cases. Check the workflow log.")
 

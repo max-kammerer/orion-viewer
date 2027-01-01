@@ -10,6 +10,7 @@ android {
 
     defaultConfig {
         minSdkVersion orionMinSdk
+        ndk.abiFilters.addAll(orionAbis)
 
         externalNativeBuild {
             cmake {

@@ -1,20 +1,14 @@
-"""Time the emulator action and its single Gradle invocation on the same runner."""
+"""Time the emulator action from boot through instrumentation and cleanup."""
 
 import json
 import os
-import re
 import sys
 import time
 from pathlib import Path
 
-from ci_gradle import run_gradle
 
-
-START = re.compile(r"Starting (\d+) tests? on ")
-FINISH = re.compile(r"Finished \d+ tests? on ")
 PHASES = {
     "emulator": "SDK and emulator setup",
-    "build": "Gradle setup and build",
     "books": "Upload test books",
     "prepare": "Install APKs and prepare tests",
     "tests": "Run instrumentation tests",
@@ -27,51 +21,14 @@ def timeline():
 
 
 def mark(phase):
+    if not os.getenv("RUNNER_TEMP"):
+        return
     # The surrounding workflow steps and the emulator script run in separate processes.
     try:
         with timeline().open("w" if phase == "emulator" else "a") as out:
             print(time.time_ns() // 1_000_000, phase, file=out)
     except OSError as error:
         print(f"::warning::Could not record {phase} time ({error})", flush=True)
-
-
-def run_tests(command, report=None):
-    if not os.getenv("RUNNER_TEMP") or not timeline().exists():
-        return run_gradle(command, report)
-
-    current = None
-
-    def switch(phase, title=None):
-        nonlocal current
-        if phase == current:
-            return
-        if current:
-            print("::endgroup::", flush=True)
-        mark(phase)
-        current = phase
-        print(f"::group::{title or PHASES[phase]}", flush=True)
-
-    def on_line(raw):
-        line = raw.decode(errors="replace").strip()
-        if line == "Uploading Android test books":
-            switch("books")
-        elif line == "Preparing Android instrumentation":
-            switch("prepare")
-        elif match := START.match(line):
-            switch("tests", f"Run {match[1]} instrumentation tests")
-        elif FINISH.match(line):
-            switch("cleanup", "Collect results and finish Gradle")
-        if report:
-            report(raw)
-
-    switch("build")
-    try:
-        return run_gradle(command, on_line)
-    finally:
-        print("::endgroup::", flush=True)
-        # A failed build or a disconnected emulator may never print "Finished".
-        if current != "cleanup":
-            mark("cleanup")
 
 
 def duration(seconds):
@@ -85,8 +42,6 @@ def duration(seconds):
 
 def summarize(api, outcome):
     mark("end")
-    # Prefer the timestamps Gradle recorded at source. The console events also
-    # cover test runners whose output bypasses Gradle's task logging listener.
     starts = {}
     for line in timeline().read_text().splitlines():
         timestamp, phase = line.split()
@@ -108,8 +63,8 @@ def summarize(api, outcome):
 
 def compare(matrix, outputs):
     print("### Android test phases\n")
-    print("| API | Result | SDK + boot | Build | Books | Install + setup | Tests | Cleanup | Total |")
-    print("| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    print("| API | Result | SDK + boot | Books | Install + setup | Tests | Cleanup | Total |")
+    print("| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |")
     for target in matrix["include"]:
         api = target["api"]
         row = json.loads(outputs.get(f"api{api}") or "{}")

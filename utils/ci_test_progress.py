@@ -1,8 +1,7 @@
-"""Publish Android test progress without changing Gradle's output or exit status."""
+"""Publish live instrumentation counts and finalize the same GitHub check."""
 
 import json
 import os
-import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -10,20 +9,8 @@ from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from ci_test_phases import START, run_tests
+from ci_instrumentation import run_tests
 from ci_test_report import test_report
-
-
-PROGRESS = re.compile(r"Tests (\d+)/(\d+) completed\. \((\d+) skipped\) \((\d+) failed\)")
-
-
-def progress_line(line):
-    match = PROGRESS.search(line)
-    if match:
-        return tuple(map(int, match.groups()))
-    match = START.search(line)
-    if match:
-        return 0, int(match[1]), 0, 0
 
 
 def describe(done, total, skipped, failed):
@@ -66,43 +53,40 @@ class Check:
         except (OSError, HTTPException, ValueError, KeyError, TypeError) as error:
             print(f"::warning::Could not publish test progress ({error})", flush=True)
 
-    def run(self, command):
+    def run(self, args):
         check_id = self.send("Preparing tests", head_sha=os.environ["CHECKS_SHA"], status="in_progress")
         if not check_id:
-            return run_tests(command)
+            return run_tests(args)
         try:
             self.id_file.write_text(str(check_id))
         except OSError:
             self.send("Progress tracking unavailable", check_id, conclusion="neutral")
-            return run_tests(command)
+            return run_tests(args)
 
-        # A slow request must not block Gradle or the live log.
+        # Keep network requests off the instrumentation stream.
         with ThreadPoolExecutor(max_workers=1) as pool:
             pending = None
             last_update = -30
             last_done = None
 
-            def report(raw):
+            def report(done, total, skipped, failed):
                 nonlocal pending, last_update, last_done
                 if time.monotonic() - last_update < 30:
                     return
-                counts = progress_line(raw.decode(errors="replace"))
-                if not counts or (pending and not pending.done()):
+                if pending and not pending.done():
                     return
-                done, total, _, _ = counts
                 # All ten API jobs share GitHub's write quota. Cap each at ~34 updates.
                 if last_done is not None and (done - last_done) * 100 < 3 * total:
                     return
-                pending = pool.submit(self.send, describe(*counts), check_id)
+                pending = pool.submit(self.send, describe(done, total, skipped, failed), check_id)
                 last_update = time.monotonic()
                 last_done = done
 
-            return run_tests(command, report)
+            return run_tests(args, report)
 
     def finish(self, result):
         if not self.id_file.exists():
             return
-        # The last periodic progress line often precedes the final test.
         check_id = int(self.id_file.read_text())
         source_url = f"{self.repo_url}/blob/{os.environ['CHECKS_SHA']}"
         result, output = test_report(Path(os.environ["TEST_RESULTS"]), result, source_url, token=self.token)
@@ -113,12 +97,12 @@ class Check:
 
 
 if __name__ == "__main__":
-    # Never pass the Checks token to Gradle or the test process.
+    # Do not pass the Checks token to adb.
     token = os.environ.pop("CHECKS_TOKEN", "")
     if sys.argv[1] == "finish":
         if token:
             Check(token).finish(os.environ["RESULT"])
     elif not token:
-        sys.exit(run_tests(sys.argv[1:]))
+        sys.exit(run_tests(sys.argv[2:]))
     else:
-        sys.exit(Check(token).run(sys.argv[1:]))
+        sys.exit(Check(token).run(sys.argv[2:]))

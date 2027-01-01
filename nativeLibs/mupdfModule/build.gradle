@@ -9,6 +9,7 @@ android {
 
     defaultConfig {
         minSdkVersion orionMinSdk
+        ndk.abiFilters.addAll(orionAbis)
         externalNativeBuild {
             cmake {
                 arguments "-DANDROID_STL=c++_static"

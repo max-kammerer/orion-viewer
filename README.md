@@ -87,7 +87,18 @@ For Android 4.0.x devices use next build commands (it also requires android-ndk 
 
 Pre 0.80 versions are compatible with Android 2.1+ devices
 
-    
+### Android tests
+
+Run `./gradlew :orion-viewer:connectedDebugAndroidTest` on a connected device.
+For Android 4.0, add `-Porion.build.android40=true`.
+
+Android CI builds the app and test APKs once for Android 4.0 and once for Android 4.1+.
+Each emulator downloads its APKs, copies the test books and runs the tests through `adb`.
+The quick suite builds only x86 and x86_64. The full suite also publishes all four Android 4.1+ debug APKs.
+
+In the workflow run's **Summary**, expand **Slowest Gradle tasks** under each **Gradle**
+heading to see the five longest tasks. Each emulator reports its own test times.
+
 ### Troubleshooting
 
 In case of getting error about absent libtinfo.so.5, please install ncurses lib (libncurses5).

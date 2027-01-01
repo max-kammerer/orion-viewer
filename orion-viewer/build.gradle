@@ -159,10 +159,7 @@ android {
             enable true
             universalApk false
             reset()
-            include "x86", "x86_64", "armeabi-v7a", "arm64-v8a"
-            if (isAndroid40Build) {
-                exclude "x86_64", "arm64-v8a"
-            }
+            include(*orionAbis)
         }
     }
     packagingOptions {
@@ -282,34 +279,6 @@ afterEvaluate {
     connectedTest.configure {
         dependsOn 'uploadTestData'
         finalizedBy fetchScreenshotsTask
-    }
-
-    if (isCIBuild && System.getenv('RUNNER_TEMP')) {
-        // Gradle batches console output. Timestamp boundaries before it reaches the CI log.
-        def timeline = new File(System.getenv('RUNNER_TEMP'), 'orion-test-phases')
-        def mark = { phase ->
-            try {
-                timeline.append("${System.currentTimeMillis()} $phase\n")
-            } catch (IOException e) {
-                logger.warn("Could not record $phase time", e)
-            }
-        }
-        tasks.named('uploadTestData').configure {
-            doFirst {
-                mark('books')
-                logger.lifecycle('Uploading Android test books')
-            }
-        }
-        connectedTest.configure {
-            doFirst {
-                mark('prepare')
-                logger.lifecycle('Preparing Android instrumentation')
-            }
-            logging.addStandardOutputListener({ CharSequence line ->
-                if (line =~ /^Starting \d+ tests? on /) mark('tests')
-                if (line =~ /^Finished \d+ tests? on /) mark('cleanup')
-            } as org.gradle.api.logging.StandardOutputListener)
-        }
     }
 }
 

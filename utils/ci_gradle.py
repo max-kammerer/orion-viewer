@@ -42,7 +42,7 @@ def ninja_report(log):
 
 def write_summary(path, totals, timings, ninja_logs=None):
     api = os.getenv("EMULATOR_API")
-    label = f"API {api}" if api else "Generate APKs"
+    label = f"API {api}" if api else ("Android 4.0" if os.getenv("ANDROID40") == "true" else "Android 4.1+")
     with open(path, "a", encoding="utf-8") as out:
         print(f"### Gradle · {label}\n", file=out)
         if totals:
@@ -83,7 +83,7 @@ def write_summary(path, totals, timings, ninja_logs=None):
                 print("<pre>" + escape("\n\n".join(reports)) + "</pre>\n\n</details>\n", file=out)
 
 
-def run_gradle(command, on_line=None):
+def run_gradle(command):
     totals = None
     timings = []
     path = os.getenv("GITHUB_STEP_SUMMARY")
@@ -101,8 +101,6 @@ def run_gradle(command, on_line=None):
                 print(f"::warning::Could not set up Ninja diagnostics ({error})")
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
     for raw in process.stdout:
-        if on_line:
-            on_line(raw)
         sys.stdout.buffer.write(raw)
         sys.stdout.buffer.flush()
         if b" actionable task" in raw:

@@ -43,6 +43,8 @@ jobs:
       - name: Run job configurations
         uses: ./.github/workflows/config
 
+      - run: bash utils/enable_kvm.sh
+
       - name: Take screenshots
         uses: reactivecircus/android-emulator-runner@v2
         with:

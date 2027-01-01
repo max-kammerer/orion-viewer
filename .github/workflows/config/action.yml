@@ -1,5 +1,5 @@
 name: "config"
-description: Set up Java, Gradle, KVM and native dependencies for Android builds
+description: Set up Java, Gradle and native dependencies for Android builds
 
 runs:
   using: "composite"
@@ -22,7 +22,7 @@ runs:
       shell: bash
       run: |
         property=orionStandardNdk
-        if [[ "${EMULATOR_API:-}" == 15 ]]; then property=orionLegacyNdk; fi
+        if [[ "${ANDROID40:-false}" == true ]]; then property=orionLegacyNdk; fi
         version=$(sed -n "s/^$property=//p" gradle.properties)
         [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
         echo "dir=$ANDROID_HOME/ndk/$version" >> "$GITHUB_OUTPUT"
@@ -45,9 +45,9 @@ runs:
         # Native cache keys and their fallback prefixes both include the exact NDK version.
         find "$ANDROID_HOME/ndk/$ORION_NDK_VERSION" -type f -exec touch -m -d '2000-01-01 UTC' {} +
 
-    # One writer per toolchain on master: the APK job and the API 15 test job.
+    # Each APK build on the default branch saves its own toolchain.
     - name: Save Android NDK
-      if: steps.restore-ndk.outputs.cache-hit != 'true' && github.ref_name == github.event.repository.default_branch && (!env.EMULATOR_API || env.EMULATOR_API == '15')
+      if: steps.restore-ndk.outputs.cache-hit != 'true' && github.ref_name == github.event.repository.default_branch && github.job == 'build'
       uses: actions/cache/save@v6
       with:
         path: ${{ steps.ndk.outputs.dir }}
@@ -95,17 +95,9 @@ runs:
       uses: actions/cache@v6
       with:
         path: ${{ runner.temp }}/orion-gradle-build-cache
-        key: ${{ runner.os }}-gradle-tasks-v1-${{ github.job }}-android40_${{ env.EMULATOR_API == '15' }}-${{ github.sha }}
+        key: ${{ runner.os }}-gradle-tasks-v1-${{ github.job }}-android40_${{ env.ANDROID40 == 'true' }}-${{ github.sha }}
         restore-keys: |
-          ${{ runner.os }}-gradle-tasks-v1-${{ github.job }}-android40_${{ env.EMULATOR_API == '15' }}-
-
-    - name: Enable KVM group perms
-      if: ${{ runner.os == 'Linux' }}
-      shell: bash
-      run: |
-        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-        sudo udevadm control --reload-rules
-        sudo udevadm trigger --name-match=kvm
+          ${{ runner.os }}-gradle-tasks-v1-${{ github.job }}-android40_${{ env.ANDROID40 == 'true' }}-
 
     - name: Restore Native Libs
       id: restore-nativeLibs
@@ -117,10 +109,6 @@ runs:
           nativeLibs/libarchive
           nativeLibs/xz
           nativeLibs/libwebp
-#          nativeLibs/mupdfModule/build
-#          nativeLibs/mupdfModule/.cxx
-#          nativeLibs/djvuModule/build
-#          nativeLibs/djvuModule/.cxx
         # the cached checkouts carry the local patches, so they must be rebuilt when those change
         key: ${{ runner.os }}-native-libs-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**') }}
 

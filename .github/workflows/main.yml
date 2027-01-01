@@ -2,7 +2,6 @@ name: Android CI
 
 permissions:
   contents: read
-  checks: write
 
 on:
   push:
@@ -62,17 +61,27 @@ jobs:
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "quick=$QUICK" >> "$GITHUB_OUTPUT"
 
-  build_and_upload_artifacts:
-    name: Generate APKs
+  build:
+    name: Build APKs · ${{ matrix.target }}
     needs: prepare-matrix
-    if: needs.prepare-matrix.outputs.quick == 'false'
-    runs-on: ubuntu-24.04
-
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [legacy, standard]
+    runs-on: ${{ matrix.target == 'legacy' && 'ubuntu-22.04' || 'ubuntu-24.04' }}
+    env:
+      ANDROID40: ${{ matrix.target == 'legacy' }}
+      EMULATOR_ONLY: ${{ matrix.target == 'legacy' || needs.prepare-matrix.outputs.quick == 'true' }}
+      NATIVE_TARGET: ${{ matrix.target == 'legacy' && 'x86-android40_true' || needs.prepare-matrix.outputs.quick == 'true' && 'x86-x86_64' || 'all' }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install legacy NDK runtime
+        if: matrix.target == 'legacy'
+        run: sudo apt-get update && sudo apt-get install -y libncurses5
       - uses: ./.github/workflows/config
 
-      # Keep the tree with all four ABIs separate from the single-ABI emulator jobs.
       - name: Restore native build outputs
         id: native-build
         uses: actions/cache@v6
@@ -82,46 +91,66 @@ jobs:
             nativeLibs/mupdfModule/build/intermediates/cxx
             nativeLibs/djvuModule/.cxx
             nativeLibs/djvuModule/build/intermediates/cxx
-          key: ${{ runner.os }}-native-build-ndk-${{ env.ORION_NDK_VERSION }}-all-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**', 'nativeLibs/common/**', 'nativeLibs/mupdfModule/jni/**', 'nativeLibs/mupdfModule/build.gradle', 'nativeLibs/djvuModule/jni/**', 'nativeLibs/djvuModule/cmake/**', 'nativeLibs/djvuModule/build.gradle', 'build.gradle', 'project.gradle') }}
-          restore-keys: |
-            ${{ runner.os }}-native-build-ndk-${{ env.ORION_NDK_VERSION }}-all-
+          key: ${{ runner.os }}-native-build-ndk-${{ env.ORION_NDK_VERSION }}-${{ env.NATIVE_TARGET }}-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**', 'nativeLibs/common/**', 'nativeLibs/mupdfModule/jni/**', 'nativeLibs/mupdfModule/build.gradle', 'nativeLibs/djvuModule/jni/**', 'nativeLibs/djvuModule/cmake/**', 'nativeLibs/djvuModule/build.gradle', 'build.gradle', 'project.gradle') }}
+          restore-keys: ${{ runner.os }}-native-build-ndk-${{ env.ORION_NDK_VERSION }}-${{ env.NATIVE_TARGET }}-
 
-      - name: Build debug APK
+      - name: Build app and instrumentation APKs
         env:
           NATIVE_BUILD_HIT: ${{ steps.native-build.outputs.cache-hit }}
-        run: python3 utils/ci_gradle.py bash ./gradlew --console=plain --build-cache assembleDebug --stacktrace -Porion.CIBuild=true
+        run: |
+          python3 utils/ci_gradle.py bash ./gradlew --console=plain --build-cache --stacktrace \
+            -Porion.CIBuild=true -Porion.build.android40="$ANDROID40" -Porion.emulatorOnly="$EMULATOR_ONLY" \
+            :orion-viewer:assembleDebug :orion-viewer:assembleDebugAndroidTest
 
-      - name: Read value from Properties-file
-        id: read_version_property
-        uses: christian-draeger/read-properties@1.0.1
+      - name: Share signed APKs with emulators
+        uses: actions/upload-artifact@v7
         with:
-          path: './orion-viewer/version.properties'
-          property: 'orion.version.name'
+          name: test-apks-${{ matrix.target }}
+          path: |
+            orion-viewer/build/outputs/apk/debug/*-x86*-debug.apk
+            orion-viewer/build/outputs/apk/androidTest/debug/*-androidTest.apk
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
 
-      - name: Upload arm7 APK
+      - name: Publish armeabi-v7a APK
+        if: env.EMULATOR_ONLY == 'false'
         uses: actions/upload-artifact@v7
         with:
-          name: orion-viewer-${{steps.read_version_property.outputs.value}}-${{github.run_number}}-armeabi-v7a-debug.apk
-          path: orion-viewer/build/outputs/apk/debug/orion-viewer-*-v7a-debug.apk
-      - name: Upload arm64 APK
+          path: orion-viewer/build/outputs/apk/debug/*-armeabi-v7a-debug.apk
+          archive: false
+          if-no-files-found: error
+
+      - name: Publish arm64-v8a APK
+        if: env.EMULATOR_ONLY == 'false'
         uses: actions/upload-artifact@v7
         with:
-          name: orion-viewer-${{steps.read_version_property.outputs.value}}-${{github.run_number}}-arm64-v8a-debug.apk
-          path: orion-viewer/build/outputs/apk/debug/orion-viewer-*-v8a-debug.apk
-      - name: Upload x86 APK
+          path: orion-viewer/build/outputs/apk/debug/*-arm64-v8a-debug.apk
+          archive: false
+          if-no-files-found: error
+
+      - name: Publish x86 APK
+        if: env.EMULATOR_ONLY == 'false'
         uses: actions/upload-artifact@v7
         with:
-          name: orion-viewer-${{steps.read_version_property.outputs.value}}-${{github.run_number}}-x86-debug.apk
-          path: orion-viewer/build/outputs/apk/debug/orion-viewer-*-x86-debug.apk
-      - name: Upload x86_64 APK
+          path: orion-viewer/build/outputs/apk/debug/*-x86-debug.apk
+          archive: false
+          if-no-files-found: error
+
+      - name: Publish x86_64 APK
+        if: env.EMULATOR_ONLY == 'false'
         uses: actions/upload-artifact@v7
         with:
-          name: orion-viewer-${{steps.read_version_property.outputs.value}}-${{github.run_number}}-x86_64-debug.apk
-          path: orion-viewer/build/outputs/apk/debug/orion-viewer-*-x86_64-debug.apk
+          path: orion-viewer/build/outputs/apk/debug/*-x86_64-debug.apk
+          archive: false
+          if-no-files-found: error
 
   test:
     name: test (${{ matrix.api }}, ${{ matrix.arch }}, ${{ matrix.os }})
-    needs: prepare-matrix
+    needs: [prepare-matrix, build]
+    permissions:
+      contents: read
+      checks: write
     # Each matrix leg sets only its own output. Add a key here for each new API.
     outputs:
       api15: ${{ steps.phases.outputs.api15 }}
@@ -140,6 +169,7 @@ jobs:
     env:
       ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL: 170
       EMULATOR_API: ${{ matrix.api }}
+      EMULATOR_ABI: ${{ matrix.arch }}
       TEST_RESULTS: orion-viewer/build/outputs/androidTest-results/connected/debug
       PUBLISH_PROGRESS: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
       CHECKS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -147,29 +177,13 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
-      - name: Run job configurations
-        uses: ./.github/workflows/config
-
-      - name: install libncurses5
-        run: sudo apt-get update && sudo apt-get install -y libncurses5
-        if: ${{ matrix.api == 15 }}
-
-      # cmake/ninja outputs of mupdf and djvu for this job's ABI (about 110 MB compressed):
-      # with injected.build.abi a job builds one ABI, so a restored tree makes buildCMakeDebug[abi]
-      # a no-op apart from the few JNI files the checkout touched. Keyed by everything that goes
-      # into the native build; the Android 4.0 build (API 15) has its own configuration.
-      - name: Restore native build outputs
-        id: native-build
-        uses: actions/cache@v6
         with:
-          path: |
-            nativeLibs/mupdfModule/.cxx
-            nativeLibs/mupdfModule/build/intermediates/cxx
-            nativeLibs/djvuModule/.cxx
-            nativeLibs/djvuModule/build/intermediates/cxx
-          key: ${{ runner.os }}-native-build-ndk-${{ env.ORION_NDK_VERSION }}-${{ matrix.arch }}-android40_${{ matrix.api == 15 }}-${{ hashFiles('thirdparty_build.gradle', 'nativeLibs/patches/**', 'nativeLibs/common/**', 'nativeLibs/mupdfModule/jni/**', 'nativeLibs/mupdfModule/build.gradle', 'nativeLibs/djvuModule/jni/**', 'nativeLibs/djvuModule/cmake/**', 'nativeLibs/djvuModule/build.gradle', 'build.gradle', 'project.gradle') }}
-          restore-keys: |
-            ${{ runner.os }}-native-build-ndk-${{ env.ORION_NDK_VERSION }}-${{ matrix.arch }}-android40_${{ matrix.api == 15 }}-
+          persist-credentials: false
+      - run: bash utils/enable_kvm.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-apks-${{ matrix.api == 15 && 'legacy' || 'standard' }}
+          path: build/test-apks
 
       - name: Start test timer
         continue-on-error: true
@@ -179,7 +193,6 @@ jobs:
         id: tests
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          NATIVE_BUILD_HIT: ${{ steps.native-build.outputs.cache-hit }}
           CHECKS_TOKEN: ${{ env.PUBLISH_PROGRESS == 'true' && github.token || '' }}
         with:
           # Match orionCompileSdk without installing a separate SDK platform for each emulator.
@@ -191,9 +204,7 @@ jobs:
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           sdcard-path-or-size: 500M
-          # the manual screen tour (src/androidTestTour) is compiled only for the tour build type, see screenshots.yml
-          # injected.build.abi: build and install the native libraries for the emulator's ABI only, not all four
-          script: python3 utils/ci_test_progress.py ./gradlew --console=plain --build-cache forwardLogcat connectedDebugAndroidTest -Porion.CIBuild=true -Pandroid.injected.build.abi=${{ matrix.arch }} -Porion.build.android40=${{ matrix.api == 15 }}
+          script: python3 utils/ci_test_progress.py run
 
       - name: Test phase timings
         id: phases
