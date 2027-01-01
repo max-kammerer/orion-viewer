@@ -5,13 +5,13 @@ import os
 import re
 import sys
 import time
-import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 from ci_test_phases import START, run_tests
+from ci_test_report import test_report
 
 
 PROGRESS = re.compile(r"Tests (\d+)/(\d+) completed\. \((\d+) skipped\) \((\d+) failed\)")
@@ -39,13 +39,19 @@ class Check:
         self.name = f"Android tests · API {os.environ['EMULATOR_API']}"
         repo = os.environ["GITHUB_REPOSITORY"]
         self.url = f"{os.environ['GITHUB_API_URL']}/repos/{repo}/check-runs"
-        self.run_url = f"{os.environ['GITHUB_SERVER_URL']}/{repo}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+        self.repo_url = f"{os.environ['GITHUB_SERVER_URL']}/{repo}"
+        self.run_url = f"{self.repo_url}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
         self.id_file = Path(os.environ["RUNNER_TEMP"]) / "android-test-check-id"
 
-    def send(self, message, check_id=None, **fields):
+    def send(self, title, check_id=None, summary="", text=None, annotations=None, **fields):
+        output = {"title": title, "summary": f"{summary}\n\n[View workflow run]({self.run_url})".lstrip()}
+        if text:
+            output["text"] = text
+        if annotations:
+            output["annotations"] = annotations
         payload = {
-            "name": self.name if "conclusion" in fields else f"{self.name} · {message}",
-            "output": {"title": message, "summary": f"[View workflow run]({self.run_url})"},
+            "name": self.name if "conclusion" in fields else f"{self.name} · {title}",
+            "output": output,
             **fields,
         }
         request = Request(
@@ -97,18 +103,13 @@ class Check:
         if not self.id_file.exists():
             return
         # The last periodic progress line often precedes the final test.
-        cases = []
-        for path in Path(os.environ["TEST_RESULTS"]).glob("TEST-*.xml"):
-            try:
-                cases.extend(ET.parse(path).iter("testcase"))
-            except (OSError, ET.ParseError):
-                continue
-        message = result.capitalize()
-        if cases:
-            failed = sum(t.find("failure") is not None or t.find("error") is not None for t in cases)
-            skipped = sum(t.find("skipped") is not None for t in cases)
-            message += f" · {len(cases)} tests · {failed} failed · {skipped} skipped"
-        self.send(message, int(self.id_file.read_text()), conclusion=result)
+        check_id = int(self.id_file.read_text())
+        source_url = f"{self.repo_url}/blob/{os.environ['CHECKS_SHA']}"
+        result, output = test_report(Path(os.environ["TEST_RESULTS"]), result, source_url, token=self.token)
+        if not self.send(check_id=check_id, conclusion=result, **output) and "annotations" in output:
+            # A rejected annotation must not leave the progress check running.
+            del output["annotations"]
+            self.send(check_id=check_id, conclusion=result, **output)
 
 
 if __name__ == "__main__":

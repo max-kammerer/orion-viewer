@@ -138,6 +138,7 @@ jobs:
       EMULATOR_API: ${{ matrix.api }}
       TEST_RESULTS: orion-viewer/build/outputs/androidTest-results/connected/debug
       PUBLISH_PROGRESS: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+      CHECKS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
@@ -176,7 +177,6 @@ jobs:
         env:
           NATIVE_BUILD_HIT: ${{ steps.native-build.outputs.cache-hit }}
           CHECKS_TOKEN: ${{ env.PUBLISH_PROGRESS == 'true' && github.token || '' }}
-          CHECKS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         with:
           # Match orionCompileSdk without installing a separate SDK platform for each emulator.
           api-level: 36
@@ -206,22 +206,6 @@ jobs:
           CHECKS_TOKEN: ${{ github.token }}
           RESULT: ${{ job.status == 'cancelled' && 'cancelled' || steps.tests.outcome }}
         run: python3 utils/ci_test_progress.py finish
-
-      - name: Name test suite
-        # AGP names the single <testsuite> after the first test class that ran
-        run: sed -i 's/<testsuite name="[^"]*"/<testsuite name="Instrumentation tests, API ${{ matrix.api }}"/' "$TEST_RESULTS"/TEST-*.xml || true
-        if: failure()
-
-      - uses: dorny/test-reporter@v3
-        with:
-          name: Test results ${{ matrix.api }}
-          path: ${{ env.TEST_RESULTS }}/TEST-*.xml
-          reporter: java-junit
-          use-actions-summary: false
-          fail-on-error: true
-          fail-on-empty: true
-          list-tests: failed
-        if: failure()
 
       - name: Upload screenshots and logcat
         uses: actions/upload-artifact@v7
