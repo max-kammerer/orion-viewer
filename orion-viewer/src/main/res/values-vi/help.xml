@@ -9,4 +9,11 @@
     <string name="general_usage_step4">4. Thưởng thức việc đọc!</string>
     <string name="option_help">Các tham số ứng dụng</string>
     <string name="dictionary_help">Mở Từ điển Bên ngoài, Chọn ứng dụng Từ điển phù hợp trong Cài đặt.</string>
+    <string name="zoom"></string>
+    <string name="tap_help"></string>
+    <string name="menu_help"></string>
+    <string name="bookmarks_export_help"></string>
+    <string name="navigation_help"></string>
+    <string name="rotation"></string>
+    <string name="crop"></string>
 </resources>
