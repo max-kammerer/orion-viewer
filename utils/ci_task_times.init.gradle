@@ -1,0 +1,47 @@
+import org.gradle.api.services.BuildService
+import org.gradle.api.services.BuildServiceParameters
+import org.gradle.build.event.BuildEventsListenerRegistry
+import org.gradle.tooling.events.FinishEvent
+import org.gradle.tooling.events.OperationCompletionListener
+import org.gradle.tooling.events.task.TaskFailureResult
+import org.gradle.tooling.events.task.TaskSuccessResult
+
+// Task events carry start and end times even when Gradle buffers parallel task output.
+abstract class OrionTaskTimes implements BuildService<BuildServiceParameters.None>,
+        OperationCompletionListener, AutoCloseable {
+    private final List timings = []
+
+    @Override
+    void onFinish(FinishEvent event) {
+        def result = event.result
+        String outcome
+        if (result instanceof TaskSuccessResult) {
+            outcome = result.fromCache ? 'FROM-CACHE' : result.upToDate ? 'UP-TO-DATE' : 'EXECUTED'
+        } else if (result instanceof TaskFailureResult) {
+            outcome = 'FAILED'
+        } else {
+            return // SKIPPED or NO-SOURCE
+        }
+        timings.add([ms: result.endTime - result.startTime, outcome: outcome, path: event.descriptor.taskPath])
+    }
+
+    @Override
+    void close() {
+        timings.sort { -it.ms }.take(5).each {
+            println "Orion task time: ${it.ms} ms ${it.outcome} ${it.path}"
+        }
+    }
+}
+
+abstract class OrionTaskTimePlugin implements Plugin<Gradle> {
+    @Inject abstract BuildEventsListenerRegistry getEvents()
+
+    void apply(Gradle gradle) {
+        def service = gradle.sharedServices.registerIfAbsent('orionTaskTimes', OrionTaskTimes) {}
+        events.onTaskCompletion(service)
+    }
+}
+
+if (gradle.parent == null) {
+    apply plugin: OrionTaskTimePlugin
+}

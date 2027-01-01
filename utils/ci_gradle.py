@@ -4,9 +4,10 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 
-def write_summary(path, totals):
+def write_summary(path, totals, timings):
     api = os.getenv("EMULATOR_API")
     label = f"API {api}" if api else "Generate APKs"
     with open(path, "a", encoding="utf-8") as out:
@@ -32,9 +33,22 @@ def write_summary(path, totals):
         if caches:
             print("GitHub cache · " + " · ".join(caches) + "\n", file=out)
 
+        if timings:
+            print("<details><summary>Slowest Gradle tasks</summary>\n", file=out)
+            print("| Task | Duration | Outcome |", file=out)
+            print("| --- | ---: | --- |", file=out)
+            for ms, outcome, name in timings:
+                print(f"| `{name}` | {int(ms) / 1000:.2f} s | {outcome} |", file=out)
+            print("\nTask durations can overlap.\n\n</details>\n", file=out)
+
 
 def run_gradle(command, on_line=None):
     totals = None
+    timings = []
+    path = os.getenv("GITHUB_STEP_SUMMARY")
+    if path and "-Porion.CIBuild=true" in command:
+        script = Path(__file__).with_name("ci_task_times.init.gradle")
+        command = [*command, "--init-script", str(script)]
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     for raw in process.stdout:
         if on_line:
@@ -43,12 +57,15 @@ def run_gradle(command, on_line=None):
         sys.stdout.buffer.flush()
         if b" actionable task" in raw:
             totals = re.match(r"^(\d+) actionable tasks?: (.*)", raw.decode(errors="replace")) or totals
+        elif raw.startswith(b"Orion task time: "):
+            if match := re.fullmatch(r"Orion task time: (\d+) ms (\S+) (:.+)", raw.decode(errors="replace").strip()):
+                timings.append(match.groups())
     result = process.wait()
-    if path := os.getenv("GITHUB_STEP_SUMMARY"):
+    if path:
         try:
-            write_summary(path, totals)
+            write_summary(path, totals, timings)
         except OSError as error:
-            print(f"::warning::Could not report Gradle task counts ({error})")
+            print(f"::warning::Could not report Gradle tasks ({error})")
     return result
 
 
