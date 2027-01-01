@@ -82,7 +82,6 @@
     <string name="pref_book_page_numbering">Нумерация страниц</string>
     <string name="pref_book_page_numbering_desc">Страница документа %2$d — это страница %1$s в книге</string>
     <string name="pref_book_page_numbering_message">Номер, напечатанный на текущей странице (для разворота — первой из двух). Пустое поле сбрасывает нумерацию.</string>
-
     <string name="pref_category_page">Страница</string>
     <string name="pref_category_tap_navigation">Навигация по тапам</string>
     <string name="pref_category_colors">Цвета</string>
@@ -95,7 +94,7 @@
     <string name="walk_columns_rtl">По столбцам справа налево</string>
     <string name="pref_walk_order">@string/navigation</string>
     <string name="pref_walk_order_desc">Порядок переходов: %s</string>
-    <string name="pref_page_layout">@string/menu_navigation_text</string>
+    <string name="pref_page_layout">\@string/menu_navigation_text</string>
     <string name="pref_default_book_setting">Настройки новых книг</string>
     <string name="pref_default_book_setting_desc">Применяются и к открытой книге</string>
     <string name="book_pref_title">Настройки для открытой книги</string>
