@@ -39,10 +39,34 @@
         </FrameLayout>
 
         <TextView
+            android:id="@+id/contribution_star"
+            style="@style/AboutRow.Link.Contribution"
+            android:text="@string/contribution_star"
+            app:drawableStartCompat="@drawable/about_star" />
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/contribution_review"
+            style="@style/AboutRow.Link.Contribution"
+            android:text="@string/contribution_review"
+            app:drawableStartCompat="@drawable/about_review" />
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
             android:id="@+id/contribution_vote"
             style="@style/AboutRow.Link.Contribution"
             android:text="@string/contribution_vote"
             app:drawableStartCompat="@drawable/about_vote" />
+
+        <View style="@style/AboutDivider" />
+
+        <TextView
+            android:id="@+id/contribution_discuss"
+            style="@style/AboutRow.Link.Contribution"
+            android:text="@string/contribution_discuss"
+            app:drawableStartCompat="@drawable/about_chat" />
 
         <View style="@style/AboutDivider" />
 
@@ -59,14 +83,6 @@
             style="@style/AboutRow.Link.Contribution"
             android:text="@string/contribution_report_bug"
             app:drawableStartCompat="@drawable/about_bug" />
-
-        <View style="@style/AboutDivider" />
-
-        <TextView
-            android:id="@+id/contribution_discuss"
-            style="@style/AboutRow.Link.Contribution"
-            android:text="@string/contribution_discuss"
-            app:drawableStartCompat="@drawable/about_chat" />
 
         <View style="@style/AboutDivider" />
 
@@ -91,21 +107,5 @@
             style="@style/AboutRow.Link.Contribution"
             android:text="@string/contribution_code"
             app:drawableStartCompat="@drawable/about_code" />
-
-        <View style="@style/AboutDivider" />
-
-        <TextView
-            android:id="@+id/contribution_star"
-            style="@style/AboutRow.Link.Contribution"
-            android:text="@string/contribution_star"
-            app:drawableStartCompat="@drawable/about_star" />
-
-        <View style="@style/AboutDivider" />
-
-        <TextView
-            android:id="@+id/contribution_review"
-            style="@style/AboutRow.Link.Contribution"
-            android:text="@string/contribution_review"
-            app:drawableStartCompat="@drawable/about_review" />
     </LinearLayout>
 </ScrollView>
