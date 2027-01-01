@@ -87,12 +87,14 @@ contributions.
 | Per book | `common/.../LastPageInfo.kt` | per document, persisted | XML file in app private storage |
 | Per opened book, in memory | `prefs/TemporaryOptions.java` | recreated on every `onNewBook` | none |
 
-`prefs/RecentBooks.kt` keeps up to 20 books in global `SharedPreferences`.
-The keys `recent_0` through `recent_19` store paths in most recently opened order.
-`recent_details` stores optional reading progress and opening times by path.
-Searching or sorting History leaves the stored order intact. Removing a book
-from History preserves its per-book settings and bookmarks. Settings export
-excludes all `recent_` keys.
+The recent books list lives in `filesDir/reading_history.json`, in most recently
+opened order. `prefs/ReadingHistoryFile.kt` migrates the original `recent_0` paths
+and optional `recent_details` from global preferences. It writes the array using
+AndroidX `AtomicFile`. A single worker in `prefs/RecentBooks.kt` serializes reads
+and updates. The file manager observes its `StateFlow` (`null` while loading).
+The reader queues an entry when a book opens and a position update when it
+pauses. The worker handles file I/O independently of page rendering. Per-book
+settings and bookmarks are independent of the history limit (1–200 books, default 50).
 
 `LastPageInfo` is serialised field-by-field via reflection in `PageInfoLoader.kt` (`save` / `load`),
 skipping `transient` and `static` fields, with a `CURRENT_VERSION` upgrade path

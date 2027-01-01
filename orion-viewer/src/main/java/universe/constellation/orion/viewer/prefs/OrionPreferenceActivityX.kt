@@ -34,6 +34,11 @@ class OrionPreferenceFragmentX : DSLPreferenceFragment()
         setPreferencesFromResource(R.xml.userpreferences, rootKey)
 
         val screen = preferenceScreen
+        val historyLimit = findPreference<OrionEditTextPreference>(GlobalOptions.HISTORY_LIMIT)!!
+        historyLimit.setOnPreferenceChangeListener { _, value ->
+            historyLimit.onPreferenceChange(value as String) == null
+        }
+
         if (orionApplication.device !is EInkDevice) {
             screen.findPreference<androidx.preference.PreferenceCategory>("NOOK2_EINK")?.let {
                 screen.removePreference(it)

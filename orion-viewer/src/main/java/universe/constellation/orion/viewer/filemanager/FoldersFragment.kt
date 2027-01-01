@@ -17,9 +17,12 @@ import androidx.core.view.MenuCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import universe.constellation.orion.viewer.getVectorDrawable
 import universe.constellation.orion.viewer.Permissions
@@ -85,6 +88,13 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
         val startFolder = savedInstanceState?.getString(FOLDER)?.let(::File) ?: getStartFolder(storages)
         adapter = FileChooserAdapter(manager, startFolder, manager.fileNameFilter, manager.fileIcons)
         listView.adapter = adapter
+        if (manager.showRecentsAndSavePath) {
+            viewLifecycleOwner.lifecycleScope.launch {
+                viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    manager.globalOptions.recentBooks.entries.filterNotNull().collect { adapter.updateHistory(it) }
+                }
+            }
+        }
         view.findViewById<View>(R.id.folder_up).setOnClickListener {
             adapter.currentFolder.parentFile?.let { changeFolder(it) }
         }
@@ -167,10 +177,6 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
         loadFolder(adapter.currentFolder)
     }
 
-    internal fun refreshHistory() {
-        if (view != null && manager.showRecentsAndSavePath) adapter.updateHistory(manager.globalOptions.recentBooks.entries)
-    }
-
     internal fun changeFolder(file: File, scrollTo: File? = null) {
         manager.controls.closeSearch()
         loadFolder(file, scrollTo)
@@ -197,7 +203,6 @@ class FoldersFragment : Fragment(R.layout.folder_view) {
 
     override fun onResume() {
         super.onResume()
-        refreshHistory()
         view?.findViewById<TextView>(R.id.file_manager_grant)?.visibility =
             if (Permissions.hasReadStoragePermission(requireActivity())) View.GONE else View.VISIBLE
     }

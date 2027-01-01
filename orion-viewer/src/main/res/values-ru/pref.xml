@@ -14,6 +14,8 @@
     <!--General Prefs-->
     <string name="pref_appearance">Внешний вид</string>
     <string name="pref_behavior">Управление и поведение</string>
+    <string name="pref_history_limit">Максимум книг в истории</string>
+    <string name="pref_history_limit_message">Введите число от 1 до 200. При уменьшении лимита самые старые записи исчезнут из истории. Файлы и закладки сохранятся.</string>
     <string name="pref_fullScreen">Полноэкранный режим</string>
     <string name="pref_old_ui">Включить старый UI</string>
     <string name="pref_new_ui_summary">Требуется перезапуск приложения</string>

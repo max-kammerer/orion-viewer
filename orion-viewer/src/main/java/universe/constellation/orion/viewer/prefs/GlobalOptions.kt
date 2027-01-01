@@ -29,13 +29,16 @@ import universe.constellation.orion.viewer.errorInDebug
 import universe.constellation.orion.viewer.filemanager.OrionFileManagerActivity
 import universe.constellation.orion.viewer.log
 import universe.constellation.orion.viewer.prefs.OrionApplication.Companion.instance
+import java.io.File
 import java.io.Serializable
 
 class GlobalOptions(
     context: OrionApplication,
     prefs: SharedPreferences
 ) : PreferenceWrapper(prefs), Serializable, PageOptions {
-    internal val recentBooks by lazy { RecentBooks(prefs) }
+    internal val recentBooks by lazy {
+        RecentBooks(prefs) { File(context.filesDir, "reading_history.json") }
+    }
 
     private val registeredPreferences = mutableMapOf<String, Preference<*>>()
 
@@ -49,6 +52,8 @@ class GlobalOptions(
         onSharedPreferenceChangeListener =
             OnSharedPreferenceChangeListener { preferences1: SharedPreferences, name: String? ->
                 log("onSharedPreferenceChanged $name")
+
+                if (name == HISTORY_LIMIT) recentBooks.applyLimit()
 
                 registeredPreferences[name]?.update()?.also {
                     return@OnSharedPreferenceChangeListener
@@ -257,7 +262,9 @@ class GlobalOptions(
     }
 
     companion object {
-        const val MAX_RECENT_ENTRIES: Int = 20
+        internal const val HISTORY_LIMIT = "HISTORY_LIMIT"
+        internal const val DEFAULT_HISTORY_LIMIT = 50
+        internal const val MAX_RECENT_ENTRIES = 200
 
         internal const val RECENT_PREFIX = "recent_"
 

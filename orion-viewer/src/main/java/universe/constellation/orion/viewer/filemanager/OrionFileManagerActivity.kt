@@ -9,6 +9,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager.widget.ViewPager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import universe.constellation.orion.viewer.R
@@ -26,7 +27,10 @@ open class OrionFileManagerActivity : OrionFileManagerActivityBase(
         const val LAST_OPENED_DIRECTORY = "LAST_OPENED_DIR"
     }
 
+    private var autoOpen: Job? = null
+
     override fun onNewIntent(intent: Intent) {
+        autoOpen?.cancel()
         super.onNewIntent(intent)
         log("OrionFileManager: On new intent $intent")
 
@@ -37,9 +41,10 @@ open class OrionFileManagerActivity : OrionFileManagerActivityBase(
 
         val dontStartRecent = intent.getBooleanExtra(DONT_OPEN_RECENT_FILE, false)
         if (!dontStartRecent && globalOptions.isOpenRecentBook) {
-            globalOptions.recentBooks.entries.firstOrNull()?.let { entry ->
+            autoOpen = lifecycleScope.launch {
+                val entry = globalOptions.recentBooks.snapshot().firstOrNull() ?: return@launch
                 val book = File(entry.path)
-                if (book.exists()) {
+                if (withContext(Dispatchers.IO) { book.isFile }) {
                     log("Opening recent book $book")
                     super.openFile(book)
                 }
@@ -47,7 +52,13 @@ open class OrionFileManagerActivity : OrionFileManagerActivityBase(
         }
     }
 
+    override fun onStop() {
+        autoOpen?.cancel()
+        super.onStop()
+    }
+
     override fun openFile(file: File) {
+        autoOpen?.cancel()
         lifecycleScope.launch {
             // The viewer handles permissions and read failures for files that are still present.
             if (withContext(Dispatchers.IO) { file.isFile }) {

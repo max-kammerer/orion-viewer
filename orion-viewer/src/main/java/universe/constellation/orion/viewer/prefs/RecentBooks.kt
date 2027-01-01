@@ -1,10 +1,16 @@
 package universe.constellation.orion.viewer.prefs
 
 import android.content.SharedPreferences
-import org.json.JSONException
-import org.json.JSONObject
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import universe.constellation.orion.viewer.LastPageInfo
 import universe.constellation.orion.viewer.PageNumbering
+import java.io.File
 
 internal data class RecentBook(val path: String, val progress: ReadingProgress? = null) {
     val name get() = path.substringAfterLast('/')
@@ -22,47 +28,79 @@ internal data class ReadingProgress(
     val lastPageLabel get() = numbering.label(numbering.lastOn(total - 1))
 }
 
-/** Keep the original recent_0… paths. The optional snapshot avoids opening books or their XML from the list. */
-internal class RecentBooks(private val prefs: SharedPreferences) {
-    private val books = mutableListOf<RecentBook>()
-    val entries: List<RecentBook> get() = books
+/** One consumer owns the file and applies edits in the order they were submitted. */
+internal class RecentBooks(
+    private val options: SharedPreferences,
+    file: () -> File
+) {
+    private val storage = ReadingHistoryFile(options, file)
+    // null means that the initial read is pending. An empty list shows the book chooser.
+    private val state = MutableStateFlow<List<RecentBook>?>(null)
+    val entries = state.asStateFlow()
+
+    private val changes = Channel<(List<RecentBook>) -> List<RecentBook>>(Channel.UNLIMITED)
+    private val limit: Int
+        get() = options.getString(GlobalOptions.HISTORY_LIMIT, null)?.toIntOrNull()
+            ?.takeIf { it in 1..GlobalOptions.MAX_RECENT_ENTRIES } ?: GlobalOptions.DEFAULT_HISTORY_LIMIT
 
     init {
-        val details = try {
-            JSONObject(prefs.getString(DETAILS, null) ?: "{}")
-        } catch (_: JSONException) {
-            JSONObject()
-        }
-        for (i in 0 until GlobalOptions.MAX_RECENT_ENTRIES) {
-            val path = prefs.getString(GlobalOptions.RECENT_PREFIX + i, null) ?: break
-            val progress = details.optJSONObject(path)?.let {
-                val page = it.optInt("page", -1)
-                val total = it.optInt("total")
-                val openedAt = it.optLong("openedAt")
-                if (page !in 0 until total || openedAt <= 0) null
-                else ReadingProgress(openedAt, page, total, PageNumbering(it.optInt("offset"), it.optInt("perSheet", 1)))
+        CoroutineScope(Dispatchers.IO).launch {
+            var current = storage.load(limit)
+            state.value = current
+            for (change in changes) {
+                val next = change(current)
+                if (next != current) {
+                    current = next
+                    state.value = next
+                    storage.save(next)
+                }
             }
-            books.add(RecentBook(path, progress))
         }
     }
 
+    /** Include any pending changes, e.g. when deciding which book to reopen at startup. */
+    suspend fun snapshot(): List<RecentBook> {
+        val result = CompletableDeferred<List<RecentBook>>()
+        changes.trySend {
+            result.complete(it)
+            it
+        }
+        return result.await()
+    }
+
+    fun applyLimit() {
+        val keep = limit
+        changes.trySend { it.take(keep) }
+    }
+
+    // LastPageInfo is mutable. Capture its values before handing work to the IO dispatcher.
     fun opened(info: LastPageInfo) {
         val path = info.openingFileName ?: return
-        books.removeAll { it.path == path }
-        books.add(0, RecentBook(path, info.progress(System.currentTimeMillis())))
-        if (books.size > GlobalOptions.MAX_RECENT_ENTRIES) books.removeAt(books.lastIndex)
-        save()
+        val book = RecentBook(path, info.progress(System.currentTimeMillis()))
+        val keep = limit
+        changes.trySend { list ->
+            buildList {
+                add(book)
+                for (other in list) {
+                    if (size >= keep) break
+                    if (other.path != path) add(other)
+                }
+            }
+        }
     }
 
     fun updatePosition(info: LastPageInfo) {
-        val index = books.indexOfFirst { it.path == info.openingFileName }
-        if (index < 0) return
-        val book = books[index]
-        val previous = book.progress ?: return
-        val progress = info.progress(previous.openedAt) ?: return
-        if (progress == previous) return
-        books[index] = book.copy(progress = progress)
-        save()
+        val path = info.openingFileName ?: return
+        val position = info.progress(0) ?: return
+        changes.trySend { list ->
+            val index = list.indexOfFirst { it.path == path }
+            if (index < 0) return@trySend list
+            val previous = list[index].progress ?: return@trySend list
+            val updated = position.copy(openedAt = previous.openedAt)
+            if (previous == updated) list else list.toMutableList().apply {
+                set(index, RecentBook(path, updated))
+            }
+        }
     }
 
     private fun LastPageInfo.progress(openedAt: Long): ReadingProgress? {
@@ -72,29 +110,6 @@ internal class RecentBooks(private val prefs: SharedPreferences) {
     }
 
     fun remove(book: RecentBook) {
-        books.remove(book)
-        save()
-    }
-
-    private fun save() {
-        val editor = prefs.edit()
-        val details = JSONObject()
-        books.forEachIndexed { index, book ->
-            editor.putString(GlobalOptions.RECENT_PREFIX + index, book.path)
-            book.progress?.let {
-                details.put(book.path, JSONObject()
-                    .put("openedAt", it.openedAt)
-                    .put("page", it.page)
-                    .put("total", it.total)
-                    .put("offset", it.numbering.offset)
-                    .put("perSheet", it.numbering.pagesPerSheet))
-            }
-        }
-        editor.remove(GlobalOptions.RECENT_PREFIX + books.size)
-        editor.putString(DETAILS, details.toString()).apply()
-    }
-
-    private companion object {
-        const val DETAILS = GlobalOptions.RECENT_PREFIX + "details"
+        changes.trySend { list -> list.filterNot { it.path == book.path } }
     }
 }
