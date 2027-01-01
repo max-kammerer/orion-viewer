@@ -62,7 +62,7 @@
     <string name="pref_showTimeOnStatusBar">显示时间</string>
     <string name="pref_device_info">设备信息</string>
     <string name="pref_debug_desc">将调试信息写入文件</string>
-    <string name="pref_color_mode_desc">%s</string>
+    <string name="pref_color_mode_desc" translatable="false">%s</string>
     <string name="pref_category_general">全局</string>
     <string name="pref_category_system">系统</string>
     <string name="pref_showActionBar">显示操作栏</string>
