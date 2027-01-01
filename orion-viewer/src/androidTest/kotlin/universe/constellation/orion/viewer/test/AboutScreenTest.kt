@@ -134,8 +134,7 @@ class AboutScreenTest {
             R.id.discussions to "$project/discussions",
             R.id.discussions_ru to "https://4pda.to/forum/index.php?showtopic=362925",
             R.id.about_email to email,
-            R.id.missing_contributor to email,
-            R.id.missing_translator to email
+            R.id.missing_credit to email
         )
         checkLinks(intent, destinations)
     }
@@ -185,7 +184,6 @@ class AboutScreenTest {
     fun sectionsStartExpandedAndRememberIndependentChanges() {
         val sections = mapOf(
             R.id.project_heading to R.id.project_section,
-            R.id.translator_heading to R.id.translation_section,
             R.id.libraries_heading to R.id.about_libraries,
             R.id.artwork_heading to R.id.artwork_section
         )
@@ -195,14 +193,17 @@ class AboutScreenTest {
                 for (id in sections.values) {
                     assertEquals(View.VISIBLE, activity.findViewById<View>(id).visibility)
                 }
-                assertTrue(activity.findViewById<View>(R.id.missing_contributor).isShown)
+                assertTrue(activity.findViewById<View>(R.id.project_credits).isShown)
+                assertTrue(activity.findViewById<View>(R.id.translator_credits).isShown)
+                assertTrue(activity.findViewById<View>(R.id.missing_credit).isShown)
                 activity.findViewById<View>(R.id.project_heading).performClick()
                 activity.findViewById<View>(R.id.libraries_heading).performClick()
             }
             scenario.recreate()
             scenario.onActivity { activity ->
-                assertFalse(activity.findViewById<View>(R.id.missing_contributor).isShown)
-                assertTrue(activity.findViewById<View>(R.id.missing_translator).isShown)
+                assertFalse(activity.findViewById<View>(R.id.project_credits).isShown)
+                assertFalse(activity.findViewById<View>(R.id.translator_credits).isShown)
+                assertFalse(activity.findViewById<View>(R.id.missing_credit).isShown)
                 for ((header, id) in sections) {
                     val collapsed = header == R.id.project_heading || header == R.id.libraries_heading
                     val expected = if (collapsed) View.GONE else View.VISIBLE

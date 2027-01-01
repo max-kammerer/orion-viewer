@@ -143,13 +143,11 @@ class OrionHelpActivity : OrionBaseActivity() {
             view.findViewById<View>(R.id.about_contribute).setOnClickListener {
                 requireActivity().findViewById<ViewPager>(R.id.viewpager).currentItem = CONTRIBUTION_TAB
             }
-            view.link(R.id.missing_contributor, email)
-            view.link(R.id.missing_translator, email)
+            view.link(R.id.missing_credit, email)
 
             view.findViewById<TextView>(R.id.translator_credits).text = resources.translatorCredits()
             view.findViewById<LinearLayout>(R.id.artwork_credits).addArtworkCredits(collapsed)
             section(view, R.id.project_heading, R.id.project_section)
-            section(view, R.id.translator_heading, R.id.translation_section)
             section(view, R.id.libraries_heading, R.id.about_libraries)
             section(view, R.id.artwork_heading, R.id.artwork_section)
         }

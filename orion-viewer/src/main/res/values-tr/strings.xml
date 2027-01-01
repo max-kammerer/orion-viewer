@@ -65,9 +65,10 @@
     <string name="about_license">Lisans</string>
     <string name="about_authors">Michael Bogdanov ve katkıda bulunanlar</string>
     <string name="about_contributors">Katkıda bulunanlar</string>
+    <string name="about_development">Geliştirme</string>
     <string name="about_artwork">Görseller ve simgeler</string>
     <string name="about_show_artwork">%1$s tarafından hazırlanan görselleri göster</string>
     <string name="about_hide_artwork">%1$s tarafından hazırlanan görselleri gizle</string>
-    <string name="about_translators">Çevirmenler</string>
+    <string name="about_translators">Çeviriler</string>
     <string name="about_missing_translator">Adınızı eklemeyi unuttuysak lütfen bize yazın.</string>
 </resources>

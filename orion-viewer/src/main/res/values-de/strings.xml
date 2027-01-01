@@ -69,9 +69,10 @@
     <string name="about_license">Lizenz</string>
     <string name="about_authors">Michael Bogdanov und Mitwirkende</string>
     <string name="about_contributors">Mitwirkende</string>
+    <string name="about_development">Entwicklung</string>
     <string name="about_artwork">Illustrationen und Symbole</string>
     <string name="about_show_artwork">Werke von %1$s anzeigen</string>
     <string name="about_hide_artwork">Werke von %1$s ausblenden</string>
-    <string name="about_translators">Übersetzerinnen und Übersetzer</string>
+    <string name="about_translators">Übersetzungen</string>
     <string name="about_missing_translator">Falls wir deinen Namen vergessen haben, schreib uns bitte.</string>
 </resources>

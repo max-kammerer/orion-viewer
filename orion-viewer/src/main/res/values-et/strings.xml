@@ -74,9 +74,10 @@
     <string name="about_license">Litsents</string>
     <string name="about_authors">Michael Bogdanov ja kaasautorid</string>
     <string name="about_contributors">Kaastöölised</string>
+    <string name="about_development">Arendus</string>
     <string name="about_artwork">Illustratsioonid ja ikoonid</string>
     <string name="about_show_artwork">Näita autori %1$s töid</string>
     <string name="about_hide_artwork">Peida autori %1$s tööd</string>
-    <string name="about_translators">Tõlkijad</string>
+    <string name="about_translators">Tõlked</string>
     <string name="about_missing_translator">Kui sinu nimi on kogemata välja jäänud, kirjuta meile.</string>
 </resources>

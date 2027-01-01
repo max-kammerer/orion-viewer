@@ -88,30 +88,18 @@
             android:orientation="vertical">
 
             <TextView
+                style="@style/AboutBody.Subheading"
+                android:text="@string/about_development" />
+
+            <TextView
                 android:id="@+id/project_credits"
                 style="@style/AboutBody"
                 android:lineSpacingExtra="7dp"
-                android:paddingBottom="4dp"
                 android:text="@string/project_credits" />
 
             <TextView
-                android:id="@+id/missing_contributor"
-                style="@style/AboutRow.MissingCredit" />
-        </LinearLayout>
-
-        <View style="@style/AboutDivider" />
-
-        <TextView
-            android:id="@+id/translator_heading"
-            style="@style/AboutRow.Heading"
-            android:text="@string/about_translators"
-            app:drawableStartCompat="@drawable/contribution" />
-
-        <LinearLayout
-            android:id="@+id/translation_section"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+                style="@style/AboutBody.Subheading"
+                android:text="@string/about_translators" />
 
             <TextView
                 android:id="@+id/translator_credits"
@@ -119,7 +107,7 @@
                 android:paddingBottom="4dp" />
 
             <TextView
-                android:id="@+id/missing_translator"
+                android:id="@+id/missing_credit"
                 style="@style/AboutRow.MissingCredit" />
         </LinearLayout>
 

@@ -11,9 +11,10 @@
     <string name="about_license">Licencia</string>
     <string name="about_authors">Michael Bogdanov a ďalší prispievatelia</string>
     <string name="about_contributors">Prispievatelia</string>
+    <string name="about_development">Vývoj</string>
     <string name="about_artwork">Ilustrácie a ikony</string>
     <string name="about_show_artwork">Zobraziť diela od %1$s</string>
     <string name="about_hide_artwork">Skryť diela od %1$s</string>
-    <string name="about_translators">Prekladatelia</string>
+    <string name="about_translators">Preklady</string>
     <string name="about_missing_translator">Ak sme zabudli uviesť vaše meno, napíšte nám.</string>
 </resources>

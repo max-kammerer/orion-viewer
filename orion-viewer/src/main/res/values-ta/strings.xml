@@ -54,9 +54,10 @@
     <string name="about_license">உரிமம்</string>
     <string name="about_authors">Michael Bogdanov மற்றும் பங்களிப்பாளர்கள்</string>
     <string name="about_contributors">பங்களிப்பாளர்கள்</string>
+    <string name="about_development">உருவாக்கம்</string>
     <string name="about_artwork">படங்களும் சின்னங்களும்</string>
     <string name="about_show_artwork">%1$s உருவாக்கிய படங்களைக் காட்டு</string>
     <string name="about_hide_artwork">%1$s உருவாக்கிய படங்களை மறை</string>
-    <string name="about_translators">மொழிபெயர்ப்பாளர்கள்</string>
+    <string name="about_translators">மொழிபெயர்ப்புகள்</string>
     <string name="about_missing_translator">உங்கள் பெயரைச் சேர்க்க மறந்திருந்தால் எங்களுக்கு எழுதுங்கள்.</string>
 </resources>
