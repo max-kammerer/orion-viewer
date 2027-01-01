@@ -18,4 +18,19 @@
     <string name="file_manager_nav_exit">Välju</string>
     <string name="file_manager_primary_storage">Esmane andmeruum</string>
     <string name="file_manager_nav_open">Ava</string>
+    <string name="recent_continue_reading">Jätka lugemist</string>
+    <string name="recent_page_position">Leht %1$s / %2$s · %3$s</string>
+    <string name="recent_show_in_folder">Näita kaustas</string>
+    <string name="recent_file_details">Faili andmed</string>
+    <string name="recent_file_unavailable">Fail pole saadaval. Ta võib olla teisaldatud või kustutatud, aga ka rakendus võib olla kaotanud ligipääsu.</string>
+    <string name="recent_local_copy">Ajutine koopia</string>
+    <string name="recent_copy_unavailable">Ajutine koopia pole enam saadaval. Ava algne fail uuesti.</string>
+    <string name="recent_file_access_denied">Rakendusel pole õigusi seda faili lugeda.</string>
+    <string name="recent_copy_path">Kopeeri asukoht</string>
+    <string name="recent_folder_unavailable">Kaust pole saadaval</string>
+    <string name="recent_remove">Eemalda ajaloost</string>
+    <string name="file_manager_up">Üks kaust ülespoole</string>
+    <string name="file_manager_opened">%1$s on avatud</string>
+    <string name="file_manager_modified">%1$s on muudetud</string>
+    <string name="recent_actions">Lisavalikud: %1$s</string>
 </resources>

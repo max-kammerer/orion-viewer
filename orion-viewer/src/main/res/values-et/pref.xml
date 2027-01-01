@@ -16,7 +16,7 @@
     <string name="pref_bookDefaultOrientation">Raamatu vaikimisi paigutus</string>
     <string name="pref_bookDefaultZoom">Suum</string>
     <string name="pref_screen_orientation">Ekraani suund</string>
-    <string name="pref_screen_orientation_desc">Ekraani suund: %s (eeldab rakenduse taaskäivitamist)</string>
+    <string name="pref_screen_orientation_desc">%s (eeldab rakenduse taaskäivitamist)</string>
     <string name="pref_book_screen_orientation">Ekraani suund praeguse raamatu puhul</string>
     <string name="pref_book_screen_orientation_desc">Ekraani suund: %s</string>
     <string name="pref_close_dialog_on_apply">Sulge vaade klõpsides nuppu „Rakenda“</string>
@@ -38,7 +38,7 @@
     <string name="pref_renderPageBorder">Näita lehe äärt</string>
     <string name="application_settings_title">Rakenduse seadistused</string>
     <string name="pref_default_book_setting">Raamatu vaikimisi seadistused</string>
-    <string name="pref_default_book_setting_desc">Rakenduvad ka hetkel avatud raamatule!</string>
+    <string name="pref_default_book_setting_desc">Kehtib ka avatud raamatu jaoks</string>
     <string name="pref_key_linked_action_summary">Lingitud tegevus: `%s`</string>
     <string name="pref_enable_touch_move">Võimalda liigutamist puudutusega</string>
     <string name="pref_statusBarSize">Olekuriba suurus</string>
@@ -65,7 +65,7 @@
     <string name="pref_device_info">Seadme teave</string>
     <string name="pref_debug">Veaotsing ja logimine</string>
     <string name="pref_debug_desc">Salvesta veaotsingu teave faili</string>
-    <string name="pref_page_layout">Lehe paigutus</string>
+    <string name="pref_page_layout">\@string/menu_navigation_text</string>
     <string name="book_pref_title">Praeguse raamatu eelistused</string>
     <string name="pref_screen_backlight_timeout">Ekraani taustavalguse aegumine</string>
     <string name="pref_screen_backlight_timeout_desc">Ekraani taustavalguse aegumine: %s</string>
@@ -112,4 +112,19 @@
     <string name="pref_open_archives_as_comics_desc">Näitab neid arhiivifaile failihalduris ja pakub võimalust neid teistest rakendustest avada</string>
     <string name="pref_showOffsetAsMap_desc">Lehekülje minivaade, milles on ekraanil olev osa numbrite asemel. Peidetud, kui kuvatakse kogu lehekülg</string>
     <string name="pref_showOffsetAsMap">Kasuta lehtede kaarti</string>
+    <string name="theme_system">Järgi süsteemi kujundust</string>
+    <string name="theme_reading">Järgi lugemisvaate kujundust</string>
+    <string name="theme_graphite">Tume kujundus</string>
+    <string name="theme_paper">Hele kujundus</string>
+    <string name="reader_more_actions">Lisategevused</string>
+    <string name="pref_category_page">Leht</string>
+    <string name="pref_category_colors">Värvid</string>
+    <string name="layout_past_edges">Luba äärtest edasi kerida</string>
+    <string name="layout_inside_page">Jää lehe piiresse</string>
+    <string name="layout_past_bottom">Luba kerida edasi vaid alumisest äärest</string>
+    <string name="walk_rows_ltr">Read vasakult paremale</string>
+    <string name="walk_columns_ltr">Veerud vasakult paremale</string>
+    <string name="walk_rows_rtl">Read paremalt vasakule</string>
+    <string name="walk_columns_rtl">Veerud paremalt vasakule</string>
+    <string name="pref_category_tap_navigation">Liikumine puutel</string>
 </resources>
