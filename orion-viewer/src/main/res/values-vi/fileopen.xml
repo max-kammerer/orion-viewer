@@ -32,4 +32,11 @@
     <string name="fileopen_content_unsupported">tệp không đúng định dạng ứng dụng mở ra, nội dung của nó là %1$s</string>
     <string name="fileopen_content_archive">tệp là một tệp lưu trữ %1$s: nếu có một cuốn sách bên trong, giải nén nó ra trước</string>
     <string name="fileopen_content_mht">tệp là một trang web được lưu (MHT)</string>
+    <string name="string_intent"></string>
+    <string name="string_cause"></string>
+    <string name="fileopen_content_acsm"></string>
+    <string name="crash_on_book_opening_no_engine_library"></string>
+    <string name="fileopen_content_zeros"></string>
+    <string name="fileopen_error_during_intent_processing_info"></string>
+    <string name="crash_on_intent_opening_title"></string>
 </resources>
