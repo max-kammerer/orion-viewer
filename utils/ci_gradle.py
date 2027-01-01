@@ -24,7 +24,8 @@ def write_summary(path, totals, timings):
 
         # actions/cache reports false for a prefix match and an empty value for a miss.
         caches = []
-        for name, key in (("Gradle tasks", "GRADLE_TASKS_HIT"),
+        for name, key in (("Gradle dependencies", "GRADLE_DEPS_HIT"),
+                          ("Gradle tasks", "GRADLE_TASKS_HIT"),
                           ("Native sources", "NATIVE_SOURCES_HIT"),
                           ("Native build", "NATIVE_BUILD_HIT")):
             if key in os.environ:

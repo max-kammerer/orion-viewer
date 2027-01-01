@@ -12,10 +12,45 @@ runs:
         java-version: 17
         distribution: corretto
 
-    - name: Setup Gradle Cache
+    - name: Set up Gradle
       uses: gradle/actions/setup-gradle@v6
       with:
-        cache-provider: basic
+        cache-provider: external
+
+    # Match the basic provider's absolute paths and key prefix to reuse existing archives.
+    - name: Configure Gradle dependency cache
+      id: gradle-home
+      shell: bash
+      env:
+        BUILD_HASH: ${{ hashFiles('**/*.gradle*', '!utils/*.init.gradle', '**/gradle-wrapper.properties', 'buildSrc/**/Versions.kt', 'buildSrc/**/Dependencies.kt', 'gradle/*.versions.toml', '**/versions.properties') }}
+      run: |
+        prefix="setup-java-$RUNNER_OS-${RUNNER_ARCH,,}-gradle-"
+        echo "home=${GRADLE_USER_HOME:-$HOME/.gradle}" >> "$GITHUB_OUTPUT"
+        echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
+        echo "key=$prefix$BUILD_HASH" >> "$GITHUB_OUTPUT"
+
+    # Keep writes on the default branch. Branch-local fallback entries can shadow newer caches there.
+    - name: Cache Gradle dependencies
+      if: github.ref_name == github.event.repository.default_branch
+      id: gradle-deps
+      uses: actions/cache@v6
+      with:
+        path: |
+          ${{ steps.gradle-home.outputs.home }}/caches
+          ${{ steps.gradle-home.outputs.home }}/wrapper
+        key: ${{ steps.gradle-home.outputs.key }}
+        restore-keys: ${{ steps.gradle-home.outputs.prefix }}
+
+    - name: Restore Gradle dependencies
+      if: github.ref_name != github.event.repository.default_branch
+      id: gradle-deps-read
+      uses: actions/cache/restore@v6
+      with:
+        path: |
+          ${{ steps.gradle-home.outputs.home }}/caches
+          ${{ steps.gradle-home.outputs.home }}/wrapper
+        key: ${{ steps.gradle-home.outputs.key }}
+        restore-keys: ${{ steps.gradle-home.outputs.prefix }}
 
     # Restore the previous snapshot on a new commit. Gradle validates each task's inputs.
     - name: Restore Gradle task outputs
@@ -56,6 +91,7 @@ runs:
       shell: bash
       run: |
         echo "ORION_BUILD_CACHE_DIR=$RUNNER_TEMP/orion-gradle-build-cache" >> "$GITHUB_ENV"
+        echo "GRADLE_DEPS_HIT=${{ steps.gradle-deps.outputs.cache-hit || steps.gradle-deps-read.outputs.cache-hit }}" >> "$GITHUB_ENV"
         echo "GRADLE_TASKS_HIT=${{ steps.gradle-tasks.outputs.cache-hit }}" >> "$GITHUB_ENV"
         echo "NATIVE_SOURCES_HIT=${{ steps.restore-nativeLibs.outputs.cache-hit }}" >> "$GITHUB_ENV"
 
