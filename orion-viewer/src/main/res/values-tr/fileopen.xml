@@ -39,4 +39,5 @@
     <string name="fileopen_content_archive">dosya bir %1$s arşivi: içinde bir kitap varsa, önce onu çıkarın</string>
     <string name="fileopen_content_acsm">dosya, kitabın kendisi değil, bir Adobe Digital Editions kira belirtecidir (ACSM): kitabı indirmek için dosyayı Adobe Digital Editions\'da açın</string>
     <string name="fileopen_content_mht">dosya, kaydedilmiş bir web sayfası (MHT)</string>
+    <string name="fileopen_incomplete_file"></string>
 </resources>
