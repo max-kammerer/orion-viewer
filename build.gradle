@@ -3,6 +3,8 @@ apply from: 'project.gradle'
 buildscript {
     ext.kotlin_version = '2.3.20'
     ext.isCIBuild = findProperty("orion.CIBuild")?.toBoolean() ?: false
+    ext.isAndroid40Build = findProperty("orion.build.android40")?.toBoolean() ?: false
+    ext.enableAnalytics = !isAndroid40Build && file("orion-viewer/google-services.json").exists()
     repositories {
         mavenCentral()
         google()
@@ -10,8 +12,10 @@ buildscript {
     dependencies {
         classpath 'com.android.tools.build:gradle:8.13.2'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.google.gms:google-services:4.4.1'
-        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.9.9'
+        if (enableAnalytics) {
+            classpath 'com.google.gms:google-services:4.4.1'
+            classpath 'com.google.firebase:firebase-crashlytics-gradle:2.9.9'
+        }
     }
 }
 
@@ -24,14 +28,12 @@ allprojects {
 }
 
 project.ext {
-    isAndroid40Build = project.findProperty("orion.build.android40")?.toBoolean() ?: false
     // instrumented tests run against the `tour` build type: the manual screen tour from src/androidTestTour
     isTourBuild = project.findProperty("orion.tour")?.toBoolean() ?: false
     orionMinSdk = !isAndroid40Build ? 16 : 14
     orionTargetSdk = 36
     orionCompileSdk = 36
     orionBuildToolsVersion = "35.0.0"
-    enableAnalytics = !isAndroid40Build && file("orion-viewer/google-services.json").exists()
     orionNdkVersion = !isAndroid40Build ? "23.2.8568313" : "17.2.4988734"
     testFiles = ['http://www.djvu.org/docs/DjVu3Spec.djvu']
 }
