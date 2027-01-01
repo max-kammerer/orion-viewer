@@ -10,23 +10,21 @@ contributors and as a reference when reviewing pull requests.
 
 ```
 orion-viewer/        Android application module — activities, views, dialogs, preferences
-common/              Kotlin Multiplatform module (commonMain / androidMain / linuxLibMain):
+common/              Kotlin Multiplatform module (commonMain / androidMain / jvmMain)
                      document model, geometry, layout strategy, LastPageInfo
-tree-view-list-android/  Vendored tree-view widget used by outline navigation
 nativeLibs/          MuPDF and DjVuLibre native modules (djvuModule, mupdfModule)
-native/              Native sources (not part of settings.gradle by default)
 utils/               Build/dev helper scripts
 fastlane/            Store metadata
 ```
 
-Modules are wired in `settings.gradle`; SDK levels and the Kotlin version live in the root
+Modules are wired in `settings.gradle`. SDK levels and the Kotlin version live in the root
 `build.gradle` (`orionMinSdk`, `orionTargetSdk`, `orionCompileSdk`, `ext.kotlin_version`).
 
-The `common` module is the reason document-model classes such as
-`common/.../document/Document.kt` use `expect`/`actual` declarations — it is compiled for Android
-and for a Linux host target.
+The `common` module targets Android and the JVM. Platform-specific types such as
+`OutlineItem` in `document/Document.kt` have an `expect` declaration in `commonMain`
+and an `actual` implementation in each target's source set.
 
-Source is a mix of Kotlin and legacy Java. New code is Kotlin; several dialogs and preference
+Source is a mix of Kotlin and legacy Java. New code is Kotlin. Several dialogs and preference
 helpers are still Java (`dialog/SearchDialog.java`, `prefs/TemporaryOptions.java`,
 `prefs/OrionKeyBinderActivity.java`).
 
@@ -88,6 +86,13 @@ contributions.
 | Application-wide | `prefs/GlobalOptions.kt` | forever | `SharedPreferences` |
 | Per book | `common/.../LastPageInfo.kt` | per document, persisted | XML file in app private storage |
 | Per opened book, in memory | `prefs/TemporaryOptions.java` | recreated on every `onNewBook` | none |
+
+`prefs/RecentBooks.kt` keeps up to 20 books in global `SharedPreferences`.
+The keys `recent_0` through `recent_19` store paths in most recently opened order.
+`recent_details` stores optional reading progress and opening times by path.
+Searching or sorting History leaves the stored order intact. Removing a book
+from History preserves its per-book settings and bookmarks. Settings export
+excludes all `recent_` keys.
 
 `LastPageInfo` is serialised field-by-field via reflection in `PageInfoLoader.kt` (`save` / `load`),
 skipping `transient` and `static` fields, with a `CURRENT_VERSION` upgrade path
@@ -295,8 +300,13 @@ mode. `isSinglePageMode` is a separate mode in which the strip logic largely doe
 
 ## 6. Tests
 
-All tests live in `orion-viewer/src/androidTest` and are **instrumentation** tests — there is no
-JVM unit-test source set. They fall into a few groups:
+Run **JVM tests** in `common/src/jvmTest` with `./gradlew :common:jvmTest`.
+They exercise shared logic such as layout, page numbering, navigation history,
+text extraction and file detection without starting an emulator.
+
+Run **Android instrumentation tests** in `orion-viewer/src/androidTest` with
+`./gradlew :orion-viewer:connectedDebugAndroidTest`. For API 14–15, append
+`-Porion.build.android40=true`. The suite includes the following groups.
 
 - `test/engine/` — document engine level: opening books, search, selection, parallel open,
   Unicode file names.
@@ -304,17 +314,21 @@ JVM unit-test source set. They fall into a few groups:
   `BaseViewerActivityTest` / `BaseViewerActivityTestWithConfig` are the entry points, with
   `Configuration.kt` parameterising books and devices.
 - `test/rendering/`, `test/utils/`, `test/perf/` — bitmap handling, rect invariants, benchmarks.
+- `test/filemanager/`, `test/prefs/` — recent books, file lists and settings.
 - `test/framework/` — shared harness, including `OperationIdlingResource`.
+
+The connected test task depends on `uploadTestData`, which copies test assets to
+`/sdcard/Download/orion`. In `test/framework/Runner.kt`, `onStart()` obtains storage
+access on API 23+ before calling `super.onStart()`. JUnit enumerates books during
+test discovery, so missing files or permissions can silently reduce the test count.
+`AGrantFilePermissionsTest` checks that a sample book is readable. Its position in
+the test order is irrelevant to permission setup.
 
 The manual screen tour (`ScreenTourTest`, screenshots of the main screens under every theme) sits
 apart in `orion-viewer/src/androidTestTour`: that source set is compiled on top of `androidTest`
 only when the instrumented tests target the `tour` build type (`-Porion.tour=true`, the build type
 is a copy of debug), so the regular suite never includes it. The "Screenshots" workflow runs it with
 `./gradlew connectedTourAndroidTest -Porion.tour=true`.
-
-`AGrantFilePermissionsTest` is a stub whose only assertion is that the test book is readable; the
-leading `A` makes it run first, so that permission granting done by `BaseViewerActivityTest`
-happens before the rest of the suite.
 
 ### Test hooks in production code
 
@@ -358,11 +372,10 @@ Bookmarks are stored in a SQLite database and managed by `bookmarks/BookmarkAcce
 
 ### 9.2 Outline (Table of Contents)
 
-The outline is provided by the document engine and displayed using a tree-view widget.
-
-- `outline/showOutline.kt` is the entry point for displaying the TOC dialog.
-- `outline/OutlineAdapter.kt` bridges the document's `OutlineItem` tree to the `tree-view-list-android` widget.
-- Tapping an outline item triggers a navigation event in `OrionViewerActivity`.
+`outline/showOutline.kt` opens a dialog with tabs for the outline and navigation history.
+`outline/OutlineAdapter.kt` uses each `OutlineItem`'s level to determine which rows
+to show in the `RecyclerView` as branches expand and collapse. Selecting an entry
+calls `controller.goToPage(item.page)` and closes the dialog.
 
 ---
 
