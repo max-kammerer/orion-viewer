@@ -92,7 +92,7 @@
     <string name="walk_columns_ltr">По столбцам слева направо</string>
     <string name="walk_rows_rtl">По строкам справа налево</string>
     <string name="walk_columns_rtl">По столбцам справа налево</string>
-    <string name="pref_walk_order">@string/navigation</string>
+    <string name="pref_walk_order">\@string/navigation</string>
     <string name="pref_walk_order_desc">Порядок переходов: %s</string>
     <string name="pref_page_layout">\@string/menu_navigation_text</string>
     <string name="pref_default_book_setting">Настройки новых книг</string>
