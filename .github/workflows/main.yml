@@ -161,6 +161,8 @@ jobs:
           NATIVE_BUILD_HIT: ${{ steps.native-build.outputs.cache-hit }}
           CHECKS_TOKEN: ${{ env.PUBLISH_PROGRESS == 'true' && github.token || '' }}
           CHECKS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Try live progress on the existing matrix job only for dev branch pushes.
+          PROGRESS_JOB_ID: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/dev') && job.check_run_id || '' }}
         with:
           api-level: ${{ matrix.api }}
           arch: ${{ matrix.arch }}
