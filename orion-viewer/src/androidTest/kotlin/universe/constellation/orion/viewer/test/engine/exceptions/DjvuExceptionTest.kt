@@ -28,36 +28,37 @@ class DjvuExceptionTest : BaseTest() {
         }
     }
 
+    private fun openFailure(path: String): String {
+        val document = try {
+            DjvuDocument(path)
+        } catch (e: RuntimeException) {
+            // Preserve the original stack if the constructor failed outside the decoder.
+            if (e.javaClass != RuntimeException::class.java) throw e
+            return e.message ?: throw e
+        }
+        document.destroy()
+        throw AssertionError("Unexpectedly opened $path")
+    }
+
     @Test
     fun testFailOnNonExistingFile() {
-        try {
-            DjvuDocument("1234578910.djvu")
-        } catch (e: Exception) {
-            e.printStackTrace()
-            assertTrue(e.message, e.message!!.contains("No such file or directory"))
-            return
-        }
-        fail("Expecting exception to be thrown above")
+        val message = openFailure("1234578910.djvu")
+        assertTrue(message, message.contains("No such file or directory"))
     }
 
     @Test
     fun testFailOnEmptyFile() {
-        val tmpFIle = File.createTempFile("12345", ".djvu")
-        assertTrue("File doesn't exist", tmpFIle.exists())
-        assertTrue("Can't read file", tmpFIle.canRead())
+        val empty = File.createTempFile("empty", ".djvu")
         try {
-            DjvuDocument(tmpFIle.absolutePath)
-        } catch (e: Exception) {
-            e.printStackTrace()
+            val message = openFailure(empty.absolutePath)
             if (isAtLeastLollipop()) {
-                assertEquals("Unexpected End Of File.", e.message)
+                assertEquals("Unexpected End Of File.", message)
+            } else {
+                assertTrue(message, message.contains("EOF"))
             }
-            else {
-                assertTrue(e.message, e.message!!.contains("EOF"))
-            }
-            return
+        } finally {
+            empty.delete()
         }
-        fail("Expecting exception to be thrown above")
     }
 
 
@@ -76,8 +77,8 @@ class DjvuExceptionTest : BaseTest() {
         try {
             doc.createPage(page).getPageSize()
         } catch (e: Exception) {
-            e.printStackTrace()
-            assertTrue(e.message, e.message!!.contains("page 1000 of 762"))
+            val message = e.message ?: throw e
+            assertTrue(message, message.contains("page 1000 of 762"))
             return
         }
         fail("Expecting exception to be thrown above")

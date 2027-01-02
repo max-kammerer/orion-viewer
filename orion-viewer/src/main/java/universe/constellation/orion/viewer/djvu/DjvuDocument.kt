@@ -125,6 +125,10 @@ class DjvuDocument(
         }
     }
 
+    /* Guards the native context against a concurrent close: destroy() runs in the background
+     * after the controller is gone, trimCache() comes from a memory trim on its own thread. */
+    private val lifecycle = ReentrantLock()
+
     @Volatile
     private var docPointer = 0L
     private var contextPointer = 0L
@@ -134,11 +138,16 @@ class DjvuDocument(
         get() = getOutline(docPointer)
 
     init {
-        contextPointer = initContext(cacheLimit)
         docInfo.fileName = filePath
-        if (contextPointer == 0L) throw RuntimeException("Can't create djvu contextPointer").also { destroy() }
-        docPointer = openFile(filePath, contextPointer, docInfo, cacheLimit > 0)
-        if (docPointer == 0L) throw RuntimeException("Can't open file $filePath").also { destroy() }
+        contextPointer = initContext(cacheLimit)
+        if (contextPointer == 0L) throw RuntimeException("Can't create DjVu context")
+        try {
+            docPointer = openFile(filePath, contextPointer, docInfo, cacheLimit > 0)
+            if (docPointer == 0L) throw RuntimeException("Can't open file $filePath")
+        } finally {
+            // JNI can throw or return zero. Only the context belongs to us until openFile succeeds.
+            if (docPointer == 0L) destroy(contextPointer, 0L)
+        }
     }
 
     override val pageCount: Int
@@ -147,10 +156,6 @@ class DjvuDocument(
     override fun createPage(pageNum: Int): AbstractPage {
         return DjvuPage(pageNum)
     }
-
-    /* Guards the native context against a concurrent close: destroy() runs in the background
-     * after the controller is gone, trimCache() comes from a memory trim on its own thread. */
-    private val lifecycle = ReentrantLock()
 
     override fun destroy() = lifecycle.withLock {
         destroyPages()

@@ -70,7 +70,7 @@ int handle_ddjvu_messages_or_record_error(JNIEnv *env, ddjvu_context_t *ctx, int
     return failed;
 }
 
-int handle_error_if_present(JNIEnv *env, ddjvu_context_t *ctx) {
+static int handle_error_if_present(JNIEnv *env, ddjvu_context_t *ctx) {
     return handle_ddjvu_messages_or_record_error(env, ctx, FALSE, TRUE);
 }
 
@@ -82,20 +82,20 @@ void resolveErrorIfPossibleStub(JNIEnv *env, ddjvu_context_t *ctx, ddjvu_status_
 
 }
 
-void resolveErrorIfPossible(JNIEnv *env, ddjvu_context_t *ctx, ddjvu_status_t status) {
-    int ex = exceptionStatus(env);
-    if (status == DDJVU_JOB_OK || status == DDJVU_JOB_STOPPED) {
-        if (ex) {
-            (*env)->ExceptionClear(env);
-        }
-    } else if (status == DDJVU_JOB_FAILED || status == DDJVU_JOB_NOTSTARTED) {
-        if (!ex) {
-            for (int i = 0; i < 5; i++) {
-                //Don't call blocking function as error can be absent
-                if (handle_error_if_present(env, ctx)) break;
-                usleep(1);
-            }
-        }
+static void resolveErrorIfPossible(JNIEnv *env, ddjvu_context_t *ctx, ddjvu_status_t status) {
+    if (status == DDJVU_JOB_OK) {
+        // A successfully decoded document may have produced recoverable warnings.
+        if (exceptionStatus(env)) (*env)->ExceptionClear(env);
+        return;
+    }
+
+    if (exceptionStatus(env) || handle_error_if_present(env, ctx)) return;
+    if (status != DDJVU_JOB_FAILED) return;
+
+    // DjVuLibre may publish FAILED before posting the error. A message isn't guaranteed.
+    for (int i = 0; i < 20; ++i) {
+        usleep(1000);
+        if (handle_error_if_present(env, ctx)) break;
     }
 }
 
@@ -154,12 +154,16 @@ JNI_FN(DjvuDocument_openFile)(JNIEnv *env, jclass type, jstring jfileName, jlong
 
 #ifdef ORION_FOR_ANDROID
     const char *fileName = (*env)->GetStringUTFChars(env, jfileName, 0);
+    if (!fileName) return 0;
 #else
     const char *fileName = jfileName;
 #endif
 
     LOGI("Opening document: %s", fileName);
     ddjvu_document_t *doc = ddjvu_document_create_by_filename_utf8(context, fileName, useCache ? 1 : 0);
+#ifdef ORION_FOR_ANDROID
+    (*env)->ReleaseStringUTFChars(env, jfileName, fileName);
+#endif
     LOGI("Start decoding document: %p", doc);
 
     ddjvu_status_t status = DDJVU_JOB_NOTSTARTED;
@@ -170,23 +174,25 @@ JNI_FN(DjvuDocument_openFile)(JNIEnv *env, jclass type, jstring jfileName, jlong
     }
 
     resolveErrorIfPossible(env, context, status);
-    if (status == DDJVU_JOB_OK) {
-        int pageNum = ddjvu_document_get_pagenum(doc);
-        LOGI("Doc opened successfully: %p, pagecount = %i", doc, pageNum);
-
-#ifdef ORION_FOR_ANDROID
-        jclass cls = (*env)->GetObjectClass(env, docInfo);
-        jfieldID pageCountF = (*env)->GetFieldID(env, cls, "pageCount", "I");
-        (*env)->SetIntField(env, docInfo, pageCountF, pageNum);
-#else
-        *docInfo = pageNum;
-#endif
-    } else {
+    if (status != DDJVU_JOB_OK) {
         LOGE("Error during document opening: %p, status=%d, failed=%d", doc, status, exceptionStatus(env));
-        ddjvu_document_release(doc);
-        doc = NULL;
+        if (doc) ddjvu_document_release(doc);
+        return 0;
     }
 
+    int pageNum = ddjvu_document_get_pagenum(doc);
+    LOGI("Doc opened successfully: %p, pagecount = %i", doc, pageNum);
+#ifdef ORION_FOR_ANDROID
+    jclass cls = (*env)->GetObjectClass(env, docInfo);
+    jfieldID pageCountF = cls ? (*env)->GetFieldID(env, cls, "pageCount", "I") : NULL;
+    if (pageCountF) (*env)->SetIntField(env, docInfo, pageCountF, pageNum);
+    if (exceptionStatus(env)) {
+        ddjvu_document_release(doc);
+        return 0;
+    }
+#else
+    *docInfo = pageNum;
+#endif
     return jlong_cast(doc);
 }
 
