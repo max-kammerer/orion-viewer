@@ -94,25 +94,33 @@ class ReaderThemeTest {
     }
 
     @Test
-    fun pagePositionSharesTheSliderRowInEveryTheme() {
+    fun pageLabelsOverlayTheSliderAndLeaveRoomForTheKeyboardInEveryTheme() {
         forEachReaderMenu { menu ->
             val slider = menu.findViewById<SeekBar>(R.id.page_picker_seeker)
-            val position = menu.findViewById<View>(R.id.page_position)
+            val track = slider.parent as ViewGroup
+            val keyboard = menu.findViewById<ImageView>(R.id.page_position)
             val next = menu.findViewById<View>(R.id.page_picker_plus)
-            assertEquals(slider.parent, position.parent)
-            for ((current, total) in listOf("49" to "77", "1234-1235" to "2400", "xviii" to "456")) {
-                menu.findViewById<TextView>(R.id.cur_page).text = current
-                menu.findViewById<TextView>(R.id.page_count).text = total
+            val page = menu.findViewById<TextView>(R.id.cur_page)
+            val count = menu.findViewById<TextView>(R.id.page_count)
+            for ((current, total) in listOf("49" to "77", "1234-1235" to "2400", "mmmdccclxxxviii-mmmdccclxxxix" to "456")) {
+                page.text = current
+                count.text = total
                 menu.measure(
                     View.MeasureSpec.makeMeasureSpec(px(320), View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(px(426), View.MeasureSpec.EXACTLY)
                 )
                 menu.layout(0, 0, px(320), px(426))
-                assertEquals(slider.right, position.left)
-                assertEquals(position.right, next.left)
-                assertEquals(px(48), position.height)
-                assertTrue(position.width >= px(48))
-                assertTrue(slider.width > slider.paddingLeft + slider.paddingRight)
+                assertEquals(track.width, slider.width)
+                assertEquals(px(48), slider.height)
+                assertEquals(track.right + px(8), keyboard.left)
+                assertEquals(keyboard.right, next.left)
+                assertEquals(px(48), keyboard.width)
+                assertEquals(px(48), keyboard.height)
+                val labels = page.parent as ViewGroup
+                assertEquals(track, labels.parent)
+                assertTrue(labels.left >= 0 && labels.right <= slider.width)
+                assertTrue(page.width > 0 && count.right <= labels.width - labels.paddingRight)
+                assertEquals(1, page.lineCount)
             }
         }
     }

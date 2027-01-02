@@ -8,20 +8,14 @@
     <attr name="readerActionStyle" format="reference" />
     <attr name="readerGroupedActionStyle" format="reference" />
     <attr name="readerPanelBorder" format="color" />
-    <attr name="readerPageSliderStyle" format="reference" />
-
-    <style name="InkPageSlider" parent="Widget.AppCompat.SeekBar">
-        <item name="android:minHeight">6dp</item>
-        <item name="android:maxHeight">6dp</item>
-        <item name="android:progressDrawable">@drawable/ink_page_track</item>
-        <item name="android:thumb">@drawable/ink_page_thumb</item>
-    </style>
+    <attr name="readerMonochrome" format="boolean" />
 
     <style name="ReaderPageLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textColor">?attr/newMenuTint</item>
         <item name="android:textSize">15sp</item>
+        <item name="android:maxLines">1</item>
     </style>
 
     <style name="ReaderTopBar">
@@ -109,7 +103,7 @@
         <item name="colorAccent">@color/black</item>
         <item name="colorControlNormal">@color/black</item>
         <item name="readerPanelBorder">@color/black</item>
-        <item name="readerPageSliderStyle">@style/InkPageSlider</item>
+        <item name="readerMonochrome">true</item>
 
         <item name="folderFace">#FFFFFF</item>
         <item name="folderEdge">#000000</item>

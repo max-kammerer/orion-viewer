@@ -188,40 +188,57 @@
                 android:contentDescription="@string/action_prev_page"
                 app:srcCompat="@drawable/new_back" />
 
-            <SeekBar
-                android:id="@+id/page_picker_seeker"
-                style="?attr/readerPageSliderStyle"
+            <FrameLayout
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp" />
+                android:layout_height="48dp"
+                android:layout_weight="1">
 
-            <LinearLayout
+                <!-- Keep the endpoints reachable without tapping the very last pixel. -->
+                <universe.constellation.orion.viewer.view.PageSeekBar
+                    android:id="@+id/page_picker_seeker"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:padding="4dp"
+                    android:progressDrawable="@null"
+                    android:thumb="@null" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp">
+
+                    <TextView
+                        android:id="@+id/cur_page"
+                        style="@style/ReaderPageLabel"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        style="@style/ReaderPageLabel"
+                        android:layout_marginLeft="3dp"
+                        android:layout_marginRight="3dp"
+                        android:text="/" />
+
+                    <TextView
+                        android:id="@+id/page_count"
+                        style="@style/ReaderPageLabel"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <ImageView
                 android:id="@+id/page_position"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:minWidth="48dp"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/cur_page"
-                    style="@style/ReaderPageLabel"
-                    android:gravity="right"
-                    android:textStyle="bold" />
-
-                <TextView
-                    style="@style/ReaderPageLabel"
-                    android:layout_marginLeft="2dp"
-                    android:layout_marginRight="2dp"
-                    android:text="/" />
-
-                <TextView
-                    android:id="@+id/page_count"
-                    style="@style/ReaderPageLabel"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                style="?attr/readerActionStyle"
+                android:layout_width="48dp"
+                android:layout_marginLeft="8dp"
+                android:contentDescription="@string/menu_goto_text"
+                android:scaleType="centerInside"
+                app:srcCompat="@drawable/page_keyboard" />
 
             <ImageView
                 android:id="@+id/page_picker_plus"

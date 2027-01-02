@@ -135,7 +135,6 @@
         <item name="orionGold">#FFCC88</item>
         <item name="orionPage">#CFE9FF</item>
         <item name="orionCover">#162F52</item>
-        <item name="readerPageSliderStyle">?attr/seekBarStyle</item>
         <item name="readerActionStyle">@style/ReaderAction.Legacy</item>
         <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped.Legacy</item>
         <item name="android:fitsSystemWindows">true</item>
@@ -180,7 +179,6 @@
         <item name="orionCover">#234E80</item>
         <item name="android:windowLightStatusBar">@bool/legacy_light_system_bars</item>
         <item name="android:windowLightNavigationBar">@bool/legacy_light_system_bars</item>
-        <item name="readerPageSliderStyle">?attr/seekBarStyle</item>
         <item name="readerActionStyle">@style/ReaderAction.Legacy</item>
         <item name="readerGroupedActionStyle">@style/ReaderAction.Grouped.Legacy</item>
         <item name="android:fitsSystemWindows">true</item>

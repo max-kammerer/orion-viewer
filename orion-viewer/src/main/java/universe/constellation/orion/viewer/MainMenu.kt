@@ -18,7 +18,7 @@ import androidx.core.view.descendants
 import androidx.core.widget.ImageViewCompat
 import com.google.android.material.color.MaterialColors
 import universe.constellation.orion.viewer.view.CutoutPadding
-import kotlin.math.ceil
+import universe.constellation.orion.viewer.view.PageSeekBar
 
 internal fun readingModeActionIcon(nightReading: Boolean) =
     if (nightReading) R.drawable.reading_day else R.drawable.reading_night
@@ -30,7 +30,7 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
             .map { CutoutPadding(mainMenu.findViewById(it)) }
     }
 
-    private val pageSeeker = mainMenu.findViewById<SeekBar>(R.id.page_picker_seeker)!!
+    private val pageSeeker = mainMenu.findViewById<PageSeekBar>(R.id.page_picker_seeker)!!
     private val pageCount = mainMenu.findViewById<TextView>(R.id.page_count)!!
     private val curPage = mainMenu.findViewById<TextView>(R.id.cur_page)!!
     private val topExtraPanel = mainMenu.findViewById<ViewGroup>(R.id.menu_top_extra)!!
@@ -56,12 +56,18 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
 
         val minus = mainMenu.findViewById<ImageView>(R.id.page_picker_minus)
         val plus = mainMenu.findViewById<ImageView>(R.id.page_picker_plus)
-        initPageNavControls(activity, pageSeeker, minus, plus, curPage, PageNumbering::sheetLabel)
+        initPageNavControls(activity, pageSeeker, minus, plus, curPage, PageNumbering::sheetLabel,
+            setTextAction = { showPageLabel(it) })
+    }
+
+    private fun showPageLabel(label: String) {
+        curPage.text = label
+        curPage.setTextColor(pageSeeker.pageLabelColor)
     }
 
     private fun setupPanels() {
         val iconColor = MaterialColors.getColor(mainMenu, R.attr.newMenuTint)
-        val ink = activity.globalOptions.applicationTheme == "E_INK"
+        val ink = pageSeeker.ink
         val panelColor = MaterialColors.getColor(mainMenu, R.attr.newMenuBackground)
         val border = TypedValue()
         val themed = activity.theme.resolveAttribute(R.attr.readerPanelBorder, border, true)
@@ -90,24 +96,23 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
             arrayOf(selected, normal), intArrayOf(if (ink) panelColor else accent, iconColor)
         ))
 
-        // The frame extends into the gaps, so its overhang counts toward the 8dp spacing.
-        val side = activity.dpToPixels(3f)
-        val padding = activity.dpToPixels(8f) - side
-        val vertical = activity.dpToPixels(8f)
-        val outline = if (ink) iconColor else MaterialColors.layer(panelColor, iconColor, 0.48f)
-        fun pageFrame(active: Boolean) = GradientDrawable().apply {
-            setStroke(stroke, outline)
-            if (!ink) cornerRadius = activity.dpToPixels(9f).toFloat()
-            if (active) setColor(MaterialColors.layer(panelColor, iconColor, 0.16f))
+        val position = mainMenu.findViewById<ImageView>(R.id.page_position)
+        val inset = activity.dpToPixels(7f)
+        fun keyBackground(active: Boolean) = GradientDrawable().apply {
+            if (ink) setStroke(stroke, iconColor) else cornerRadius = activity.dpToPixels(8f).toFloat()
+            setColor(when {
+                active -> MaterialColors.layer(panelColor, accent, 0.32f)
+                ink -> panelColor
+                else -> MaterialColors.layer(panelColor, accent, 0.18f)
+            })
         }
-        val frame = StateListDrawable().apply {
-            addState(intArrayOf(android.R.attr.state_pressed), pageFrame(true))
-            addState(intArrayOf(android.R.attr.state_focused), pageFrame(true))
-            addState(normal, pageFrame(false))
+        val key = StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), keyBackground(true))
+            addState(intArrayOf(android.R.attr.state_focused), keyBackground(true))
+            addState(normal, keyBackground(false))
         }
-        val position = mainMenu.findViewById<View>(R.id.page_position)
-        ViewCompat.setBackground(position, InsetDrawable(frame, -side, vertical, -side, vertical))
-        position.setPadding(padding, 0, padding, 0)
+        ViewCompat.setBackground(position, InsetDrawable(key, 0, inset, 0, inset))
+        ImageViewCompat.setImageTintList(position, ColorStateList.valueOf(accent))
 
         val bottom = mainMenu.findViewById<LinearLayout>(R.id.menu_botton_actions_all)
         bottom.dividerDrawable = GradientDrawable().apply {
@@ -158,12 +163,9 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
         dayNight.isEnabled = controller != null
         updateReadingMode()
         initPageNavigationValues(controller, pageSeeker, pageCount)
-        if (controller != null) {
-            val numbering = controller.pageNumbering
-            curPage.text = numbering.sheetLabel(controller.currentPage)
-            // Reserve the last sheet's digits so dragging past 9 or 99 keeps the slider steady.
-            curPage.minWidth = ceil(curPage.paint.measureText(numbering.sheetLabel(pageSeeker.max))).toInt()
-        }
+        val numbering = controller?.pageNumbering ?: PageNumbering()
+        pageSeeker.setNumbering(numbering)
+        showPageLabel(numbering.sheetLabel(controller?.currentPage ?: 0))
         mainMenu.visibility = VISIBLE
     }
 }
