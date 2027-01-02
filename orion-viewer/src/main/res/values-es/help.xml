@@ -6,8 +6,7 @@
     <string name="apply">Aplica las modificaciones en las diferentes opciones.</string>
     <string name="escape">Volver/Salir.</string>
     <string name="general_usage">Modo de empleo:</string>
-    <string name="general_usage_step1">1. Abrir documento (por defecto el zoom se adapta a la anchura de la página)
-	</string>
+    <string name="general_usage_step1">1. Abrir documento (por defecto el zoom se adapta a la anchura de la página)</string>
     <string name="general_usage_step2">2. Toca abajo a la derecha para avanzar o arriba a la izquierda para retroceder. Las páginas grandes se muestran por partes.</string>
     <string name="help_default_tap_zones">Zonas táctiles predeterminadas. Puedes cambiarlas en los ajustes.</string>
     <string name="general_usage_step3">3. Toca el centro de la pantalla para abrir el menú.</string>
@@ -15,16 +14,9 @@
     <!--<string name="help_taps">-->
         <!--Click on screen - go to next page, long click - go to prev page.</string>-->
 
-    <string name="option_help">
-        Parámetros de la aplicación</string>
-    <string name="navigation_help">
-        Abre la ventana de formato de página. De esta manera se puede seleccionar el formato de página apropiado para visualizar cómics o leer libros.</string>
-    <string name="dictionary_help">
-        Abre un diccionario externo. Elija la aplicación de diccionario adecuada en Opciones.</string>
+    <string name="option_help">Parámetros de la aplicación</string>
+    <string name="navigation_help">Abre la ventana de formato de página. De esta manera se puede seleccionar el formato de página apropiado para visualizar cómics o leer libros.</string>
+    <string name="dictionary_help">Abre un diccionario externo. Elija la aplicación de diccionario adecuada en Opciones.</string>
     <string name="tap_help">Las zonas de pulsación permiten al usuario vincular distintas partes de la pantalla del dispositivo a comandos de uso común. Hay celdas de 3x3 en las que el usuario puedes definir acciones para pulsaciones cortas (etiqueta superior) y largas (etiqueta inferior).</string>
-    <string name="bookmarks_export_help">
-	Permite al usuario exportar marcadores (para todos los libros o el actual)
-	Los marcadores se exportan a un archivo xml con el nombre del documento abierto más el sufijo  bookmarks.xml o all_bookmarks.xml.
-	Esta opción está disponible en el menú Marcadores.
-        </string>
+    <string name="bookmarks_export_help">Permite al usuario exportar marcadores (para todos los libros o el actual) Los marcadores se exportan a un archivo xml con el nombre del documento abierto más el sufijo bookmarks.xml o all_bookmarks.xml. Esta opción está disponible en el menú Marcadores.</string>
 </resources>
