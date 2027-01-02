@@ -90,8 +90,9 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
             arrayOf(selected, normal), intArrayOf(if (ink) panelColor else accent, iconColor)
         ))
 
-        // Extend just the outline into the gaps, keeping the slider and hit targets unchanged.
+        // The frame extends into the gaps, so its overhang counts toward the 8dp spacing.
         val side = activity.dpToPixels(3f)
+        val padding = activity.dpToPixels(8f) - side
         val vertical = activity.dpToPixels(8f)
         val outline = if (ink) iconColor else MaterialColors.layer(panelColor, iconColor, 0.48f)
         fun pageFrame(active: Boolean) = GradientDrawable().apply {
@@ -106,7 +107,7 @@ class MainMenu(private val mainMenu: View, val activity: OrionViewerActivity) {
         }
         val position = mainMenu.findViewById<View>(R.id.page_position)
         ViewCompat.setBackground(position, InsetDrawable(frame, -side, vertical, -side, vertical))
-        position.setPadding(0, 0, 0, 0)
+        position.setPadding(padding, 0, padding, 0)
 
         val bottom = mainMenu.findViewById<LinearLayout>(R.id.menu_botton_actions_all)
         bottom.dividerDrawable = GradientDrawable().apply {
