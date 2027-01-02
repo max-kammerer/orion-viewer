@@ -44,7 +44,6 @@
     <string name="pref_debug">Depuración</string>
     <string name="pref_walk_order">Selección de dirección de lectura</string>
     <string name="pref_walk_order_desc">Selección de dirección de lectura: %s</string>
-    <string name="pref_page_layout">Formato de página</string>
     <string name="application_settings_title">Opciones de la aplicación</string>
     <string name="pref_default_book_setting">Opciones por defecto del libro</string>
     <string name="book_pref_title">Opciones del libro actual</string>

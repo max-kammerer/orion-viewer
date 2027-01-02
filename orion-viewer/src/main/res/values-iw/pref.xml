@@ -36,7 +36,6 @@
     <string name="pref_book_threshold_desc">גבולות להסרת סימן מים: %s</string>
     <string name="pref_debug">תיקון באגים</string>
     <string name="pref_walk_order">סדר דפדוף</string>
-    <string name="pref_page_layout">פריסת דף</string>
     <string name="application_settings_title">הגדרות יישום</string>
     <string name="pref_default_book_setting">הגדרות ברירת מחדל של ספרים</string>
     <string name="book_pref_title">אפשרויות ספר נוכחי</string>

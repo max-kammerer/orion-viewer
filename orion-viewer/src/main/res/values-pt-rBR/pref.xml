@@ -21,7 +21,6 @@
     <string name="pref_book_threshold">Limite da marca d\'água</string>
     <string name="pref_device_info">Informação do dispositivo</string>
     <string name="pref_walk_order">Navegação pela página</string>
-    <string name="pref_page_layout">Layout da página</string>
     <string name="application_settings_title">Configurações do Aplicativo</string>
     <string name="pref_app_language">Linguagem do Aplicativo</string>
     <string name="pref_color_mode">Modo de cor</string>

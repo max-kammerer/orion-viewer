@@ -72,7 +72,6 @@
     <string name="pref_debug_desc">Escriu la informació de depuració en un fitxer</string>
     <string name="pref_walk_order">Mode de desplaçament de pàgina</string>
     <string name="pref_walk_order_desc">Desplaçament de pàgina:%s</string>
-    <string name="pref_page_layout">Presentació de pàgina</string>
     <string name="book_pref_title">Opcions del text actual</string>
     <string name="pref_tap_zones_desc">Vinculació d\'accions a zones de pantalla</string>
     <string name="pref_key_binder_desc">Vincula accions a tecles/botons</string>

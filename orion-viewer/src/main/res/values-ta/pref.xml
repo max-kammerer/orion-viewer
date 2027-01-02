@@ -48,7 +48,6 @@
     <string name="pref_debug_desc">பிழைத்திருத்த தகவல்களை கோப்பில் எழுதுங்கள்</string>
     <string name="pref_walk_order">பக்கம் பயண</string>
     <string name="pref_walk_order_desc">பக்க பயணங்கள்: %s</string>
-    <string name="pref_page_layout">பக்க தளவமைப்பு</string>
     <string name="pref_default_book_setting_desc">தற்போது திறக்கப்பட்ட புத்தகத்திற்கும் பயன்படுத்தப்படும்!</string>
     <string name="pref_default_book_setting">இயல்புநிலை புத்தக அமைப்புகள்</string>
     <string name="book_pref_title">தற்போதைய புத்தக விருப்பங்கள்</string>

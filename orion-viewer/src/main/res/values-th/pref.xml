@@ -62,7 +62,6 @@
     <string name="pref_debug_desc">เขียนข้อมูลการแก้ไขบั๊กไปยังไฟล์</string>
     <string name="pref_walk_order">การข้ามหน้า</string>
     <string name="pref_walk_order_desc">การข้ามหน้า: %s</string>
-    <string name="pref_page_layout">เค้าโครงหน้า</string>
     <string name="application_settings_title">การตั้งค่าแอปพลิเคชัน</string>
     <string name="pref_default_book_setting">การตั้งค่าเริ่มต้นหนังสือ</string>
     <string name="pref_default_book_setting_desc">จะนำมาใช้กับหนังสือที่เปิดอยู่ในปัจจุบันด้วย!</string>

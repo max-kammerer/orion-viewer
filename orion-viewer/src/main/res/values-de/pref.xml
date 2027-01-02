@@ -24,7 +24,6 @@
     <string name="pref_default_book_setting">Standardeinstellungen</string>
     <string name="pref_walk_order">Seitenübergang</string>
     <string name="pref_walk_order_desc">Anzeigemodus: %s</string>
-    <string name="pref_page_layout">Seitenaufteilung</string>
     <string name="pref_bookDefaultZoom">Zoomen</string>
     <string name="pref_bookDefaultZoom_desc">Zoomen: %s</string>
     <string name="pref_book_contrast">Kontrast</string>

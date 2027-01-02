@@ -8,11 +8,11 @@
 
         <universe.constellation.orion.viewer.prefs.OrionLayoutDialog
                         android:key="pageLayout"
-                        android:title="@string/pref_page_layout"
-                        android:summary="@string/pref_page_layout"
+                        android:title="@string/menu_navigation_text"
+                        android:summary="@string/menu_navigation_text"
                         android:entries="@array/page_layouts"
                         android:entryValues="@array/page_layouts"
-                        android:dialogTitle="@string/pref_page_layout"
+                        android:dialogTitle="@string/menu_navigation_text"
                         orion:isBook="true"
                         android:defaultValue="0"/>
 

@@ -61,7 +61,6 @@
     <string name="pref_debug_desc">Gravar informações de debug em ficheiro</string>
     <string name="pref_walk_order">Navegação pela página</string>
     <string name="pref_walk_order_desc">Navegação de páginas: %s</string>
-    <string name="pref_page_layout">Layout da página</string>
     <string name="application_settings_title">Configurações da Aplicação</string>
     <string name="pref_default_book_setting">Configurações padrão do livro</string>
     <string name="pref_default_book_setting_desc">Será aplicado também ao livro que está aberto no momento!</string>

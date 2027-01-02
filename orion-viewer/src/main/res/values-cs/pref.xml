@@ -59,7 +59,6 @@
     <string name="pref_debug_desc">Zapište do souboru informace o ladění</string>
     <string name="pref_walk_order">Procházení stránky</string>
     <string name="pref_walk_order_desc">Procházení stránky: %s</string>
-    <string name="pref_page_layout">Rozvržení stránky</string>
     <string name="application_settings_title">Nastavení aplikace</string>
     <string name="pref_default_book_setting">Výchozí nastavení knihy</string>
     <string name="pref_default_book_setting_desc">Bude použito i na aktuálně otevřenou knihu!</string>

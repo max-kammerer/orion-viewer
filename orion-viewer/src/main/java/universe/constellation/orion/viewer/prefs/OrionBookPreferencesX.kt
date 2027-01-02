@@ -207,7 +207,7 @@ class OrionBookPreferencesFragment : DSLPreferenceFragment() {
 
                 intListWithIcons {
                     key = PAGE_LAYOUT.prefKey
-                    title = pref_page_layout.stringRes
+                    title = menu_navigation_text.stringRes
                     isSingleLineTitle = false
                     dialogTitle = title
                     setDefaultValue("0")
