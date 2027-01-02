@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="zoom">打开缩放对话框. 放大值为0表示以宽度放大.</string>
+    <string name="zoom">选择“匹配宽度”、“匹配高度”或“匹配页面”。选择“自定义…”以设置百分比。</string>
     <string name="rotation">顺时针90度旋转页面。长按逆时针旋转。</string>
-    <string name="crop">打开切边对话框。数值大小为相对于页面尺寸的百分比.。长按+/-以10%调整数值。负数增加页边空白。</string>
-    <string name="apply">应用当前选项.</string>
-    <string name="escape">返回/退出.</string>
-    <string name="general_usage">使用方法:</string>
-    <string name="general_usage_step1">1. 打开文件 (默认适应宽度)
-        </string>
+    <string name="crop">以页面尺寸的百分比来调整四周页边距。按住“+”或“-”，可按 10 个百分点的幅度进行调整。负值增加间距。</string>
+    <string name="apply">应用更改。</string>
+    <string name="escape">取消并返回。</string>
+    <string name="general_usage">开始</string>
+    <string name="general_usage_step1">1.从“文件夹”或“历史记录”打开一本书。</string>
     <string name="general_usage_step2">2. 点按右下方前进，点按左上方后退。超过屏幕大小的页面会分段显示。</string>
     <string name="help_default_tap_zones">默认点按区域，可在设置中更改。</string>
     <string name="general_usage_step3">3. 点按屏幕中央打开菜单。</string>
@@ -15,17 +14,9 @@
     <!--<string name="help_taps">-->
         <!--Click on screen - go to next page, long click - go to prev page.</string>-->
 
-    <string name="option_help">
-        应用程序参数</string>
-    <string name="navigation_help">
-        打开页面布局对话框. 在阅读漫画或有图表的书籍时, 您可以选择合适的页面布局.</string>
-    <string name="dictionary_help">
-        打开外部字典. 在选项中设定合适的字典程序.</string>
-    <string name="tap_help">
-        触摸区域使得用户能够自由设定触摸屏幕不同区域时的动作
-        这里有 3x3 个格子, 用户可以自由定义短按(顶部标签)和长按(底部标签)的动作.</string>
-    <string name="bookmarks_export_help">
-        用户可以导出书签 (所有书籍或者当前书籍).
-        书签导出为xml格式, 文件名为书籍名 + [bookmarks.xml 或 all_bookmarks.xml] 后缀.
-        这个功能在书签页面的菜单中.</string>
+    <string name="option_help">对当前书籍使用“书籍设置”，对常规偏好设置使用“应用设置”。</string>
+    <string name="navigation_help">轻按翻页时，显示区域可以限定在页面范围内，也可以超出页面底边，或者超出任意边缘。对于漫画试着将显示区域限定在页面范围内。</string>
+    <string name="dictionary_help">在设置中选择外部词典。从顶部栏打开它查询单词。</string>
+    <string name="tap_help">屏幕上有九个触摸区域。每个区域内，上方的标签显示轻触所触发的操作，下方的标签显示长按所触发的操作。你也可以更改中心区域的操作。</string>
+    <string name="bookmarks_export_help">在“书签”屏打开菜单导出当前书籍或所有书籍的书签。XML 文件名以书籍名称开头，以 `bookmarks.xml` 或 `all bookmarks.xml` 结尾。</string>
 </resources>
